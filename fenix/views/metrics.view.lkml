@@ -1194,6 +1194,44 @@ displayed to the user. (for tile counts)
 "
   }
 
+  dimension: metrics__memory_distribution__listen_to_page_app_cache_size__sum {
+    label: "Listen To Page: App Cache Size Sum"
+    hidden: no
+    sql: ${TABLE}.metrics.memory_distribution.listen_to_page_app_cache_size.sum ;;
+    type: number
+    group_label: "Listen To Page"
+    group_item_label: "App Cache Size Sum"
+
+    link: {
+      label: "Glean Dictionary reference for Listen To Page: App Cache Size Sum"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/listen_to_page_app_cache_size"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "How much the app's whole cache took up when a listening session started,
+in MB rounded to two significant figures.
+"
+  }
+
+  dimension: metrics__memory_distribution__listen_to_page_audio_cache_size__sum {
+    label: "Listen To Page: Audio Cache Size Sum"
+    hidden: no
+    sql: ${TABLE}.metrics.memory_distribution.listen_to_page_audio_cache_size.sum ;;
+    type: number
+    group_label: "Listen To Page"
+    group_item_label: "Audio Cache Size Sum"
+
+    link: {
+      label: "Glean Dictionary reference for Listen To Page: Audio Cache Size Sum"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/listen_to_page_audio_cache_size"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "How much disk a listening session's audio took up when the session
+ended, just before it was cleared.
+"
+  }
+
   dimension: metrics__counter__listen_to_page_audio_ran_out {
     label: "Listen To Page: Audio Ran Out"
     hidden: no
@@ -1212,6 +1250,85 @@ displayed to the user. (for tile counts)
 had been synthesized before the next chunk was ready, indicating that
 playback had to wait for new synthesis. Not impacted by user seeks, skips,
 or changes to the currently selected voice.
+"
+  }
+
+  dimension: metrics__memory_distribution__listen_to_page_cache_allocatable_space__sum {
+    label: "Listen To Page: Cache Allocatable Space Sum"
+    hidden: no
+    sql: ${TABLE}.metrics.memory_distribution.listen_to_page_cache_allocatable_space.sum ;;
+    type: number
+    group_label: "Listen To Page"
+    group_item_label: "Cache Allocatable Space Sum"
+
+    link: {
+      label: "Glean Dictionary reference for Listen To Page: Cache Allocatable Space Sum"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/listen_to_page_cache_allocatable_space"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "The space the system could make available on the storage that holds the
+app's cache directory when a listening session started, in MB rounded to
+two significant figures Unlike cache_free_space, it counts cached data
+the system could clear, the app's own included.
+"
+  }
+
+  dimension: metrics__memory_distribution__listen_to_page_cache_free_space__sum {
+    label: "Listen To Page: Cache Free Space Sum"
+    hidden: no
+    sql: ${TABLE}.metrics.memory_distribution.listen_to_page_cache_free_space.sum ;;
+    type: number
+    group_label: "Listen To Page"
+    group_item_label: "Cache Free Space Sum"
+
+    link: {
+      label: "Glean Dictionary reference for Listen To Page: Cache Free Space Sum"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/listen_to_page_cache_free_space"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "The free space on the storage that holds the app's cache directory when
+a listening session started, in MB rounded to two significant figures.
+"
+  }
+
+  dimension: metrics__memory_distribution__listen_to_page_cache_quota__sum {
+    label: "Listen To Page: Cache Quota Sum"
+    hidden: no
+    sql: ${TABLE}.metrics.memory_distribution.listen_to_page_cache_quota.sum ;;
+    type: number
+    group_label: "Listen To Page"
+    group_item_label: "Cache Quota Sum"
+
+    link: {
+      label: "Glean Dictionary reference for Listen To Page: Cache Quota Sum"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/listen_to_page_cache_quota"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "The cache quota the system gave the app when a listening session
+started, in MB rounded to two significant figures.
+"
+  }
+
+  dimension: metrics__counter__listen_to_page_chunk_audio_reclaimed {
+    label: "Listen To Page: Chunk Audio Reclaimed"
+    hidden: no
+    sql: ${TABLE}.metrics.counter.listen_to_page_chunk_audio_reclaimed ;;
+    type: number
+    group_label: "Listen To Page"
+    group_item_label: "Chunk Audio Reclaimed"
+
+    link: {
+      label: "Glean Dictionary reference for Listen To Page: Chunk Audio Reclaimed"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/listen_to_page_chunk_audio_reclaimed"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "The number of times the system removed a chunk's audio from the cache
+directory before the feature was done with it, so that it had to be
+made again if it was needed.
 "
   }
 
@@ -4038,6 +4155,110 @@ The \"buckets\" for reporting group sizes will be mapped as follows:
 Where the reported number will be 1, 2, 3, or 4, accordingly.
 As an example, say a user has three groups of sizes 3, 6, and 15. The
 app will report 2, 3, and 4 when this metric is tracked.
+"
+  }
+
+  dimension: metrics__custom_distribution__session_storage_engine_state_length__sum {
+    label: "Session Storage: Engine State Length Sum"
+    hidden: no
+    sql: ${TABLE}.metrics.custom_distribution.session_storage_engine_state_length.sum ;;
+    type: number
+    group_label: "Session Storage"
+    group_item_label: "Engine State Length Sum"
+
+    link: {
+      label: "Glean Dictionary reference for Session Storage: Engine State Length Sum"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/session_storage_engine_state_length"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "Number of characters in one tab's saved engine state, a relative measure
+of how big it is. One sample per valid engine state read from the session
+file, including tabs then discarded at restore. Also recorded when a tab
+of a collection is read, including all collection tabs during the
+one-time migration of collections to tab groups.
+"
+  }
+
+  dimension: metrics__custom_distribution__session_storage_history_entries__sum {
+    label: "Session Storage: History Entries Sum"
+    hidden: no
+    sql: ${TABLE}.metrics.custom_distribution.session_storage_history_entries.sum ;;
+    type: number
+    group_label: "Session Storage"
+    group_item_label: "History Entries Sum"
+
+    link: {
+      label: "Glean Dictionary reference for Session Storage: History Entries Sum"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/session_storage_history_entries"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "Number of history entries in one tab's saved engine state. One sample
+per valid engine state read from the session file, including tabs then
+discarded at restore. Also recorded when a tab of a collection is read,
+including all collection tabs during the one-time migration of
+collections to tab groups. Gecko caps this at 50
+(browser.sessionhistory.max_entries).
+"
+  }
+
+  dimension: metrics__memory_distribution__session_storage_save_bytes_per_tab__sum {
+    label: "Session Storage: Save Bytes Per Tab Sum"
+    hidden: no
+    sql: ${TABLE}.metrics.memory_distribution.session_storage_save_bytes_per_tab.sum ;;
+    type: number
+    group_label: "Session Storage"
+    group_item_label: "Save Bytes Per Tab Sum"
+
+    link: {
+      label: "Glean Dictionary reference for Session Storage: Save Bytes Per Tab Sum"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/session_storage_save_bytes_per_tab"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "Size of the saved browsing session file after a write, divided by the
+number of tabs written to it. Private tabs are not written. One sample per
+successful save.
+"
+  }
+
+  dimension: metrics__timing_distribution__session_storage_save_duration__sum {
+    label: "Session Storage: Save Duration Sum"
+    hidden: no
+    sql: ${TABLE}.metrics.timing_distribution.session_storage_save_duration.sum ;;
+    type: number
+    group_label: "Session Storage"
+    group_item_label: "Save Duration Sum"
+
+    link: {
+      label: "Glean Dictionary reference for Session Storage: Save Duration Sum"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/session_storage_save_duration"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "Time to write the browsing session to disk. Recorded for each successful
+save, so the sample count is the number of saves.
+"
+  }
+
+  dimension: metrics__memory_distribution__session_storage_save_file_size__sum {
+    label: "Session Storage: Save File Size Sum"
+    hidden: no
+    sql: ${TABLE}.metrics.memory_distribution.session_storage_save_file_size.sum ;;
+    type: number
+    group_label: "Session Storage"
+    group_item_label: "Save File Size Sum"
+
+    link: {
+      label: "Glean Dictionary reference for Session Storage: Save File Size Sum"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/session_storage_save_file_size"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "Size of the saved browsing session file after a write. One sample per
+successful save, so sessions that stay open for a long time give more
+samples.
 "
   }
 
@@ -11523,6 +11744,27 @@ while reporting fog.data_diretory_info.
     description: "Which data subdirectories suffered an err between is_dir and read_dir
 while reporting fog.data_diretory_info.
 (Potentially because they were removed in the interim).
+"
+  }
+
+  dimension: metrics__counter__fog_unknown_backup_key {
+    label: "Fog: Unknown Backup Key"
+    hidden: no
+    sql: ${TABLE}.metrics.counter.fog_unknown_backup_key ;;
+    type: number
+    group_label: "Fog"
+    group_item_label: "Unknown Backup Key"
+
+    link: {
+      label: "Glean Dictionary reference for Fog: Unknown Backup Key"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/fog_unknown_backup_key"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "How often we're asked to store, load, or clear a key from FOG's `ExternalBackup`
+implementation that FOG doesn't support.
+
+We expect this to be zero at all times.
 "
   }
 
@@ -20772,6 +21014,71 @@ Available keys are:
     }
 
     description: "Time for a DNS OS resolution (msec) used to get TTL | Migrated from Firefox Telemetry's `DNS_RENEWAL_TIME_FOR_TTL`.
+"
+  }
+
+  dimension: metrics__labeled_counter__networking_doh_ddr_discovery {
+    label: "Networking: Doh Ddr Discovery"
+    hidden: yes
+    sql: ${TABLE}.metrics.labeled_counter.networking_doh_ddr_discovery ;;
+    group_label: "Networking"
+    group_item_label: "Doh Ddr Discovery"
+
+    link: {
+      label: "Glean Dictionary reference for Networking: Doh Ddr Discovery"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/networking_doh_ddr_discovery"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "RFC 9462 DDR (Discovery of Designated Resolvers) funnel. Each label counts how many DDR discovery attempts reached that stage:
+  total - a DDR discovery attempt was started
+  svcb_result - a native SVCB record for _dns.resolver.arpa was returned
+  dohpath - the record advertised a usable DoH designated resolver
+            (an HTTP ALPN, a valid RFC 9461 dohpath and a usable
+            TargetName)
+  connection - the test query connected to the designated resolver,
+               including connections whose TLS handshake then failed
+  cert_match - the resolver's TLS certificate covered one of the
+               configured unencrypted resolver IPs
+The stages are nested (total >= svcb_result >= dohpath >= connection >= cert_match), so ratios between labels give the per-stage success rate.
+"
+  }
+
+  dimension: metrics__labeled_counter__networking_doh_ddr_result {
+    label: "Networking: Doh Ddr Result"
+    hidden: yes
+    sql: ${TABLE}.metrics.labeled_counter.networking_doh_ddr_result ;;
+    group_label: "Networking"
+    group_item_label: "Doh Ddr Result"
+
+    link: {
+      label: "Glean Dictionary reference for Networking: Doh Ddr Result"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/networking_doh_ddr_result"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "RFC 9462 DDR (Discovery of Designated Resolvers) outcome. Unlike doh_ddr_discovery (a cumulative funnel), each DDR attempt increments exactly one label here - the last stage it reached:
+  no_native_support - SVCB records can't be resolved with the native
+                      resolver on this platform or configuration
+  no_svcb - no native SVCB record for _dns.resolver.arpa was returned
+  no_dohpath - got an SVCB record but no usable DoH designated resolver
+  no_resolver_addrs - found a designated resolver but the addresses of
+                      the unencrypted resolvers could not be determined,
+                      so it could not be verified
+  no_connection - found a designated resolver but the test query failed
+                  to connect
+  tls_failed - connected but the TLS handshake failed, e.g. because the
+               certificate is untrusted, expired or doesn't cover the
+               resolver's name
+  no_cert_match - connected but the resolver's certificate did not cover
+                  any configured unencrypted resolver IP
+  query_failed - the certificate matched but the test query failed
+                 (e.g. an HTTP error or an undecodable response)
+  success - the certificate matched and the resolver answered the test
+            query
+  network_changed - found a designated resolver but the network changed
+                    before it could be verified
+So this gives the distribution of where DDR attempts stop.
 "
   }
 
@@ -38096,6 +38403,31 @@ report notification is scheduled.
     }
   }
 
+  measure: listen_to_page_chunk_audio_reclaimed {
+    type: sum
+    sql: ${metrics__counter__listen_to_page_chunk_audio_reclaimed} ;;
+
+    link: {
+      label: "Glean Dictionary reference for Listen To Page Chunk Audio Reclaimed"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/listen_to_page_chunk_audio_reclaimed"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+  }
+
+  measure: listen_to_page_chunk_audio_reclaimed_client_count {
+    type: count_distinct
+    filters: [
+      metrics__counter__listen_to_page_chunk_audio_reclaimed: ">0",
+    ]
+    sql: ${client_info__client_id} ;;
+
+    link: {
+      label: "Glean Dictionary reference for Listen To Page Chunk Audio Reclaimed"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/listen_to_page_chunk_audio_reclaimed"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+  }
+
   measure: listen_to_page_thermal_throttling_entered {
     type: sum
     sql: ${metrics__counter__listen_to_page_thermal_throttling_entered} ;;
@@ -40767,6 +41099,31 @@ report notification is scheduled.
     link: {
       label: "Glean Dictionary reference for Fog Ipc Shutdown Registration Failures"
       url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/fog_ipc_shutdown_registration_failures"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+  }
+
+  measure: fog_unknown_backup_key {
+    type: sum
+    sql: ${metrics__counter__fog_unknown_backup_key} ;;
+
+    link: {
+      label: "Glean Dictionary reference for Fog Unknown Backup Key"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/fog_unknown_backup_key"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+  }
+
+  measure: fog_unknown_backup_key_client_count {
+    type: count_distinct
+    filters: [
+      metrics__counter__fog_unknown_backup_key: ">0",
+    ]
+    sql: ${client_info__client_id} ;;
+
+    link: {
+      label: "Glean Dictionary reference for Fog Unknown Backup Key"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/fog_unknown_backup_key"
       icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
     }
   }
@@ -56387,6 +56744,88 @@ view: metrics__metrics__labeled_counter__networking_dns_native_count {
   }
 }
 
+view: metrics__metrics__labeled_counter__networking_doh_ddr_discovery {
+  label: "Networking: Doh Ddr Discovery"
+
+  dimension: document_id {
+    type: string
+    sql: ${metrics.document_id} ;;
+    hidden: yes
+  }
+
+  dimension: document_label_id {
+    type: string
+    sql: ${metrics.document_id}-${label} ;;
+    primary_key: yes
+    hidden: yes
+  }
+
+  dimension: value {
+    type: number
+    sql: ${TABLE}.value ;;
+    hidden: yes
+  }
+
+  dimension: label {
+    type: string
+    sql: ${TABLE}.key ;;
+    hidden: no
+  }
+
+  measure: count {
+    type: sum
+    sql: ${value} ;;
+    hidden: no
+  }
+
+  measure: client_count {
+    type: count_distinct
+    sql: case when ${value} > 0 then ${metrics.client_info__client_id} end ;;
+    hidden: no
+  }
+}
+
+view: metrics__metrics__labeled_counter__networking_doh_ddr_result {
+  label: "Networking: Doh Ddr Result"
+
+  dimension: document_id {
+    type: string
+    sql: ${metrics.document_id} ;;
+    hidden: yes
+  }
+
+  dimension: document_label_id {
+    type: string
+    sql: ${metrics.document_id}-${label} ;;
+    primary_key: yes
+    hidden: yes
+  }
+
+  dimension: value {
+    type: number
+    sql: ${TABLE}.value ;;
+    hidden: yes
+  }
+
+  dimension: label {
+    type: string
+    sql: ${TABLE}.key ;;
+    hidden: no
+  }
+
+  measure: count {
+    type: sum
+    sql: ${value} ;;
+    hidden: no
+  }
+
+  measure: client_count {
+    type: count_distinct
+    sql: case when ${value} > 0 then ${metrics.client_info__client_id} end ;;
+    hidden: no
+  }
+}
+
 view: metrics__metrics__labeled_counter__networking_fetch_keepalive_discard_count {
   label: "Networking: Fetch Keepalive Discard Count"
 
@@ -67256,6 +67695,34 @@ view: metrics__metrics__custom_distribution__security_referrer_policy_count__val
 }
 
 view: metrics__metrics__custom_distribution__security_ui_events__values {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    type: number
+    suggest_persist_for: "24 hours"
+  }
+}
+
+view: metrics__metrics__custom_distribution__session_storage_engine_state_length__values {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    type: number
+    suggest_persist_for: "24 hours"
+  }
+}
+
+view: metrics__metrics__custom_distribution__session_storage_history_entries__values {
   dimension: key {
     sql: ${TABLE}.key ;;
     type: string
@@ -82288,6 +82755,76 @@ view: metrics__metrics__memory_distribution__javascript_gc_nursery_bytes__values
   }
 }
 
+view: metrics__metrics__memory_distribution__listen_to_page_app_cache_size__values {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    type: number
+    suggest_persist_for: "24 hours"
+  }
+}
+
+view: metrics__metrics__memory_distribution__listen_to_page_audio_cache_size__values {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    type: number
+    suggest_persist_for: "24 hours"
+  }
+}
+
+view: metrics__metrics__memory_distribution__listen_to_page_cache_allocatable_space__values {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    type: number
+    suggest_persist_for: "24 hours"
+  }
+}
+
+view: metrics__metrics__memory_distribution__listen_to_page_cache_free_space__values {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    type: number
+    suggest_persist_for: "24 hours"
+  }
+}
+
+view: metrics__metrics__memory_distribution__listen_to_page_cache_quota__values {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    type: number
+    suggest_persist_for: "24 hours"
+  }
+}
+
 view: metrics__metrics__memory_distribution__listen_to_page_chunk_audio_size__values {
   dimension: key {
     sql: ${TABLE}.key ;;
@@ -82681,6 +83218,34 @@ view: metrics__metrics__memory_distribution__performance_clone_deserialize_size_
 }
 
 view: metrics__metrics__memory_distribution__places_manager_db_size_after_maintenance__values {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    type: number
+    suggest_persist_for: "24 hours"
+  }
+}
+
+view: metrics__metrics__memory_distribution__session_storage_save_bytes_per_tab__values {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    type: number
+    suggest_persist_for: "24 hours"
+  }
+}
+
+view: metrics__metrics__memory_distribution__session_storage_save_file_size__values {
   dimension: key {
     sql: ${TABLE}.key ;;
     type: string
@@ -88575,6 +89140,20 @@ view: metrics__metrics__timing_distribution__service_worker_launch_time__values 
 }
 
 view: metrics__metrics__timing_distribution__service_worker_registration_loading__values {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    type: number
+    suggest_persist_for: "24 hours"
+  }
+}
+
+view: metrics__metrics__timing_distribution__session_storage_save_duration__values {
   dimension: key {
     sql: ${TABLE}.key ;;
     type: string

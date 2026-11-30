@@ -629,6 +629,15 @@ The labels are the `category.name` identifier of the metric.
     sql: ${TABLE}.metrics.labeled_counter.glean_health_backup_client_id_status ;;
     hidden: yes
     description: "Count of different states that happened when using the external backup client_id value.
+
+The possible states:
+
+  - `none`: No client ID stored in the backup
+  - `parse`: The stored backup cannot be parsed as a UUID
+  - `c0ffee`: The stored backup is the c0ffee client ID
+  - `match`: The client ID in the backup matches the one in the Glean database
+  - `mismatch`: The client ID in the backup is different from the one in the Glean database
+  - `backup_only`: A valid client ID is stored in the backup, but no client ID stored in the Glean database
 "
   }
 

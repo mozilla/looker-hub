@@ -2843,6 +2843,19 @@ Will likely be obsoleted by bug 1641989.
 "
   }
 
+  dimension: metrics__counter__fog_unknown_backup_key {
+    sql: ${TABLE}.metrics.counter.fog_unknown_backup_key ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Counter"
+    group_item_label: "Fog Unknown Backup Key"
+    description: "How often we're asked to store, load, or clear a key from FOG's `ExternalBackup`
+implementation that FOG doesn't support.
+
+We expect this to be zero at all times.
+"
+  }
+
   dimension: metrics__counter__formautofill_addresses_detected_sections_count {
     sql: ${TABLE}.metrics.counter.formautofill_addresses_detected_sections_count ;;
     type: number
@@ -3319,6 +3332,18 @@ displayed to the user. (for tile counts)
 had been synthesized before the next chunk was ready, indicating that
 playback had to wait for new synthesis. Not impacted by user seeks, skips,
 or changes to the currently selected voice.
+"
+  }
+
+  dimension: metrics__counter__listen_to_page_chunk_audio_reclaimed {
+    sql: ${TABLE}.metrics.counter.listen_to_page_chunk_audio_reclaimed ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Counter"
+    group_item_label: "Listen To Page Chunk Audio Reclaimed"
+    description: "The number of times the system removed a chunk's audio from the cache
+directory before the feature was done with it, so that it had to be
+made again if it was needed.
 "
   }
 
@@ -10388,6 +10413,50 @@ This metric was generated to correspond to the Legacy Telemetry count histogram 
     hidden: yes
   }
 
+  dimension: metrics__custom_distribution__session_storage_engine_state_length__count {
+    sql: ${TABLE}.metrics.custom_distribution.session_storage_engine_state_length.count ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Custom Distribution: Session Storage Engine State Length"
+    group_item_label: "Count"
+    description: "This was accidentally sent in the past and is now deprecated. See https://bugzilla.mozilla.org/show_bug.cgi?id=1799509#c5"
+  }
+
+  dimension: metrics__custom_distribution__session_storage_engine_state_length__sum {
+    sql: ${TABLE}.metrics.custom_distribution.session_storage_engine_state_length.sum ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Custom Distribution: Session Storage Engine State Length"
+    group_item_label: "Sum"
+  }
+
+  dimension: metrics__custom_distribution__session_storage_engine_state_length__values {
+    sql: ${TABLE}.metrics.custom_distribution.session_storage_engine_state_length.values ;;
+    hidden: yes
+  }
+
+  dimension: metrics__custom_distribution__session_storage_history_entries__count {
+    sql: ${TABLE}.metrics.custom_distribution.session_storage_history_entries.count ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Custom Distribution: Session Storage History Entries"
+    group_item_label: "Count"
+    description: "This was accidentally sent in the past and is now deprecated. See https://bugzilla.mozilla.org/show_bug.cgi?id=1799509#c5"
+  }
+
+  dimension: metrics__custom_distribution__session_storage_history_entries__sum {
+    sql: ${TABLE}.metrics.custom_distribution.session_storage_history_entries.sum ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Custom Distribution: Session Storage History Entries"
+    group_item_label: "Sum"
+  }
+
+  dimension: metrics__custom_distribution__session_storage_history_entries__values {
+    sql: ${TABLE}.metrics.custom_distribution.session_storage_history_entries.values ;;
+    hidden: yes
+  }
+
   dimension: metrics__custom_distribution__spdy_goaway_local__count {
     sql: ${TABLE}.metrics.custom_distribution.spdy_goaway_local.count ;;
     type: number
@@ -15433,6 +15502,43 @@ Available keys are:
 "
   }
 
+  dimension: metrics__labeled_counter__networking_doh_ddr_discovery {
+    sql: ${TABLE}.metrics.labeled_counter.networking_doh_ddr_discovery ;;
+    hidden: yes
+    description: "RFC 9462 DDR (Discovery of Designated Resolvers) funnel. Each label counts how many DDR discovery attempts reached that stage:
+  total - a DDR discovery attempt was started
+  svcb_result - a native SVCB record for _dns.resolver.arpa was returned
+  dohpath - the record advertised a usable DoH designated resolver
+            (an HTTP ALPN, a valid RFC 9461 dohpath and a usable
+            TargetName)
+  connection - the test query connected to the designated resolver,
+               including connections whose TLS handshake then failed
+  cert_match - the resolver's TLS certificate covered one of the
+               configured unencrypted resolver IPs
+The stages are nested (total >= svcb_result >= dohpath >= connection >= cert_match), so ratios between labels give the per-stage success rate.
+"
+  }
+
+  dimension: metrics__labeled_counter__networking_doh_ddr_result {
+    sql: ${TABLE}.metrics.labeled_counter.networking_doh_ddr_result ;;
+    hidden: yes
+    description: "RFC 9462 DDR (Discovery of Designated Resolvers) outcome. Unlike doh_ddr_discovery (a cumulative funnel), each DDR attempt increments exactly one label here - the last stage it reached:
+  no_native_support - SVCB records can't be resolved with the native
+                      resolver on this platform or configuration
+  no_svcb - no native SVCB record for _dns.resolver.arpa was returned
+  no_dohpath - got an SVCB record but no usable DoH designated resolver
+  no_resolver_addrs - found a designated resolver but the addresses of
+                      the unencrypted resolvers could not be determined,
+                      so it could not be verified
+  no_connection - found a designated resolver but the test query failed
+                  to connect
+  tls_failed - connected but the TLS handshake failed, e.g. because the
+               certificate is untrusted, expired or doesn't cover the
+               resolver's name
+  no_cert_match - connected but the resolver's certificate did not cover
+                  any"
+  }
+
   dimension: metrics__labeled_counter__networking_fetch_keepalive_discard_count {
     sql: ${TABLE}.metrics.labeled_counter.networking_fetch_keepalive_discard_count ;;
     hidden: yes
@@ -18447,6 +18553,116 @@ Previously reported in \"main\" ping `simpleMeasurements`.
     hidden: yes
   }
 
+  dimension: metrics__memory_distribution__listen_to_page_app_cache_size__count {
+    sql: ${TABLE}.metrics.memory_distribution.listen_to_page_app_cache_size.count ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Memory Distribution: Listen To Page App Cache Size"
+    group_item_label: "Count"
+    description: "This was accidentally sent in the past and is now deprecated. See https://bugzilla.mozilla.org/show_bug.cgi?id=1799509#c5"
+  }
+
+  dimension: metrics__memory_distribution__listen_to_page_app_cache_size__sum {
+    sql: ${TABLE}.metrics.memory_distribution.listen_to_page_app_cache_size.sum ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Memory Distribution: Listen To Page App Cache Size"
+    group_item_label: "Sum"
+  }
+
+  dimension: metrics__memory_distribution__listen_to_page_app_cache_size__values {
+    sql: ${TABLE}.metrics.memory_distribution.listen_to_page_app_cache_size.values ;;
+    hidden: yes
+  }
+
+  dimension: metrics__memory_distribution__listen_to_page_audio_cache_size__count {
+    sql: ${TABLE}.metrics.memory_distribution.listen_to_page_audio_cache_size.count ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Memory Distribution: Listen To Page Audio Cache Size"
+    group_item_label: "Count"
+    description: "This was accidentally sent in the past and is now deprecated. See https://bugzilla.mozilla.org/show_bug.cgi?id=1799509#c5"
+  }
+
+  dimension: metrics__memory_distribution__listen_to_page_audio_cache_size__sum {
+    sql: ${TABLE}.metrics.memory_distribution.listen_to_page_audio_cache_size.sum ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Memory Distribution: Listen To Page Audio Cache Size"
+    group_item_label: "Sum"
+  }
+
+  dimension: metrics__memory_distribution__listen_to_page_audio_cache_size__values {
+    sql: ${TABLE}.metrics.memory_distribution.listen_to_page_audio_cache_size.values ;;
+    hidden: yes
+  }
+
+  dimension: metrics__memory_distribution__listen_to_page_cache_allocatable_space__count {
+    sql: ${TABLE}.metrics.memory_distribution.listen_to_page_cache_allocatable_space.count ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Memory Distribution: Listen To Page Cache Allocatable Space"
+    group_item_label: "Count"
+    description: "This was accidentally sent in the past and is now deprecated. See https://bugzilla.mozilla.org/show_bug.cgi?id=1799509#c5"
+  }
+
+  dimension: metrics__memory_distribution__listen_to_page_cache_allocatable_space__sum {
+    sql: ${TABLE}.metrics.memory_distribution.listen_to_page_cache_allocatable_space.sum ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Memory Distribution: Listen To Page Cache Allocatable Space"
+    group_item_label: "Sum"
+  }
+
+  dimension: metrics__memory_distribution__listen_to_page_cache_allocatable_space__values {
+    sql: ${TABLE}.metrics.memory_distribution.listen_to_page_cache_allocatable_space.values ;;
+    hidden: yes
+  }
+
+  dimension: metrics__memory_distribution__listen_to_page_cache_free_space__count {
+    sql: ${TABLE}.metrics.memory_distribution.listen_to_page_cache_free_space.count ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Memory Distribution: Listen To Page Cache Free Space"
+    group_item_label: "Count"
+    description: "This was accidentally sent in the past and is now deprecated. See https://bugzilla.mozilla.org/show_bug.cgi?id=1799509#c5"
+  }
+
+  dimension: metrics__memory_distribution__listen_to_page_cache_free_space__sum {
+    sql: ${TABLE}.metrics.memory_distribution.listen_to_page_cache_free_space.sum ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Memory Distribution: Listen To Page Cache Free Space"
+    group_item_label: "Sum"
+  }
+
+  dimension: metrics__memory_distribution__listen_to_page_cache_free_space__values {
+    sql: ${TABLE}.metrics.memory_distribution.listen_to_page_cache_free_space.values ;;
+    hidden: yes
+  }
+
+  dimension: metrics__memory_distribution__listen_to_page_cache_quota__count {
+    sql: ${TABLE}.metrics.memory_distribution.listen_to_page_cache_quota.count ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Memory Distribution: Listen To Page Cache Quota"
+    group_item_label: "Count"
+    description: "This was accidentally sent in the past and is now deprecated. See https://bugzilla.mozilla.org/show_bug.cgi?id=1799509#c5"
+  }
+
+  dimension: metrics__memory_distribution__listen_to_page_cache_quota__sum {
+    sql: ${TABLE}.metrics.memory_distribution.listen_to_page_cache_quota.sum ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Memory Distribution: Listen To Page Cache Quota"
+    group_item_label: "Sum"
+  }
+
+  dimension: metrics__memory_distribution__listen_to_page_cache_quota__values {
+    sql: ${TABLE}.metrics.memory_distribution.listen_to_page_cache_quota.values ;;
+    hidden: yes
+  }
+
   dimension: metrics__memory_distribution__listen_to_page_chunk_audio_size__count {
     sql: ${TABLE}.metrics.memory_distribution.listen_to_page_chunk_audio_size.count ;;
     type: number
@@ -19082,6 +19298,50 @@ Previously reported in \"main\" ping `simpleMeasurements`.
 
   dimension: metrics__memory_distribution__places_manager_db_size_after_maintenance__values {
     sql: ${TABLE}.metrics.memory_distribution.places_manager_db_size_after_maintenance.values ;;
+    hidden: yes
+  }
+
+  dimension: metrics__memory_distribution__session_storage_save_bytes_per_tab__count {
+    sql: ${TABLE}.metrics.memory_distribution.session_storage_save_bytes_per_tab.count ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Memory Distribution: Session Storage Save Bytes Per Tab"
+    group_item_label: "Count"
+    description: "This was accidentally sent in the past and is now deprecated. See https://bugzilla.mozilla.org/show_bug.cgi?id=1799509#c5"
+  }
+
+  dimension: metrics__memory_distribution__session_storage_save_bytes_per_tab__sum {
+    sql: ${TABLE}.metrics.memory_distribution.session_storage_save_bytes_per_tab.sum ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Memory Distribution: Session Storage Save Bytes Per Tab"
+    group_item_label: "Sum"
+  }
+
+  dimension: metrics__memory_distribution__session_storage_save_bytes_per_tab__values {
+    sql: ${TABLE}.metrics.memory_distribution.session_storage_save_bytes_per_tab.values ;;
+    hidden: yes
+  }
+
+  dimension: metrics__memory_distribution__session_storage_save_file_size__count {
+    sql: ${TABLE}.metrics.memory_distribution.session_storage_save_file_size.count ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Memory Distribution: Session Storage Save File Size"
+    group_item_label: "Count"
+    description: "This was accidentally sent in the past and is now deprecated. See https://bugzilla.mozilla.org/show_bug.cgi?id=1799509#c5"
+  }
+
+  dimension: metrics__memory_distribution__session_storage_save_file_size__sum {
+    sql: ${TABLE}.metrics.memory_distribution.session_storage_save_file_size.sum ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Memory Distribution: Session Storage Save File Size"
+    group_item_label: "Sum"
+  }
+
+  dimension: metrics__memory_distribution__session_storage_save_file_size__values {
+    sql: ${TABLE}.metrics.memory_distribution.session_storage_save_file_size.values ;;
     hidden: yes
   }
 
@@ -50082,6 +50342,73 @@ Previously reported in \"main\" ping `simpleMeasurements`.
     hidden: yes
   }
 
+  dimension: metrics__timing_distribution__session_storage_save_duration__bucket_count {
+    sql: ${TABLE}.metrics.timing_distribution.session_storage_save_duration.bucket_count ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Timing Distribution: Session Storage Save Duration"
+    group_item_label: "Bucket Count"
+  }
+
+  dimension: metrics__timing_distribution__session_storage_save_duration__count {
+    sql: ${TABLE}.metrics.timing_distribution.session_storage_save_duration.count ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Timing Distribution: Session Storage Save Duration"
+    group_item_label: "Count"
+    description: "This was accidentally sent in the past and is now deprecated. See https://bugzilla.mozilla.org/show_bug.cgi?id=1799509#c5"
+  }
+
+  dimension: metrics__timing_distribution__session_storage_save_duration__histogram_type {
+    sql: ${TABLE}.metrics.timing_distribution.session_storage_save_duration.histogram_type ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Timing Distribution: Session Storage Save Duration"
+    group_item_label: "Histogram Type"
+  }
+
+  dimension: metrics__timing_distribution__session_storage_save_duration__overflow {
+    sql: ${TABLE}.metrics.timing_distribution.session_storage_save_duration.overflow ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Timing Distribution: Session Storage Save Duration"
+    group_item_label: "Overflow"
+  }
+
+  dimension: metrics__timing_distribution__session_storage_save_duration__range {
+    sql: ${TABLE}.metrics.timing_distribution.session_storage_save_duration.range ;;
+    hidden: yes
+  }
+
+  dimension: metrics__timing_distribution__session_storage_save_duration__sum {
+    sql: ${TABLE}.metrics.timing_distribution.session_storage_save_duration.sum ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Timing Distribution: Session Storage Save Duration"
+    group_item_label: "Sum"
+  }
+
+  dimension: metrics__timing_distribution__session_storage_save_duration__time_unit {
+    sql: ${TABLE}.metrics.timing_distribution.session_storage_save_duration.time_unit ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Timing Distribution: Session Storage Save Duration"
+    group_item_label: "Time Unit"
+  }
+
+  dimension: metrics__timing_distribution__session_storage_save_duration__underflow {
+    sql: ${TABLE}.metrics.timing_distribution.session_storage_save_duration.underflow ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Timing Distribution: Session Storage Save Duration"
+    group_item_label: "Underflow"
+  }
+
+  dimension: metrics__timing_distribution__session_storage_save_duration__values {
+    sql: ${TABLE}.metrics.timing_distribution.session_storage_save_duration.values ;;
+    hidden: yes
+  }
+
   dimension: metrics__timing_distribution__slow_script_warning_notify_delay__bucket_count {
     sql: ${TABLE}.metrics.timing_distribution.slow_script_warning_notify_delay.bucket_count ;;
     type: number
@@ -57569,6 +57896,34 @@ view: metrics_table__metrics__custom_distribution__security_referrer_policy_coun
 }
 
 view: metrics_table__metrics__custom_distribution__security_ui_events__values {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    type: number
+    suggest_persist_for: "24 hours"
+  }
+}
+
+view: metrics_table__metrics__custom_distribution__session_storage_engine_state_length__values {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    type: number
+    suggest_persist_for: "24 hours"
+  }
+}
+
+view: metrics_table__metrics__custom_distribution__session_storage_history_entries__values {
   dimension: key {
     sql: ${TABLE}.key ;;
     type: string
@@ -72601,6 +72956,76 @@ view: metrics_table__metrics__memory_distribution__javascript_gc_nursery_bytes__
   }
 }
 
+view: metrics_table__metrics__memory_distribution__listen_to_page_app_cache_size__values {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    type: number
+    suggest_persist_for: "24 hours"
+  }
+}
+
+view: metrics_table__metrics__memory_distribution__listen_to_page_audio_cache_size__values {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    type: number
+    suggest_persist_for: "24 hours"
+  }
+}
+
+view: metrics_table__metrics__memory_distribution__listen_to_page_cache_allocatable_space__values {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    type: number
+    suggest_persist_for: "24 hours"
+  }
+}
+
+view: metrics_table__metrics__memory_distribution__listen_to_page_cache_free_space__values {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    type: number
+    suggest_persist_for: "24 hours"
+  }
+}
+
+view: metrics_table__metrics__memory_distribution__listen_to_page_cache_quota__values {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    type: number
+    suggest_persist_for: "24 hours"
+  }
+}
+
 view: metrics_table__metrics__memory_distribution__listen_to_page_chunk_audio_size__values {
   dimension: key {
     sql: ${TABLE}.key ;;
@@ -72994,6 +73419,34 @@ view: metrics_table__metrics__memory_distribution__performance_clone_deserialize
 }
 
 view: metrics_table__metrics__memory_distribution__places_manager_db_size_after_maintenance__values {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    type: number
+    suggest_persist_for: "24 hours"
+  }
+}
+
+view: metrics_table__metrics__memory_distribution__session_storage_save_bytes_per_tab__values {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    type: number
+    suggest_persist_for: "24 hours"
+  }
+}
+
+view: metrics_table__metrics__memory_distribution__session_storage_save_file_size__values {
   dimension: key {
     sql: ${TABLE}.key ;;
     type: string
@@ -78888,6 +79341,20 @@ view: metrics_table__metrics__timing_distribution__service_worker_launch_time__v
 }
 
 view: metrics_table__metrics__timing_distribution__service_worker_registration_loading__values {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    type: number
+    suggest_persist_for: "24 hours"
+  }
+}
+
+view: metrics_table__metrics__timing_distribution__session_storage_save_duration__values {
   dimension: key {
     sql: ${TABLE}.key ;;
     type: string
