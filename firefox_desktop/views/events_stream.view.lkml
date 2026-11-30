@@ -5523,10 +5523,11 @@ view: events_stream {
 * The action taken on the page. Possible values are: `clicked`, `clicked_accept`, `clicked_reject`, `clicked_more_options`, `expanded`, `submitted`.
 * whether the user saved or canceled
 * User's action on the dialogue - \"view\" (impression), \"try_it_now\", \"close\"
-* Whether the toggle was used to enable or disable auto-open. Possible values are `enabled` and `disabled`.
 * How this click happened
 * Whether the panel was hidden or shown.
-* Which action was clicked, e.g., ai, search..."
+* Which action was clicked, e.g., ai, search, copy.
+* Which action was toggled, e.g., ai, search, copy, master.
+* Whether the toggle was used to enable ..."
   }
 
   dimension: extras__string__action_id {

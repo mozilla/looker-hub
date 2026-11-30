@@ -2904,6 +2904,11 @@ Will likely be obsoleted by bug 1641989.
     suggest_persist_for: "24 hours"
     group_label: "Metrics: Counter"
     group_item_label: "Fog Unknown Backup Key"
+    description: "How often we're asked to store, load, or clear a key from FOG's `ExternalBackup`
+implementation that FOG doesn't support.
+
+We expect this to be zero at all times.
+"
   }
 
   dimension: metrics__counter__gfx_skipped_composites {
@@ -12997,11 +13002,38 @@ Available keys are:
   dimension: metrics__labeled_counter__networking_doh_ddr_discovery {
     sql: ${TABLE}.metrics.labeled_counter.networking_doh_ddr_discovery ;;
     hidden: yes
+    description: "RFC 9462 DDR (Discovery of Designated Resolvers) funnel. Each label counts how many DDR discovery attempts reached that stage:
+  total - a DDR discovery attempt was started
+  svcb_result - a native SVCB record for _dns.resolver.arpa was returned
+  dohpath - the record advertised a usable DoH designated resolver
+            (an HTTP ALPN, a valid RFC 9461 dohpath and a usable
+            TargetName)
+  connection - the test query connected to the designated resolver,
+               including connections whose TLS handshake then failed
+  cert_match - the resolver's TLS certificate covered one of the
+               configured unencrypted resolver IPs
+The stages are nested (total >= svcb_result >= dohpath >= connection >= cert_match), so ratios between labels give the per-stage success rate.
+"
   }
 
   dimension: metrics__labeled_counter__networking_doh_ddr_result {
     sql: ${TABLE}.metrics.labeled_counter.networking_doh_ddr_result ;;
     hidden: yes
+    description: "RFC 9462 DDR (Discovery of Designated Resolvers) outcome. Unlike doh_ddr_discovery (a cumulative funnel), each DDR attempt increments exactly one label here - the last stage it reached:
+  no_native_support - SVCB records can't be resolved with the native
+                      resolver on this platform or configuration
+  no_svcb - no native SVCB record for _dns.resolver.arpa was returned
+  no_dohpath - got an SVCB record but no usable DoH designated resolver
+  no_resolver_addrs - found a designated resolver but the addresses of
+                      the unencrypted resolvers could not be determined,
+                      so it could not be verified
+  no_connection - found a designated resolver but the test query failed
+                  to connect
+  tls_failed - connected but the TLS handshake failed, e.g. because the
+               certificate is untrusted, expired or doesn't cover the
+               resolver's name
+  no_cert_match - connected but the resolver's certificate did not cover
+                  any"
   }
 
   dimension: metrics__labeled_counter__networking_fetch_keepalive_discard_count {
