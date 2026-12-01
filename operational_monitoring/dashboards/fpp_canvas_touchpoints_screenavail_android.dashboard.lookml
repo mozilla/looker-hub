@@ -10,8 +10,8 @@
   preferred_viewer: dashboards-next
 
   elements:
-  - title: Ad Clicks
-    name: Ad Clicks_mean
+  - title: Tagged Sap Searches
+    name: Tagged Sap Searches_mean
     note_state: expanded
     note_display: above
     note_text: Mean
@@ -26,7 +26,7 @@
       fpp_canvas_touchpoints_screenavail_android.branch
     ]
     filters:
-      fpp_canvas_touchpoints_screenavail_android.metric: 'ad_clicks'
+      fpp_canvas_touchpoints_screenavail_android.metric: 'tagged_sap_searches'
       fpp_canvas_touchpoints_screenavail_android.statistic: mean
     row: 0
     col: 0
@@ -112,8 +112,8 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: Tagged Sap Searches
-    name: Tagged Sap Searches_mean
+  - title: Retained
+    name: Retained_mean
     note_state: expanded
     note_display: above
     note_text: Mean
@@ -128,7 +128,7 @@
       fpp_canvas_touchpoints_screenavail_android.branch
     ]
     filters:
-      fpp_canvas_touchpoints_screenavail_android.metric: 'tagged_sap_searches'
+      fpp_canvas_touchpoints_screenavail_android.metric: 'retained'
       fpp_canvas_touchpoints_screenavail_android.statistic: mean
     row: 10
     col: 12
@@ -180,8 +180,8 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: Active Hours
-    name: Active Hours_mean
+  - title: Ad Clicks
+    name: Ad Clicks_mean
     note_state: expanded
     note_display: above
     note_text: Mean
@@ -196,7 +196,7 @@
       fpp_canvas_touchpoints_screenavail_android.branch
     ]
     filters:
-      fpp_canvas_touchpoints_screenavail_android.metric: 'active_hours'
+      fpp_canvas_touchpoints_screenavail_android.metric: 'ad_clicks'
       fpp_canvas_touchpoints_screenavail_android.statistic: mean
     row: 20
     col: 12
@@ -214,8 +214,8 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: Retained
-    name: Retained_mean
+  - title: Active Hours
+    name: Active Hours_mean
     note_state: expanded
     note_display: above
     note_text: Mean
@@ -230,7 +230,7 @@
       fpp_canvas_touchpoints_screenavail_android.branch
     ]
     filters:
-      fpp_canvas_touchpoints_screenavail_android.metric: 'retained'
+      fpp_canvas_touchpoints_screenavail_android.metric: 'active_hours'
       fpp_canvas_touchpoints_screenavail_android.statistic: mean
     row: 30
     col: 0
