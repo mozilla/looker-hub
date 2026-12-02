@@ -23,6 +23,18 @@ view: equativ_line_item_delivery {
     suggest_persist_for: "24 hours"
   }
 
+  dimension: average_daily_remaining_clicks {
+    sql: ${TABLE}.average_daily_remaining_clicks ;;
+    type: number
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: average_daily_remaining_impressions {
+    sql: ${TABLE}.average_daily_remaining_impressions ;;
+    type: number
+    suggest_persist_for: "24 hours"
+  }
+
   dimension: booked_rate {
     sql: ${TABLE}.booked_rate ;;
     type: number
