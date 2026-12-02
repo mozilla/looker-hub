@@ -58,6 +58,11 @@ explore: microsurvey {
     sql: LEFT JOIN UNNEST(${microsurvey__events.extra}) AS microsurvey__events__extra ;;
   }
 
+  join: microsurvey__events__flows {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${microsurvey__events.flows}) AS microsurvey__events__flows ;;
+  }
+
   persist_with: microsurvey_last_updated
 
   always_filter: {

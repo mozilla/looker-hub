@@ -43,9 +43,19 @@ explore: addons {
     sql: LEFT JOIN UNNEST(${addons__events.extra}) AS addons__events__extra ;;
   }
 
+  join: addons__events__flows {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${addons__events.flows}) AS addons__events__flows ;;
+  }
+
   join: addons__ping_info__experiments {
     relationship: one_to_many
     sql: LEFT JOIN UNNEST(${addons.ping_info__experiments}) AS addons__ping_info__experiments ;;
+  }
+
+  join: addons__ping_info__server_knobs_config__flows_enabled {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${addons.ping_info__server_knobs_config__flows_enabled}) AS addons__ping_info__server_knobs_config__flows_enabled ;;
   }
 
   join: addons__ping_info__server_knobs_config__metrics_enabled {

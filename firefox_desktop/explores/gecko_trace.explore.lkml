@@ -43,9 +43,19 @@ explore: gecko_trace {
     sql: LEFT JOIN UNNEST(${gecko_trace__events.extra}) AS gecko_trace__events__extra ;;
   }
 
+  join: gecko_trace__events__flows {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${gecko_trace__events.flows}) AS gecko_trace__events__flows ;;
+  }
+
   join: gecko_trace__ping_info__experiments {
     relationship: one_to_many
     sql: LEFT JOIN UNNEST(${gecko_trace.ping_info__experiments}) AS gecko_trace__ping_info__experiments ;;
+  }
+
+  join: gecko_trace__ping_info__server_knobs_config__flows_enabled {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${gecko_trace.ping_info__server_knobs_config__flows_enabled}) AS gecko_trace__ping_info__server_knobs_config__flows_enabled ;;
   }
 
   join: gecko_trace__ping_info__server_knobs_config__metrics_enabled {

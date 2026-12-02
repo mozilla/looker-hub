@@ -43,6 +43,11 @@ explore: urlbar_keyword_exposure {
     sql: LEFT JOIN UNNEST(${urlbar_keyword_exposure__events.extra}) AS urlbar_keyword_exposure__events__extra ;;
   }
 
+  join: urlbar_keyword_exposure__events__flows {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${urlbar_keyword_exposure__events.flows}) AS urlbar_keyword_exposure__events__flows ;;
+  }
+
   persist_with: urlbar_keyword_exposure_last_updated
 
   always_filter: {

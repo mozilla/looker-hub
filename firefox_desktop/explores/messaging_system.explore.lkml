@@ -58,9 +58,19 @@ explore: messaging_system {
     sql: LEFT JOIN UNNEST(${messaging_system__events.extra}) AS messaging_system__events__extra ;;
   }
 
+  join: messaging_system__events__flows {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${messaging_system__events.flows}) AS messaging_system__events__flows ;;
+  }
+
   join: messaging_system__ping_info__experiments {
     relationship: one_to_many
     sql: LEFT JOIN UNNEST(${messaging_system.ping_info__experiments}) AS messaging_system__ping_info__experiments ;;
+  }
+
+  join: messaging_system__ping_info__server_knobs_config__flows_enabled {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${messaging_system.ping_info__server_knobs_config__flows_enabled}) AS messaging_system__ping_info__server_knobs_config__flows_enabled ;;
   }
 
   join: messaging_system__ping_info__server_knobs_config__metrics_enabled {

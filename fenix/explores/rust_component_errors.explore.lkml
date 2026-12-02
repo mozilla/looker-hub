@@ -43,9 +43,19 @@ explore: rust_component_errors {
     sql: LEFT JOIN UNNEST(${rust_component_errors__events.extra}) AS rust_component_errors__events__extra ;;
   }
 
+  join: rust_component_errors__events__flows {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${rust_component_errors__events.flows}) AS rust_component_errors__events__flows ;;
+  }
+
   join: rust_component_errors__ping_info__experiments {
     relationship: one_to_many
     sql: LEFT JOIN UNNEST(${rust_component_errors.ping_info__experiments}) AS rust_component_errors__ping_info__experiments ;;
+  }
+
+  join: rust_component_errors__ping_info__server_knobs_config__flows_enabled {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${rust_component_errors.ping_info__server_knobs_config__flows_enabled}) AS rust_component_errors__ping_info__server_knobs_config__flows_enabled ;;
   }
 
   join: rust_component_errors__ping_info__server_knobs_config__metrics_enabled {

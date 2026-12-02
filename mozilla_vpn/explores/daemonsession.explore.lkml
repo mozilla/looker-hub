@@ -43,9 +43,19 @@ explore: daemonsession {
     sql: LEFT JOIN UNNEST(${daemonsession__events.extra}) AS daemonsession__events__extra ;;
   }
 
+  join: daemonsession__events__flows {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${daemonsession__events.flows}) AS daemonsession__events__flows ;;
+  }
+
   join: daemonsession__ping_info__experiments {
     relationship: one_to_many
     sql: LEFT JOIN UNNEST(${daemonsession.ping_info__experiments}) AS daemonsession__ping_info__experiments ;;
+  }
+
+  join: daemonsession__ping_info__server_knobs_config__flows_enabled {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${daemonsession.ping_info__server_knobs_config__flows_enabled}) AS daemonsession__ping_info__server_knobs_config__flows_enabled ;;
   }
 
   join: daemonsession__ping_info__server_knobs_config__metrics_enabled {

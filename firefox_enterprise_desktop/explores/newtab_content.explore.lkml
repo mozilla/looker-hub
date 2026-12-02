@@ -48,6 +48,11 @@ explore: newtab_content {
     sql: LEFT JOIN UNNEST(${newtab_content__events.extra}) AS newtab_content__events__extra ;;
   }
 
+  join: newtab_content__events__flows {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${newtab_content__events.flows}) AS newtab_content__events__flows ;;
+  }
+
   persist_with: newtab_content_last_updated
 
   always_filter: {

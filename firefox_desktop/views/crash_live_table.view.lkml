@@ -1091,6 +1091,11 @@ view: crash_live_table {
     group_item_label: "Events Ping Acceleration Factor"
   }
 
+  dimension: ping_info__server_knobs_config__flows_enabled {
+    sql: ${TABLE}.ping_info.server_knobs_config.flows_enabled ;;
+    hidden: yes
+  }
+
   dimension: ping_info__server_knobs_config__metrics_enabled {
     sql: ${TABLE}.ping_info.server_knobs_config.metrics_enabled ;;
     hidden: yes
@@ -1149,6 +1154,11 @@ view: crash_live_table__events {
 
   dimension: extra {
     sql: ${TABLE}.extra ;;
+    hidden: yes
+  }
+
+  dimension: flows {
+    sql: ${TABLE}.flows ;;
     hidden: yes
   }
 
@@ -1219,6 +1229,20 @@ view: crash_live_table__events__extra {
   }
 }
 
+view: crash_live_table__events__flows {
+  dimension: name {
+    sql: ${TABLE}.name ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: seq {
+    sql: ${TABLE}.seq ;;
+    type: number
+    suggest_persist_for: "24 hours"
+  }
+}
+
 view: crash_live_table__ping_info__experiments {
   dimension: key {
     sql: ${TABLE}.key ;;
@@ -1248,6 +1272,20 @@ view: crash_live_table__ping_info__experiments {
     suggest_persist_for: "24 hours"
     group_label: "Value: Extra"
     group_item_label: "Type"
+  }
+}
+
+view: crash_live_table__ping_info__server_knobs_config__flows_enabled {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    type: yesno
+    suggest_persist_for: "24 hours"
   }
 }
 

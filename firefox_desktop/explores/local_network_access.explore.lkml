@@ -43,6 +43,11 @@ explore: local_network_access {
     sql: LEFT JOIN UNNEST(${local_network_access__events.extra}) AS local_network_access__events__extra ;;
   }
 
+  join: local_network_access__events__flows {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${local_network_access__events.flows}) AS local_network_access__events__flows ;;
+  }
+
   persist_with: local_network_access_last_updated
 
   always_filter: {

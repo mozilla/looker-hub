@@ -63,9 +63,19 @@ explore: creditcards_sync {
     sql: LEFT JOIN UNNEST(${creditcards_sync__events.extra}) AS creditcards_sync__events__extra ;;
   }
 
+  join: creditcards_sync__events__flows {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${creditcards_sync__events.flows}) AS creditcards_sync__events__flows ;;
+  }
+
   join: creditcards_sync__ping_info__experiments {
     relationship: one_to_many
     sql: LEFT JOIN UNNEST(${creditcards_sync.ping_info__experiments}) AS creditcards_sync__ping_info__experiments ;;
+  }
+
+  join: creditcards_sync__ping_info__server_knobs_config__flows_enabled {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${creditcards_sync.ping_info__server_knobs_config__flows_enabled}) AS creditcards_sync__ping_info__server_knobs_config__flows_enabled ;;
   }
 
   join: creditcards_sync__ping_info__server_knobs_config__metrics_enabled {

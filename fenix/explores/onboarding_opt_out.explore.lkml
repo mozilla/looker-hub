@@ -43,6 +43,11 @@ explore: onboarding_opt_out {
     sql: LEFT JOIN UNNEST(${onboarding_opt_out__events.extra}) AS onboarding_opt_out__events__extra ;;
   }
 
+  join: onboarding_opt_out__events__flows {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${onboarding_opt_out__events.flows}) AS onboarding_opt_out__events__flows ;;
+  }
+
   persist_with: onboarding_opt_out_last_updated
 
   always_filter: {

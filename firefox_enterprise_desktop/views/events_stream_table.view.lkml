@@ -1471,7 +1471,9 @@ view: events_stream_table {
     suggest_persist_for: "24 hours"
     group_label: "Extras: Boolean"
     group_item_label: "Recovered"
-    description: "Whether the engine became ready again after the recovery attempt"
+    description: "Depending on the type of event:
+* Whether the engine became ready again after the recovery attempt
+* Whether the NSS key decrypted the card."
   }
 
   dimension: extras__boolean__reopened_after_removal {

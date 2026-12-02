@@ -43,6 +43,11 @@ explore: pageload_domain {
     sql: LEFT JOIN UNNEST(${pageload_domain__events.extra}) AS pageload_domain__events__extra ;;
   }
 
+  join: pageload_domain__events__flows {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${pageload_domain__events.flows}) AS pageload_domain__events__flows ;;
+  }
+
   persist_with: pageload_domain_last_updated
 
   always_filter: {

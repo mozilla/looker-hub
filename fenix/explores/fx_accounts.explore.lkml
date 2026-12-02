@@ -43,9 +43,19 @@ explore: fx_accounts {
     sql: LEFT JOIN UNNEST(${fx_accounts__events.extra}) AS fx_accounts__events__extra ;;
   }
 
+  join: fx_accounts__events__flows {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${fx_accounts__events.flows}) AS fx_accounts__events__flows ;;
+  }
+
   join: fx_accounts__ping_info__experiments {
     relationship: one_to_many
     sql: LEFT JOIN UNNEST(${fx_accounts.ping_info__experiments}) AS fx_accounts__ping_info__experiments ;;
+  }
+
+  join: fx_accounts__ping_info__server_knobs_config__flows_enabled {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${fx_accounts.ping_info__server_knobs_config__flows_enabled}) AS fx_accounts__ping_info__server_knobs_config__flows_enabled ;;
   }
 
   join: fx_accounts__ping_info__server_knobs_config__metrics_enabled {

@@ -43,9 +43,19 @@ explore: spoc {
     sql: LEFT JOIN UNNEST(${spoc__events.extra}) AS spoc__events__extra ;;
   }
 
+  join: spoc__events__flows {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${spoc__events.flows}) AS spoc__events__flows ;;
+  }
+
   join: spoc__ping_info__experiments {
     relationship: one_to_many
     sql: LEFT JOIN UNNEST(${spoc.ping_info__experiments}) AS spoc__ping_info__experiments ;;
+  }
+
+  join: spoc__ping_info__server_knobs_config__flows_enabled {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${spoc.ping_info__server_knobs_config__flows_enabled}) AS spoc__ping_info__server_knobs_config__flows_enabled ;;
   }
 
   join: spoc__ping_info__server_knobs_config__metrics_enabled {

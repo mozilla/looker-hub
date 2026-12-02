@@ -104,6 +104,11 @@ view: newtab_live_table__events {
     description: "Extras"
   }
 
+  dimension: flows {
+    sql: ${TABLE}.flows ;;
+    hidden: yes
+  }
+
   dimension: name {
     sql: ${TABLE}.name ;;
     type: string
@@ -172,5 +177,19 @@ view: newtab_live_table__events__extra {
     type: string
     suggest_persist_for: "24 hours"
     description: "Value"
+  }
+}
+
+view: newtab_live_table__events__flows {
+  dimension: name {
+    sql: ${TABLE}.name ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: seq {
+    sql: ${TABLE}.seq ;;
+    type: number
+    suggest_persist_for: "24 hours"
   }
 }

@@ -43,9 +43,19 @@ explore: onboarding {
     sql: LEFT JOIN UNNEST(${onboarding__events.extra}) AS onboarding__events__extra ;;
   }
 
+  join: onboarding__events__flows {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${onboarding__events.flows}) AS onboarding__events__flows ;;
+  }
+
   join: onboarding__ping_info__experiments {
     relationship: one_to_many
     sql: LEFT JOIN UNNEST(${onboarding.ping_info__experiments}) AS onboarding__ping_info__experiments ;;
+  }
+
+  join: onboarding__ping_info__server_knobs_config__flows_enabled {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${onboarding.ping_info__server_knobs_config__flows_enabled}) AS onboarding__ping_info__server_knobs_config__flows_enabled ;;
   }
 
   join: onboarding__ping_info__server_knobs_config__metrics_enabled {

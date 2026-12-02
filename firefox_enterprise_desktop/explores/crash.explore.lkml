@@ -43,9 +43,19 @@ explore: crash {
     sql: LEFT JOIN UNNEST(${crash__events.extra}) AS crash__events__extra ;;
   }
 
+  join: crash__events__flows {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${crash__events.flows}) AS crash__events__flows ;;
+  }
+
   join: crash__ping_info__experiments {
     relationship: one_to_many
     sql: LEFT JOIN UNNEST(${crash.ping_info__experiments}) AS crash__ping_info__experiments ;;
+  }
+
+  join: crash__ping_info__server_knobs_config__flows_enabled {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${crash.ping_info__server_knobs_config__flows_enabled}) AS crash__ping_info__server_knobs_config__flows_enabled ;;
   }
 
   join: crash__ping_info__server_knobs_config__metrics_enabled {

@@ -330,7 +330,10 @@ view: events_stream {
     suggest_persist_for: "24 hours"
     group_label: "Extras: Boolean"
     group_item_label: "App Foreground"
-    description: "Whether or not the app was in the foreground when the tab was killed."
+    description: "Depending on the type of event:
+* Whether or not the app was in the foreground when the tab was killed.
+* Whether app was in the foreground when the window was closed.
+* Whether app was in the foreground when the window was expanded."
   }
 
   dimension: extras__boolean__auto_show {
@@ -1208,6 +1211,15 @@ view: events_stream {
     group_label: "Extras: Boolean"
     group_item_label: "Psi Available"
     description: "PSI values are available."
+  }
+
+  dimension: extras__boolean__recovered {
+    sql: ${TABLE}.extras.boolean.recovered ;;
+    type: yesno
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Boolean"
+    group_item_label: "Recovered"
+    description: "Whether the NSS key decrypted the card."
   }
 
   dimension: extras__boolean__referrer_is_fenix {

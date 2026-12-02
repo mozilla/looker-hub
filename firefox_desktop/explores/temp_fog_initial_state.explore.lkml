@@ -43,9 +43,19 @@ explore: temp_fog_initial_state {
     sql: LEFT JOIN UNNEST(${temp_fog_initial_state__events.extra}) AS temp_fog_initial_state__events__extra ;;
   }
 
+  join: temp_fog_initial_state__events__flows {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${temp_fog_initial_state__events.flows}) AS temp_fog_initial_state__events__flows ;;
+  }
+
   join: temp_fog_initial_state__ping_info__experiments {
     relationship: one_to_many
     sql: LEFT JOIN UNNEST(${temp_fog_initial_state.ping_info__experiments}) AS temp_fog_initial_state__ping_info__experiments ;;
+  }
+
+  join: temp_fog_initial_state__ping_info__server_knobs_config__flows_enabled {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${temp_fog_initial_state.ping_info__server_knobs_config__flows_enabled}) AS temp_fog_initial_state__ping_info__server_knobs_config__flows_enabled ;;
   }
 
   join: temp_fog_initial_state__ping_info__server_knobs_config__metrics_enabled {

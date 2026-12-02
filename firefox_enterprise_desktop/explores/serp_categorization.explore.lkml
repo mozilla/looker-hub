@@ -43,6 +43,11 @@ explore: serp_categorization {
     sql: LEFT JOIN UNNEST(${serp_categorization__events.extra}) AS serp_categorization__events__extra ;;
   }
 
+  join: serp_categorization__events__flows {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${serp_categorization__events.flows}) AS serp_categorization__events__flows ;;
+  }
+
   persist_with: serp_categorization_last_updated
 
   always_filter: {

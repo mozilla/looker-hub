@@ -43,6 +43,11 @@ explore: fx_suggest_api {
     sql: LEFT JOIN UNNEST(${fx_suggest_api__events.extra}) AS fx_suggest_api__events__extra ;;
   }
 
+  join: fx_suggest_api__events__flows {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${fx_suggest_api__events.flows}) AS fx_suggest_api__events__flows ;;
+  }
+
   persist_with: fx_suggest_api_last_updated
 
   always_filter: {

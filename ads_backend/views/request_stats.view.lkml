@@ -773,6 +773,12 @@ view: request_stats {
     description: "The number of 'events' pings to accelerate each session, plus one."
   }
 
+  dimension: ping_info__server_knobs_config__flows_enabled {
+    sql: ${TABLE}.ping_info.server_knobs_config.flows_enabled ;;
+    hidden: yes
+    description: "Map of flow names to boolean values indicating whether the flow is enabled"
+  }
+
   dimension: ping_info__server_knobs_config__metrics_enabled {
     sql: ${TABLE}.ping_info.server_knobs_config.metrics_enabled ;;
     hidden: yes
@@ -893,6 +899,12 @@ view: request_stats__events {
     hidden: yes
   }
 
+  dimension: flows {
+    sql: ${TABLE}.flows ;;
+    hidden: yes
+    description: "The active flow instances this event belongs to, in alphabetical order by flow name. Absent for events that belong to no active flow instance."
+  }
+
   dimension: name {
     sql: ${TABLE}.name ;;
     type: string
@@ -965,6 +977,22 @@ view: request_stats__events__extra {
   }
 }
 
+view: request_stats__events__flows {
+  dimension: name {
+    sql: ${TABLE}.name ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    description: "The flow's name, as declared in the product's flows.yaml."
+  }
+
+  dimension: seq {
+    sql: ${TABLE}.seq ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    description: "The instance's sequence number within its session, starting at 0. Together with the event's session_id, identifies the instance."
+  }
+}
+
 view: request_stats__metrics__labeled_boolean__ad_flags {
   dimension: key {
     sql: ${TABLE}.key ;;
@@ -1022,6 +1050,20 @@ view: request_stats__ping_info__experiments {
     suggest_persist_for: "24 hours"
     group_label: "Value: Extra"
     group_item_label: "Type"
+  }
+}
+
+view: request_stats__ping_info__server_knobs_config__flows_enabled {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    type: yesno
+    suggest_persist_for: "24 hours"
   }
 }
 

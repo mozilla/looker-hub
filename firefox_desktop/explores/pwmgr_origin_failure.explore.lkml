@@ -43,6 +43,11 @@ explore: pwmgr_origin_failure {
     sql: LEFT JOIN UNNEST(${pwmgr_origin_failure__events.extra}) AS pwmgr_origin_failure__events__extra ;;
   }
 
+  join: pwmgr_origin_failure__events__flows {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${pwmgr_origin_failure__events.flows}) AS pwmgr_origin_failure__events__flows ;;
+  }
+
   persist_with: pwmgr_origin_failure_last_updated
 
   always_filter: {

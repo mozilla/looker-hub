@@ -1064,6 +1064,15 @@ view: events_stream {
     description: "The system language code of the user's device."
   }
 
+  dimension: extras__string__diagnostics {
+    sql: ${TABLE}.extras.string.diagnostics ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: String"
+    group_item_label: "Diagnostics"
+    description: "The stored value's type, value and the UserDefaults domains containing it, e.g. \"type: bool, val: 1, dom: app\"."
+  }
+
   dimension: extras__string__disabled_engines {
     sql: ${TABLE}.extras.string.disabled_engines ;;
     type: string

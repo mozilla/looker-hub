@@ -63,9 +63,19 @@ explore: history_sync {
     sql: LEFT JOIN UNNEST(${history_sync__events.extra}) AS history_sync__events__extra ;;
   }
 
+  join: history_sync__events__flows {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${history_sync__events.flows}) AS history_sync__events__flows ;;
+  }
+
   join: history_sync__ping_info__experiments {
     relationship: one_to_many
     sql: LEFT JOIN UNNEST(${history_sync.ping_info__experiments}) AS history_sync__ping_info__experiments ;;
+  }
+
+  join: history_sync__ping_info__server_knobs_config__flows_enabled {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${history_sync.ping_info__server_knobs_config__flows_enabled}) AS history_sync__ping_info__server_knobs_config__flows_enabled ;;
   }
 
   join: history_sync__ping_info__server_knobs_config__metrics_enabled {

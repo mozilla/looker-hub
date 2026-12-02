@@ -43,6 +43,11 @@ explore: user_characteristics {
     sql: LEFT JOIN UNNEST(${user_characteristics__events.extra}) AS user_characteristics__events__extra ;;
   }
 
+  join: user_characteristics__events__flows {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${user_characteristics__events.flows}) AS user_characteristics__events__flows ;;
+  }
+
   persist_with: user_characteristics_last_updated
 
   always_filter: {

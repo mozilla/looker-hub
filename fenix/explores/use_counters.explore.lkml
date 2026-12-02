@@ -53,9 +53,19 @@ explore: use_counters {
     sql: LEFT JOIN UNNEST(${use_counters__events.extra}) AS use_counters__events__extra ;;
   }
 
+  join: use_counters__events__flows {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${use_counters__events.flows}) AS use_counters__events__flows ;;
+  }
+
   join: use_counters__ping_info__experiments {
     relationship: one_to_many
     sql: LEFT JOIN UNNEST(${use_counters.ping_info__experiments}) AS use_counters__ping_info__experiments ;;
+  }
+
+  join: use_counters__ping_info__server_knobs_config__flows_enabled {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${use_counters.ping_info__server_knobs_config__flows_enabled}) AS use_counters__ping_info__server_knobs_config__flows_enabled ;;
   }
 
   join: use_counters__ping_info__server_knobs_config__metrics_enabled {

@@ -403,6 +403,12 @@ view: fx_suggest_api_table__events {
     hidden: yes
   }
 
+  dimension: flows {
+    sql: ${TABLE}.flows ;;
+    hidden: yes
+    description: "The active flow instances this event belongs to, in alphabetical order by flow name. Absent for events that belong to no active flow instance."
+  }
+
   dimension: name {
     sql: ${TABLE}.name ;;
     type: string
@@ -472,5 +478,21 @@ view: fx_suggest_api_table__events__extra {
     sql: ${TABLE}.value ;;
     type: string
     suggest_persist_for: "24 hours"
+  }
+}
+
+view: fx_suggest_api_table__events__flows {
+  dimension: name {
+    sql: ${TABLE}.name ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    description: "The flow's name, as declared in the product's flows.yaml."
+  }
+
+  dimension: seq {
+    sql: ${TABLE}.seq ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    description: "The instance's sequence number within its session, starting at 0. Together with the event's session_id, identifies the instance."
   }
 }

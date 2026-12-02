@@ -43,9 +43,19 @@ explore: first_startup {
     sql: LEFT JOIN UNNEST(${first_startup__events.extra}) AS first_startup__events__extra ;;
   }
 
+  join: first_startup__events__flows {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${first_startup__events.flows}) AS first_startup__events__flows ;;
+  }
+
   join: first_startup__ping_info__experiments {
     relationship: one_to_many
     sql: LEFT JOIN UNNEST(${first_startup.ping_info__experiments}) AS first_startup__ping_info__experiments ;;
+  }
+
+  join: first_startup__ping_info__server_knobs_config__flows_enabled {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${first_startup.ping_info__server_knobs_config__flows_enabled}) AS first_startup__ping_info__server_knobs_config__flows_enabled ;;
   }
 
   join: first_startup__ping_info__server_knobs_config__metrics_enabled {

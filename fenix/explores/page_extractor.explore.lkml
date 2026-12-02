@@ -43,6 +43,11 @@ explore: page_extractor {
     sql: LEFT JOIN UNNEST(${page_extractor__events.extra}) AS page_extractor__events__extra ;;
   }
 
+  join: page_extractor__events__flows {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${page_extractor__events.flows}) AS page_extractor__events__flows ;;
+  }
+
   persist_with: page_extractor_last_updated
 
   always_filter: {

@@ -21746,6 +21746,24 @@ This metric was generated to correspond to the Legacy Telemetry exponential hist
 "
   }
 
+  dimension: metrics__counter__localstorage_database_final_flush_data_loss {
+    label: "Localstorage Database: Final Flush Data Loss"
+    hidden: no
+    sql: ${TABLE}.metrics.counter.localstorage_database_final_flush_data_loss ;;
+    type: number
+    group_label: "Localstorage Database"
+    group_item_label: "Final Flush Data Loss"
+
+    link: {
+      label: "Glean Dictionary reference for Localstorage Database: Final Flush Data Loss"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_enterprise_desktop/metrics/localstorage_database_final_flush_data_loss"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "Counts final LocalStorage flushes that abandon pending writes because acquiring a quota write lease or committing the pending changes failed while the connection was closing. Each increment represents one abandoned batch, not the number of keys or bytes lost. Retryable failures while the connection remains open are not counted.
+"
+  }
+
   dimension: metrics__timing_distribution__localstorage_database_new_object_setup_time__sum {
     label: "Localstorage Database: New Object Setup Time Sum"
     hidden: no
@@ -40198,6 +40216,12 @@ Most samples are expected to be below the 10s timeout used.
     description: "The number of 'events' pings to accelerate each session, plus one."
   }
 
+  dimension: ping_info__server_knobs_config__flows_enabled {
+    sql: ${TABLE}.ping_info.server_knobs_config.flows_enabled ;;
+    hidden: yes
+    description: "Map of flow names to boolean values indicating whether the flow is enabled"
+  }
+
   dimension: ping_info__server_knobs_config__metrics_enabled {
     sql: ${TABLE}.ping_info.server_knobs_config.metrics_enabled ;;
     hidden: yes
@@ -44189,6 +44213,31 @@ Most samples are expected to be below the 10s timeout used.
     link: {
       label: "Glean Dictionary reference for Layout Global Stylesheet Not Found"
       url: "https://dictionary.telemetry.mozilla.org/apps/firefox_enterprise_desktop/metrics/layout_global_stylesheet_not_found"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+  }
+
+  measure: localstorage_database_final_flush_data_loss {
+    type: sum
+    sql: ${metrics__counter__localstorage_database_final_flush_data_loss} ;;
+
+    link: {
+      label: "Glean Dictionary reference for Localstorage Database Final Flush Data Loss"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_enterprise_desktop/metrics/localstorage_database_final_flush_data_loss"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+  }
+
+  measure: localstorage_database_final_flush_data_loss_client_count {
+    type: count_distinct
+    filters: [
+      metrics__counter__localstorage_database_final_flush_data_loss: ">0",
+    ]
+    sql: ${client_info__client_id} ;;
+
+    link: {
+      label: "Glean Dictionary reference for Localstorage Database Final Flush Data Loss"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_enterprise_desktop/metrics/localstorage_database_final_flush_data_loss"
       icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
     }
   }
@@ -71530,6 +71579,12 @@ view: metrics__events {
     hidden: yes
   }
 
+  dimension: flows {
+    sql: ${TABLE}.flows ;;
+    hidden: yes
+    description: "The active flow instances this event belongs to, in alphabetical order by flow name. Absent for events that belong to no active flow instance."
+  }
+
   dimension: name {
     sql: ${TABLE}.name ;;
     type: string
@@ -71599,6 +71654,22 @@ view: metrics__events__extra {
     sql: ${TABLE}.value ;;
     type: string
     suggest_persist_for: "24 hours"
+  }
+}
+
+view: metrics__events__flows {
+  dimension: name {
+    sql: ${TABLE}.name ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    description: "The flow's name, as declared in the product's flows.yaml."
+  }
+
+  dimension: seq {
+    sql: ${TABLE}.seq ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    description: "The instance's sequence number within its session, starting at 0. Together with the event's session_id, identifies the instance."
   }
 }
 
@@ -92295,6 +92366,20 @@ view: metrics__ping_info__experiments {
     suggest_persist_for: "24 hours"
     group_label: "Value: Extra"
     group_item_label: "Type"
+  }
+}
+
+view: metrics__ping_info__server_knobs_config__flows_enabled {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    type: yesno
+    suggest_persist_for: "24 hours"
   }
 }
 

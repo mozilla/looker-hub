@@ -23,9 +23,19 @@ explore: interaction {
     sql: LEFT JOIN UNNEST(${interaction__events.extra}) AS interaction__events__extra ;;
   }
 
+  join: interaction__events__flows {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${interaction__events.flows}) AS interaction__events__flows ;;
+  }
+
   join: interaction__ping_info__experiments {
     relationship: one_to_many
     sql: LEFT JOIN UNNEST(${interaction.ping_info__experiments}) AS interaction__ping_info__experiments ;;
+  }
+
+  join: interaction__ping_info__server_knobs_config__flows_enabled {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${interaction.ping_info__server_knobs_config__flows_enabled}) AS interaction__ping_info__server_knobs_config__flows_enabled ;;
   }
 
   join: interaction__ping_info__server_knobs_config__metrics_enabled {
