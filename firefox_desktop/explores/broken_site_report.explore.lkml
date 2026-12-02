@@ -43,9 +43,19 @@ explore: broken_site_report {
     sql: LEFT JOIN UNNEST(${broken_site_report__events.extra}) AS broken_site_report__events__extra ;;
   }
 
+  join: broken_site_report__events__flows {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${broken_site_report__events.flows}) AS broken_site_report__events__flows ;;
+  }
+
   join: broken_site_report__ping_info__experiments {
     relationship: one_to_many
     sql: LEFT JOIN UNNEST(${broken_site_report.ping_info__experiments}) AS broken_site_report__ping_info__experiments ;;
+  }
+
+  join: broken_site_report__ping_info__server_knobs_config__flows_enabled {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${broken_site_report.ping_info__server_knobs_config__flows_enabled}) AS broken_site_report__ping_info__server_knobs_config__flows_enabled ;;
   }
 
   join: broken_site_report__ping_info__server_knobs_config__metrics_enabled {

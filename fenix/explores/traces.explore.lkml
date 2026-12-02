@@ -43,9 +43,19 @@ explore: traces {
     sql: LEFT JOIN UNNEST(${traces__events.extra}) AS traces__events__extra ;;
   }
 
+  join: traces__events__flows {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${traces__events.flows}) AS traces__events__flows ;;
+  }
+
   join: traces__ping_info__experiments {
     relationship: one_to_many
     sql: LEFT JOIN UNNEST(${traces.ping_info__experiments}) AS traces__ping_info__experiments ;;
+  }
+
+  join: traces__ping_info__server_knobs_config__flows_enabled {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${traces.ping_info__server_knobs_config__flows_enabled}) AS traces__ping_info__server_knobs_config__flows_enabled ;;
   }
 
   join: traces__ping_info__server_knobs_config__metrics_enabled {

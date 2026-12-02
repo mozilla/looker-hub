@@ -43,9 +43,19 @@ explore: temp_baseline {
     sql: LEFT JOIN UNNEST(${temp_baseline__events.extra}) AS temp_baseline__events__extra ;;
   }
 
+  join: temp_baseline__events__flows {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${temp_baseline__events.flows}) AS temp_baseline__events__flows ;;
+  }
+
   join: temp_baseline__ping_info__experiments {
     relationship: one_to_many
     sql: LEFT JOIN UNNEST(${temp_baseline.ping_info__experiments}) AS temp_baseline__ping_info__experiments ;;
+  }
+
+  join: temp_baseline__ping_info__server_knobs_config__flows_enabled {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${temp_baseline.ping_info__server_knobs_config__flows_enabled}) AS temp_baseline__ping_info__server_knobs_config__flows_enabled ;;
   }
 
   join: temp_baseline__ping_info__server_knobs_config__metrics_enabled {

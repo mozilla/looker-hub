@@ -43,6 +43,11 @@ explore: usage_reporting {
     sql: LEFT JOIN UNNEST(${usage_reporting__events.extra}) AS usage_reporting__events__extra ;;
   }
 
+  join: usage_reporting__events__flows {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${usage_reporting__events.flows}) AS usage_reporting__events__flows ;;
+  }
+
   persist_with: usage_reporting_last_updated
 
   always_filter: {

@@ -43,9 +43,19 @@ explore: network_health {
     sql: LEFT JOIN UNNEST(${network_health__events.extra}) AS network_health__events__extra ;;
   }
 
+  join: network_health__events__flows {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${network_health__events.flows}) AS network_health__events__flows ;;
+  }
+
   join: network_health__ping_info__experiments {
     relationship: one_to_many
     sql: LEFT JOIN UNNEST(${network_health.ping_info__experiments}) AS network_health__ping_info__experiments ;;
+  }
+
+  join: network_health__ping_info__server_knobs_config__flows_enabled {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${network_health.ping_info__server_knobs_config__flows_enabled}) AS network_health__ping_info__server_knobs_config__flows_enabled ;;
   }
 
   join: network_health__ping_info__server_knobs_config__metrics_enabled {

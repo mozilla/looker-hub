@@ -43,9 +43,19 @@ explore: update {
     sql: LEFT JOIN UNNEST(${update__events.extra}) AS update__events__extra ;;
   }
 
+  join: update__events__flows {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${update__events.flows}) AS update__events__flows ;;
+  }
+
   join: update__ping_info__experiments {
     relationship: one_to_many
     sql: LEFT JOIN UNNEST(${update.ping_info__experiments}) AS update__ping_info__experiments ;;
+  }
+
+  join: update__ping_info__server_knobs_config__flows_enabled {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${update.ping_info__server_knobs_config__flows_enabled}) AS update__ping_info__server_knobs_config__flows_enabled ;;
   }
 
   join: update__ping_info__server_knobs_config__metrics_enabled {

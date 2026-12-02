@@ -43,6 +43,11 @@ explore: content_decoding_error {
     sql: LEFT JOIN UNNEST(${content_decoding_error__events.extra}) AS content_decoding_error__events__extra ;;
   }
 
+  join: content_decoding_error__events__flows {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${content_decoding_error__events.flows}) AS content_decoding_error__events__flows ;;
+  }
+
   persist_with: content_decoding_error_last_updated
 
   always_filter: {

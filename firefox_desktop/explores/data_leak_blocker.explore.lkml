@@ -43,9 +43,19 @@ explore: data_leak_blocker {
     sql: LEFT JOIN UNNEST(${data_leak_blocker__events.extra}) AS data_leak_blocker__events__extra ;;
   }
 
+  join: data_leak_blocker__events__flows {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${data_leak_blocker__events.flows}) AS data_leak_blocker__events__flows ;;
+  }
+
   join: data_leak_blocker__ping_info__experiments {
     relationship: one_to_many
     sql: LEFT JOIN UNNEST(${data_leak_blocker.ping_info__experiments}) AS data_leak_blocker__ping_info__experiments ;;
+  }
+
+  join: data_leak_blocker__ping_info__server_knobs_config__flows_enabled {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${data_leak_blocker.ping_info__server_knobs_config__flows_enabled}) AS data_leak_blocker__ping_info__server_knobs_config__flows_enabled ;;
   }
 
   join: data_leak_blocker__ping_info__server_knobs_config__metrics_enabled {

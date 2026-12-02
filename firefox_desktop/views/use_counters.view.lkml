@@ -18,7 +18,7 @@ view: use_counters {
       icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
     }
 
-    description: "Counts content documents at destruction, labeled by a combination of signals indicating how ready the document is to adopt Trusted Types. Each document increments exactly one label of the form `doc-{top,sub}_htmlsink-{none,trusted,string}_writesink-{none,trusted,string}_ttcsp-{none,report,enforce}_strictcsp-{none,report,enforce}_created-{0,1}_used-{0,1}_lib-{0,1}_js-{0,1}`. `doc` is `top` for a top-level document and `sub` for a document in a frame, so that frames, which outnumber top-level documents, can be told apart; compare `doc-top` against `use.counter.top_level_content_documents_destroyed`. `htmlsink` is what was passed to a TrustedHTML sink other than `document.write`: `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `setHTMLUnsafe`, `Document.parseHTMLUnsafe`, `Range.createContextualFragment`, `DOMParser.parseFromString` or an iframe's `srcdoc`, and `writesink` what was passed to `document.write` or `document.writeln`: `none` if no such sink was used, `string` if a string was passed at least once, and `trusted` if only `TrustedHTML` was passed. `ttcsp` is the disposition of the `require-trusted-types-for` CSP directive at document destruction, so it includes policies added after load (e.g. by a `<meta>` element). `strictcsp` is the disposition of a strict CSP, i.e. a policy whose directive for script elements contains `'strict-dynamic'` and whose `base-uri` is `'none'`. `created` is whether a Trusted Types policy was created and `used` whether a policy was invoked (explicitly or implicitly as the default policy) for any of `createHTML`, `createScript` or `createScriptURL`, unlike the sinks which only cover HTML sinks; `used` implies `created`. `lib` is whether a library that eases Trusted Types adoption was detected: Lit by its `lit-html` policy, counted even if the CSP blocked it, React by its lookup of `__REACT_DEVTOOLS_GLOBAL_HOOK__` if that global still does not exist after load, or otherwise by that hook holding React or being defined by the page, htmx by an `htmx` global and Angular by an `ng-version` attribute on `body` or one of its first children, all once after the load event. `js` is whether script of the document itself ran, from a script element, an event handler attribute or a `javascript:` URL; with `js-0`, the sinks are `none` and `created`, `used` and `lib` are 0. Only recorded while `dom.security.trusted_types.readiness_telemetry.enabled` is set. Compare against `use.counter.content_documents_destroyed`.
+    description: "Counts content documents at destruction, labeled by a combination of signals indicating how ready the document is to adopt Trusted Types. Each document increments exactly one label of the form `doc-{top,sub}_htmlsink-{none,trusted,string}_writesink-{none,trusted,string}_ttcsp-{none,report,enforce}_strictcsp-{none,report,enforce}_created-{0,1}_used-{0,1}_lib-{0,1}_js-{0,1}`. `doc` is `top` for a top-level document and `sub` for a document in a frame, so that frames, which outnumber top-level documents, can be told apart; compare `doc-top` against `use.counter.top_level_content_documents_destroyed`. `htmlsink` is what was passed to a TrustedHTML sink other than `document.write`: `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `setHTMLUnsafe`, `Document.parseHTMLUnsafe`, `Range.createContextualFragment`, `DOMParser.parseFromString` or an iframe's `srcdoc`, and `writesink` what was passed to `document.write` or `document.writeln`: `none` if no such sink was used, `string` if a string was passed at least once, and `trusted` if only `TrustedHTML` was passed. `ttcsp` is the disposition of the `require-trusted-types-for` CSP directive at document destruction, so it includes policies added after load (e.g. by a `<meta>` element). `strictcsp` is the disposition of a strict CSP, i.e. a policy whose directive for script elements contains `'strict-dynamic'` and whose `base-uri` is `'none'`. `created` is whether a Trusted Types policy was created and `used` whether a policy was invoked (explicitly or implicitly as the default policy) for any of `createHTML`, `createScript` or `createScriptURL`, unlike the sinks which only cover HTML sinks; `used` implies `created`. `lib` is whether a library that eases Trusted Types adoption was detected: Lit by its `lit-html` policy, counted even if the CSP blocked it, React by its lookup of `__REACT_DEVTOOLS_GLOBAL_HOOK__` if that global still does not exist after load, or otherwise by that hook holding React or being defined by the page, htmx by an `htmx` global and Angular by an `ng-version` attribute on `body` or one of its first children, all once after the load event. `js` is whether script of the document itself ran, from a script element, an event handler attribute or a `javascript:` URL; with `js-0`, the sinks are `none` and `created`, `used` and `lib` are 0. Documents that are not web pages only increment `excluded-{top,sub}_{initial,other}`: `initial` for initial `about:blank` documents, `other` for image and media documents, plain text, `view-source:` and documents with an `about:` URL other than `about:srcdoc`, unless `document.open()` gave them the opener's URL. Only recorded while `dom.security.trusted_types.readiness_telemetry.enabled` is set. Compare against `use.counter.content_documents_destroyed`.
 "
   }
 
@@ -54932,6 +54932,12 @@ The labels are the `category.name` identifier of the metric.
     group_label: "Ping Info: Server Knobs Config"
     group_item_label: "Events Ping Acceleration Factor"
     description: "The number of 'events' pings to accelerate each session, plus one."
+  }
+
+  dimension: ping_info__server_knobs_config__flows_enabled {
+    sql: ${TABLE}.ping_info.server_knobs_config.flows_enabled ;;
+    hidden: yes
+    description: "Map of flow names to boolean values indicating whether the flow is enabled"
   }
 
   dimension: ping_info__server_knobs_config__metrics_enabled {
@@ -130675,6 +130681,12 @@ view: use_counters__events {
     hidden: yes
   }
 
+  dimension: flows {
+    sql: ${TABLE}.flows ;;
+    hidden: yes
+    description: "The active flow instances this event belongs to, in alphabetical order by flow name. Absent for events that belong to no active flow instance."
+  }
+
   dimension: name {
     sql: ${TABLE}.name ;;
     type: string
@@ -130747,6 +130759,22 @@ view: use_counters__events__extra {
   }
 }
 
+view: use_counters__events__flows {
+  dimension: name {
+    sql: ${TABLE}.name ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    description: "The flow's name, as declared in the product's flows.yaml."
+  }
+
+  dimension: seq {
+    sql: ${TABLE}.seq ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    description: "The instance's sequence number within its session, starting at 0. Together with the event's session_id, identifies the instance."
+  }
+}
+
 view: use_counters__ping_info__experiments {
   dimension: key {
     sql: ${TABLE}.key ;;
@@ -130776,6 +130804,20 @@ view: use_counters__ping_info__experiments {
     suggest_persist_for: "24 hours"
     group_label: "Value: Extra"
     group_item_label: "Type"
+  }
+}
+
+view: use_counters__ping_info__server_knobs_config__flows_enabled {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    type: yesno
+    suggest_persist_for: "24 hours"
   }
 }
 

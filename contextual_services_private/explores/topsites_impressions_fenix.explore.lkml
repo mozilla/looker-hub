@@ -30,10 +30,22 @@ explore: topsites_impressions_fenix {
     sql: LEFT JOIN UNNEST(${topsites_impression_fenix__events.extra}) AS topsites_impression_fenix__events__extra ;;
   }
 
+  join: topsites_impression_fenix__events__flows {
+    view_label: "Topsites Impression Fenix: Events: Flows"
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${topsites_impression_fenix__events.flows}) AS topsites_impression_fenix__events__flows ;;
+  }
+
   join: topsites_impression_fenix__ping_info__experiments {
     view_label: "Topsites Impression Fenix: Ping Info: Experiments"
     relationship: one_to_many
     sql: LEFT JOIN UNNEST(${topsites_impression_fenix.ping_info__experiments}) AS topsites_impression_fenix__ping_info__experiments ;;
+  }
+
+  join: topsites_impression_fenix__ping_info__server_knobs_config__flows_enabled {
+    view_label: "Topsites Impression Fenix: Ping Info: Server Knobs Config: Flows Enabled"
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${topsites_impression_fenix.ping_info__server_knobs_config__flows_enabled}) AS topsites_impression_fenix__ping_info__server_knobs_config__flows_enabled ;;
   }
 
   join: topsites_impression_fenix__ping_info__server_knobs_config__metrics_enabled {

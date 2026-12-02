@@ -43,9 +43,19 @@ explore: play_store_attribution {
     sql: LEFT JOIN UNNEST(${play_store_attribution__events.extra}) AS play_store_attribution__events__extra ;;
   }
 
+  join: play_store_attribution__events__flows {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${play_store_attribution__events.flows}) AS play_store_attribution__events__flows ;;
+  }
+
   join: play_store_attribution__ping_info__experiments {
     relationship: one_to_many
     sql: LEFT JOIN UNNEST(${play_store_attribution.ping_info__experiments}) AS play_store_attribution__ping_info__experiments ;;
+  }
+
+  join: play_store_attribution__ping_info__server_knobs_config__flows_enabled {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${play_store_attribution.ping_info__server_knobs_config__flows_enabled}) AS play_store_attribution__ping_info__server_knobs_config__flows_enabled ;;
   }
 
   join: play_store_attribution__ping_info__server_knobs_config__metrics_enabled {

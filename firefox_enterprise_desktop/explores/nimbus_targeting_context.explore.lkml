@@ -53,9 +53,19 @@ explore: nimbus_targeting_context {
     sql: LEFT JOIN UNNEST(${nimbus_targeting_context__events.extra}) AS nimbus_targeting_context__events__extra ;;
   }
 
+  join: nimbus_targeting_context__events__flows {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${nimbus_targeting_context__events.flows}) AS nimbus_targeting_context__events__flows ;;
+  }
+
   join: nimbus_targeting_context__ping_info__experiments {
     relationship: one_to_many
     sql: LEFT JOIN UNNEST(${nimbus_targeting_context.ping_info__experiments}) AS nimbus_targeting_context__ping_info__experiments ;;
+  }
+
+  join: nimbus_targeting_context__ping_info__server_knobs_config__flows_enabled {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${nimbus_targeting_context.ping_info__server_knobs_config__flows_enabled}) AS nimbus_targeting_context__ping_info__server_knobs_config__flows_enabled ;;
   }
 
   join: nimbus_targeting_context__ping_info__server_knobs_config__metrics_enabled {

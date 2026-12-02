@@ -43,9 +43,19 @@ explore: extensionsession {
     sql: LEFT JOIN UNNEST(${extensionsession__events.extra}) AS extensionsession__events__extra ;;
   }
 
+  join: extensionsession__events__flows {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${extensionsession__events.flows}) AS extensionsession__events__flows ;;
+  }
+
   join: extensionsession__ping_info__experiments {
     relationship: one_to_many
     sql: LEFT JOIN UNNEST(${extensionsession.ping_info__experiments}) AS extensionsession__ping_info__experiments ;;
+  }
+
+  join: extensionsession__ping_info__server_knobs_config__flows_enabled {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${extensionsession.ping_info__server_knobs_config__flows_enabled}) AS extensionsession__ping_info__server_knobs_config__flows_enabled ;;
   }
 
   join: extensionsession__ping_info__server_knobs_config__metrics_enabled {

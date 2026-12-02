@@ -43,9 +43,19 @@ explore: slow_sql {
     sql: LEFT JOIN UNNEST(${slow_sql__events.extra}) AS slow_sql__events__extra ;;
   }
 
+  join: slow_sql__events__flows {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${slow_sql__events.flows}) AS slow_sql__events__flows ;;
+  }
+
   join: slow_sql__ping_info__experiments {
     relationship: one_to_many
     sql: LEFT JOIN UNNEST(${slow_sql.ping_info__experiments}) AS slow_sql__ping_info__experiments ;;
+  }
+
+  join: slow_sql__ping_info__server_knobs_config__flows_enabled {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${slow_sql.ping_info__server_knobs_config__flows_enabled}) AS slow_sql__ping_info__server_knobs_config__flows_enabled ;;
   }
 
   join: slow_sql__ping_info__server_knobs_config__metrics_enabled {

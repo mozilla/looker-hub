@@ -43,9 +43,19 @@ explore: deletion_request {
     sql: LEFT JOIN UNNEST(${deletion_request__events.extra}) AS deletion_request__events__extra ;;
   }
 
+  join: deletion_request__events__flows {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${deletion_request__events.flows}) AS deletion_request__events__flows ;;
+  }
+
   join: deletion_request__ping_info__experiments {
     relationship: one_to_many
     sql: LEFT JOIN UNNEST(${deletion_request.ping_info__experiments}) AS deletion_request__ping_info__experiments ;;
+  }
+
+  join: deletion_request__ping_info__server_knobs_config__flows_enabled {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${deletion_request.ping_info__server_knobs_config__flows_enabled}) AS deletion_request__ping_info__server_knobs_config__flows_enabled ;;
   }
 
   join: deletion_request__ping_info__server_knobs_config__metrics_enabled {

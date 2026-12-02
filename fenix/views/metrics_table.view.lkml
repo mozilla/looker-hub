@@ -3359,6 +3359,16 @@ the same part of the session as session_max_thermal_status.
 "
   }
 
+  dimension: metrics__counter__localstorage_database_final_flush_data_loss {
+    sql: ${TABLE}.metrics.counter.localstorage_database_final_flush_data_loss ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Counter"
+    group_item_label: "Localstorage Database Final Flush Data Loss"
+    description: "Counts final LocalStorage flushes that abandon pending writes because acquiring a quota write lease or committing the pending changes failed while the connection was closing. Each increment represents one abandoned batch, not the number of keys or bytes lost. Retryable failures while the connection remains open are not counted.
+"
+  }
+
   dimension: metrics__counter__localstorage_request_recv_cancel_counter {
     sql: ${TABLE}.metrics.counter.localstorage_request_recv_cancel_counter ;;
     type: number
@@ -54044,6 +54054,12 @@ Shared Preferences.
     description: "The number of 'events' pings to accelerate each session, plus one."
   }
 
+  dimension: ping_info__server_knobs_config__flows_enabled {
+    sql: ${TABLE}.ping_info.server_knobs_config.flows_enabled ;;
+    hidden: yes
+    description: "Map of flow names to boolean values indicating whether the flow is enabled"
+  }
+
   dimension: ping_info__server_knobs_config__metrics_enabled {
     sql: ${TABLE}.ping_info.server_knobs_config.metrics_enabled ;;
     hidden: yes
@@ -54337,6 +54353,12 @@ view: metrics_table__events {
     hidden: yes
   }
 
+  dimension: flows {
+    sql: ${TABLE}.flows ;;
+    hidden: yes
+    description: "The active flow instances this event belongs to, in alphabetical order by flow name. Absent for events that belong to no active flow instance."
+  }
+
   dimension: name {
     sql: ${TABLE}.name ;;
     type: string
@@ -54406,6 +54428,22 @@ view: metrics_table__events__extra {
     sql: ${TABLE}.value ;;
     type: string
     suggest_persist_for: "24 hours"
+  }
+}
+
+view: metrics_table__events__flows {
+  dimension: name {
+    sql: ${TABLE}.name ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    description: "The flow's name, as declared in the product's flows.yaml."
+  }
+
+  dimension: seq {
+    sql: ${TABLE}.seq ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    description: "The instance's sequence number within its session, starting at 0. Together with the event's session_id, identifies the instance."
   }
 }
 
@@ -80125,6 +80163,20 @@ view: metrics_table__ping_info__experiments {
     suggest_persist_for: "24 hours"
     group_label: "Value: Extra"
     group_item_label: "Type"
+  }
+}
+
+view: metrics_table__ping_info__server_knobs_config__flows_enabled {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    type: yesno
+    suggest_persist_for: "24 hours"
   }
 }
 

@@ -48,9 +48,19 @@ explore: video_data {
     sql: LEFT JOIN UNNEST(${video_data__events.extra}) AS video_data__events__extra ;;
   }
 
+  join: video_data__events__flows {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${video_data__events.flows}) AS video_data__events__flows ;;
+  }
+
   join: video_data__ping_info__experiments {
     relationship: one_to_many
     sql: LEFT JOIN UNNEST(${video_data.ping_info__experiments}) AS video_data__ping_info__experiments ;;
+  }
+
+  join: video_data__ping_info__server_knobs_config__flows_enabled {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${video_data.ping_info__server_knobs_config__flows_enabled}) AS video_data__ping_info__server_knobs_config__flows_enabled ;;
   }
 
   join: video_data__ping_info__server_knobs_config__metrics_enabled {

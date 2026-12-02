@@ -43,6 +43,11 @@ explore: prefs_file_invalid {
     sql: LEFT JOIN UNNEST(${prefs_file_invalid__events.extra}) AS prefs_file_invalid__events__extra ;;
   }
 
+  join: prefs_file_invalid__events__flows {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${prefs_file_invalid__events.flows}) AS prefs_file_invalid__events__flows ;;
+  }
+
   persist_with: prefs_file_invalid_last_updated
 
   always_filter: {

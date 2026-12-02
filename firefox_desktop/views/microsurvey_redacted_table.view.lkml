@@ -621,6 +621,11 @@ view: microsurvey_redacted_table__events {
     hidden: yes
   }
 
+  dimension: flows {
+    sql: ${TABLE}.flows ;;
+    hidden: yes
+  }
+
   dimension: name {
     sql: ${TABLE}.name ;;
     type: string
@@ -684,6 +689,20 @@ view: microsurvey_redacted_table__events__extra {
   dimension: value {
     sql: ${TABLE}.value ;;
     type: string
+    suggest_persist_for: "24 hours"
+  }
+}
+
+view: microsurvey_redacted_table__events__flows {
+  dimension: name {
+    sql: ${TABLE}.name ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: seq {
+    sql: ${TABLE}.seq ;;
+    type: number
     suggest_persist_for: "24 hours"
   }
 }

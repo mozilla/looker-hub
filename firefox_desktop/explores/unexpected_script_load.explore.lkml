@@ -43,6 +43,11 @@ explore: unexpected_script_load {
     sql: LEFT JOIN UNNEST(${unexpected_script_load__events.extra}) AS unexpected_script_load__events__extra ;;
   }
 
+  join: unexpected_script_load__events__flows {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${unexpected_script_load__events.flows}) AS unexpected_script_load__events__flows ;;
+  }
+
   persist_with: unexpected_script_load_last_updated
 
   always_filter: {

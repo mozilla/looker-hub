@@ -23,9 +23,19 @@ explore: request_stats {
     sql: LEFT JOIN UNNEST(${request_stats__events.extra}) AS request_stats__events__extra ;;
   }
 
+  join: request_stats__events__flows {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${request_stats__events.flows}) AS request_stats__events__flows ;;
+  }
+
   join: request_stats__ping_info__experiments {
     relationship: one_to_many
     sql: LEFT JOIN UNNEST(${request_stats.ping_info__experiments}) AS request_stats__ping_info__experiments ;;
+  }
+
+  join: request_stats__ping_info__server_knobs_config__flows_enabled {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${request_stats.ping_info__server_knobs_config__flows_enabled}) AS request_stats__ping_info__server_knobs_config__flows_enabled ;;
   }
 
   join: request_stats__ping_info__server_knobs_config__metrics_enabled {

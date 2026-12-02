@@ -5,6 +5,11 @@
 # You can extend this view in the looker-spoke-default project (https://github.com/mozilla/looker-spoke-default)
 
 view: collections {
+  dimension: collection_configuration_custom_rule_ids {
+    sql: ${TABLE}.collection_configuration_custom_rule_ids ;;
+    hidden: yes
+  }
+
   dimension: collection_configuration_description {
     sql: ${TABLE}.collection_configuration_description ;;
     type: string

@@ -43,9 +43,19 @@ explore: vpnsession {
     sql: LEFT JOIN UNNEST(${vpnsession__events.extra}) AS vpnsession__events__extra ;;
   }
 
+  join: vpnsession__events__flows {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${vpnsession__events.flows}) AS vpnsession__events__flows ;;
+  }
+
   join: vpnsession__ping_info__experiments {
     relationship: one_to_many
     sql: LEFT JOIN UNNEST(${vpnsession.ping_info__experiments}) AS vpnsession__ping_info__experiments ;;
+  }
+
+  join: vpnsession__ping_info__server_knobs_config__flows_enabled {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${vpnsession.ping_info__server_knobs_config__flows_enabled}) AS vpnsession__ping_info__server_knobs_config__flows_enabled ;;
   }
 
   join: vpnsession__ping_info__server_knobs_config__metrics_enabled {

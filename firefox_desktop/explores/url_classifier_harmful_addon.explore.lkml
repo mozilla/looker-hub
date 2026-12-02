@@ -43,6 +43,11 @@ explore: url_classifier_harmful_addon {
     sql: LEFT JOIN UNNEST(${url_classifier_harmful_addon__events.extra}) AS url_classifier_harmful_addon__events__extra ;;
   }
 
+  join: url_classifier_harmful_addon__events__flows {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${url_classifier_harmful_addon__events.flows}) AS url_classifier_harmful_addon__events__flows ;;
+  }
+
   persist_with: url_classifier_harmful_addon_last_updated
 
   always_filter: {

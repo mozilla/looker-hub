@@ -43,9 +43,19 @@ explore: referrals {
     sql: LEFT JOIN UNNEST(${referrals__events.extra}) AS referrals__events__extra ;;
   }
 
+  join: referrals__events__flows {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${referrals__events.flows}) AS referrals__events__flows ;;
+  }
+
   join: referrals__ping_info__experiments {
     relationship: one_to_many
     sql: LEFT JOIN UNNEST(${referrals.ping_info__experiments}) AS referrals__ping_info__experiments ;;
+  }
+
+  join: referrals__ping_info__server_knobs_config__flows_enabled {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${referrals.ping_info__server_knobs_config__flows_enabled}) AS referrals__ping_info__server_knobs_config__flows_enabled ;;
   }
 
   join: referrals__ping_info__server_knobs_config__metrics_enabled {
