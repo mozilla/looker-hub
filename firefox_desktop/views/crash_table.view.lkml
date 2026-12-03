@@ -734,6 +734,102 @@ The status of individual objects is constructed by taking selected object proper
 - Not available on other platforms."
   }
 
+  dimension: metrics__string__crash_android_board {
+    sql: ${TABLE}.metrics.string.crash_android_board ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: String"
+    group_item_label: "Crash Android Board"
+  }
+
+  dimension: metrics__string__crash_android_brand {
+    sql: ${TABLE}.metrics.string.crash_android_brand ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: String"
+    group_item_label: "Crash Android Brand"
+  }
+
+  dimension: metrics__string__crash_android_cpu_abi {
+    sql: ${TABLE}.metrics.string.crash_android_cpu_abi ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: String"
+    group_item_label: "Crash Android CPU Abi"
+  }
+
+  dimension: metrics__string__crash_android_cpu_abi2 {
+    sql: ${TABLE}.metrics.string.crash_android_cpu_abi2 ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: String"
+    group_item_label: "Crash Android CPU Abi2"
+  }
+
+  dimension: metrics__string__crash_android_device {
+    sql: ${TABLE}.metrics.string.crash_android_device ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: String"
+    group_item_label: "Crash Android Device"
+  }
+
+  dimension: metrics__string__crash_android_display {
+    sql: ${TABLE}.metrics.string.crash_android_display ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: String"
+    group_item_label: "Crash Android Display"
+  }
+
+  dimension: metrics__string__crash_android_fingerprint {
+    sql: ${TABLE}.metrics.string.crash_android_fingerprint ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: String"
+    group_item_label: "Crash Android Fingerprint"
+  }
+
+  dimension: metrics__string__crash_android_hardware {
+    sql: ${TABLE}.metrics.string.crash_android_hardware ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: String"
+    group_item_label: "Crash Android Hardware"
+  }
+
+  dimension: metrics__string__crash_android_manufacturer {
+    sql: ${TABLE}.metrics.string.crash_android_manufacturer ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: String"
+    group_item_label: "Crash Android Manufacturer"
+  }
+
+  dimension: metrics__string__crash_android_model {
+    sql: ${TABLE}.metrics.string.crash_android_model ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: String"
+    group_item_label: "Crash Android Model"
+  }
+
+  dimension: metrics__string__crash_android_package_name {
+    sql: ${TABLE}.metrics.string.crash_android_package_name ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: String"
+    group_item_label: "Crash Android Package Name"
+  }
+
+  dimension: metrics__string__crash_android_version {
+    sql: ${TABLE}.metrics.string.crash_android_version ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: String"
+    group_item_label: "Crash Android Version"
+  }
+
   dimension: metrics__string__crash_app_build {
     sql: ${TABLE}.metrics.string.crash_app_build ;;
     type: string
@@ -813,6 +909,14 @@ The status of individual objects is constructed by taking selected object proper
     group_label: "Metrics: String"
     group_item_label: "Crash Crash Type"
     description: "The type of crash that occurred (Android-only)."
+  }
+
+  dimension: metrics__string__crash_distribution_id {
+    sql: ${TABLE}.metrics.string.crash_distribution_id ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: String"
+    group_item_label: "Crash Distribution ID"
   }
 
   dimension: metrics__string__crash_event_id {

@@ -9770,9 +9770,9 @@ view: events_stream {
 * The start time of the session in milliseconds since epoch (Unix Timestamp) e.g. 1396381378123.
 * The start time of DevTools since the browser session began in milliseconds.
 * The toolbox session start time e.g. 13963.
+* The session that owned the instance. Only present when `reason` is \"abnormal\", since that `flow_end` is recorded outside any session.
 * The `session_id` of the `session_started` this ends.
 * Identifies this session, and is recorded again on the matching `session_ended`. Lets a start be paired with its outcome, which is what makes the two reconcile across a day boundary and lets an outcome be cross-tabulated against `lang`. Freshly generated per session and stored nowhere.
-* The session that owned the instance. Only present when `reason` is \"abnormal\", since that `flow_end` is recorded outside any session.
 * The unique UUID of the ended session.
 * The unique UUID of the started session."
   }

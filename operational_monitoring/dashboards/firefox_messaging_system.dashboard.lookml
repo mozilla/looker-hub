@@ -285,8 +285,8 @@
       options:
       - 'release'
       - 'aurora'
-      - 'beta'
       - 'nightly'
+      - 'beta'
       - 'esr'
       - 'Other'
       

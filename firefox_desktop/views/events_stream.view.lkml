@@ -7074,8 +7074,8 @@ view: events_stream {
     description: "Depending on the type of event:
 * Records how the user selected the result. The possible values are: `ask_button`, `click`, `dismiss`, `drop_go`, `enter`, `go_button`, `help`, `inaccurate_location`, `manage`, `navigate_button`, `not_interested`, `not_now`, `opt_in`, `paste_go`, `search_button`, `show_less_frequently`
 * Records how the user selected the result. The possible values are: `click`, `dismiss`, `drop_go`, `enter`, `go_button`, `help`, `inaccurate_location`, `manage`, `not_interested`, `not_relevant`, `paste_go`, `show_less_frequently`
-* Records how the user selected the result. The possible values are: `click`, `dismiss`, `drop_go`, `enter`, `go_button`, `help`, `inaccurate_location`, `manage`, `not_interested`, `not_now`, `not_relevant`, `opt_in`, `paste_go`, `show_less_frequently`
 * Records how the user selected the result. The possible values are the same as those defined for the engagement event engagement_type property.
+* Records how the user selected the result. The possible values are: `click`, `dismiss`, `drop_go`, `enter`, `go_button`, `help`, `inaccurate_location`, `manage`, `not_interested`, `not_now`, `not_relevant`, `opt_in`, `paste_go`, `show_less_frequently`
 * Records how the user selected the result. The possible values are: `as..."
   }
 
@@ -7175,9 +7175,7 @@ view: events_stream {
 * Error code if Undo was not successful
 * Error code if it's not a successful response
 * Canonical chat error name, or empty on success
-* error class or message
-* Canonical error code, or absent on success: no_content, canceled, page_load_failed, page_not_found, conversation_unavailable, pages_unreadable, nothing_to_change, history_limit, empty_response, invalid_json, invalid_format, or generation_failed
-* Canonical error code, or absent on success: no_content, canceled, page_load_failed, page_not_found, conversation_unavailable, pages_unreadable, nothing_to_change, history_limit, empty_response, invalid_json, content_..."
+* Canonical reason the flow ended. One of: \"\" on success; \"invalid_query\" when the assistant supplied no usable query; \"config_error\" when the endpoint or auth token was unavailable; \"timeout\" when the search request exceeded its deadline; \"http_error\" when the back-end returned a non-2xx status, whose value is in http_status; \"network_error\" when the request failed below the HTTP layer; \"retrieval_failed\" for any other retrieval failure; \"no_results\" when nothing usable survived proce..."
   }
 
   dimension: extras__string__errorName {
@@ -7467,8 +7465,8 @@ view: events_stream {
     group_label: "Extras: String"
     group_item_label: "Feature"
     description: "Depending on the type of event:
-* If reason == invalid-feature, the invalid feature ID.
 * The specific feature that is being disabled. The possible types are: `suggest` More values may be added in the future.
+* If reason == invalid-feature, the invalid feature ID.
 * The AI Control feature identifier."
   }
 
@@ -10215,8 +10213,8 @@ view: events_stream {
 * `sap` is the meaning of `search access point`. It records where the user started the search action from. The possible values are: `urlbar` , `handoff`, `urlbar_newtab` and `urlbar_addonpage`.
 * `sap` is the meaning of `search access point`. It records where the user started the search action from. The possible values are: `urlbar` , `handoff`, `urlbar_newtab`, `urlbar_addonpage`, and `searchbar`.
 * `sap` is the meaning of `search access point`. It records where the user started the search action from. The possible values are: `urlbar` , `handoff`, `urlbar_newtab`, `urlbar_addonpage`, `newtab_searchbar`, and `searchbar`.
-* The search access point. It records where the exposure happened. The possible values are: `urlbar`, `handoff`, `urlbar_newtab`, `urlbar_addonpage`, `newtab_searchbar`, and `searchbar`.
-* The search access point. It records where the exposure happened. The possible values are: `urlbar`, `handoff`, `urlbar_newtab`, `urlbar_addonpage`, and `searchbar`."
+* `sap` is the meaning of `search access point`. It records where the user started the search action from. The possible values are: `urlbar` , `handoff`, `urlbar_newtab`, `urlbar_addonpage`, `newtab_searchbar`, `searchbar`, and `smartbar`.
+* The search access point. It records where the exposure happened. The possible values are: `urlbar`, `handoff`, `urlba..."
   }
 
   dimension: extras__string__scan {
@@ -10413,9 +10411,9 @@ view: events_stream {
 * The start time of DevTools since the browser session began in milliseconds.
 * The ID of the Activity Stream session in which the event occurred
 * The toolbox session start time e.g. 13963.
+* The session that owned the instance. Only present when `reason` is \"abnormal\", since that `flow_end` is recorded outside any session.
 * The `session_id` of the `session_started` this ends.
 * Identifies this session, and is recorded again on the matching `session_ended`. Lets a start be paired with its outcome, which is what makes the two reconcile across a day boundary and lets an outcome be cross-tabulated against `lang`. Freshly generated per session and stored nowhere.
-* The session that owned the instance. Only present when `reason` is \"abnormal\", since that `flow_end` is recorded outside any session.
 * The unique UUID of the ended session.
 * The unique UUID of the started session."
   }

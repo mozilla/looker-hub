@@ -5,6 +5,210 @@
 # You can extend this view in the looker-spoke-default project (https://github.com/mozilla/looker-spoke-default)
 
 view: crash {
+  dimension: metrics__string__crash_android_board {
+    label: "Crash: Android Board"
+    hidden: no
+    sql: ${TABLE}.metrics.string.crash_android_board ;;
+    type: string
+    group_label: "Crash"
+    group_item_label: "Android Board"
+
+    link: {
+      label: "Glean Dictionary reference for Crash: Android Board"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_enterprise_crashreporter/metrics/crash_android_board"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "The name of the underlying board used by the Android device. e.g. \"k68v1_64\""
+  }
+
+  dimension: metrics__string__crash_android_brand {
+    label: "Crash: Android Brand"
+    hidden: no
+    sql: ${TABLE}.metrics.string.crash_android_brand ;;
+    type: string
+    group_label: "Crash"
+    group_item_label: "Android Brand"
+
+    link: {
+      label: "Glean Dictionary reference for Crash: Android Brand"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_enterprise_crashreporter/metrics/crash_android_brand"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "The consumer-visible brand associated with this Android device. e.g. \"vivo\""
+  }
+
+  dimension: metrics__string__crash_android_cpu_abi {
+    label: "Crash: Android CPU Abi"
+    hidden: no
+    sql: ${TABLE}.metrics.string.crash_android_cpu_abi ;;
+    type: string
+    group_label: "Crash"
+    group_item_label: "Android CPU Abi"
+
+    link: {
+      label: "Glean Dictionary reference for Crash: Android CPU Abi"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_enterprise_crashreporter/metrics/crash_android_cpu_abi"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "The Android primary CPU ABI being used. e.g. \"arm64-v8a\""
+  }
+
+  dimension: metrics__string__crash_android_cpu_abi2 {
+    label: "Crash: Android CPU Abi2"
+    hidden: no
+    sql: ${TABLE}.metrics.string.crash_android_cpu_abi2 ;;
+    type: string
+    group_label: "Crash"
+    group_item_label: "Android CPU Abi2"
+
+    link: {
+      label: "Glean Dictionary reference for Crash: Android CPU Abi2"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_enterprise_crashreporter/metrics/crash_android_cpu_abi2"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "The Android secondary CPU ABI being used. e.g. \"armeabi-v7a\""
+  }
+
+  dimension: metrics__string__crash_android_device {
+    label: "Crash: Android Device"
+    hidden: no
+    sql: ${TABLE}.metrics.string.crash_android_device ;;
+    type: string
+    group_label: "Crash"
+    group_item_label: "Android Device"
+
+    link: {
+      label: "Glean Dictionary reference for Crash: Android Device"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_enterprise_crashreporter/metrics/crash_android_device"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "Android device name. e.g. \"1907\""
+  }
+
+  dimension: metrics__string__crash_android_display {
+    label: "Crash: Android Display"
+    hidden: no
+    sql: ${TABLE}.metrics.string.crash_android_display ;;
+    type: string
+    group_label: "Crash"
+    group_item_label: "Android Display"
+
+    link: {
+      label: "Glean Dictionary reference for Crash: Android Display"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_enterprise_crashreporter/metrics/crash_android_display"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "End-user visible display name of the build id for the Android build. e.g. \"SP1A.210812.003 release-keys\""
+  }
+
+  dimension: metrics__string__crash_android_fingerprint {
+    label: "Crash: Android Fingerprint"
+    hidden: no
+    sql: ${TABLE}.metrics.string.crash_android_fingerprint ;;
+    type: string
+    group_label: "Crash"
+    group_item_label: "Android Fingerprint"
+
+    link: {
+      label: "Glean Dictionary reference for Crash: Android Fingerprint"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_enterprise_crashreporter/metrics/crash_android_fingerprint"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "A string that uniquely identifies the Android build. e.g. \"vivo/1907/1907:12/SP1A.210812.003/compiler03091510:user/release-keys\""
+  }
+
+  dimension: metrics__string__crash_android_hardware {
+    label: "Crash: Android Hardware"
+    hidden: no
+    sql: ${TABLE}.metrics.string.crash_android_hardware ;;
+    type: string
+    group_label: "Crash"
+    group_item_label: "Android Hardware"
+
+    link: {
+      label: "Glean Dictionary reference for Crash: Android Hardware"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_enterprise_crashreporter/metrics/crash_android_hardware"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "The name of the Android hardware from \"/proc\". e.g. \"mt6768\""
+  }
+
+  dimension: metrics__string__crash_android_manufacturer {
+    label: "Crash: Android Manufacturer"
+    hidden: no
+    sql: ${TABLE}.metrics.string.crash_android_manufacturer ;;
+    type: string
+    group_label: "Crash"
+    group_item_label: "Android Manufacturer"
+
+    link: {
+      label: "Glean Dictionary reference for Crash: Android Manufacturer"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_enterprise_crashreporter/metrics/crash_android_manufacturer"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "Android device manufacturer. e.g. \"vivo\""
+  }
+
+  dimension: metrics__string__crash_android_model {
+    label: "Crash: Android Model"
+    hidden: no
+    sql: ${TABLE}.metrics.string.crash_android_model ;;
+    type: string
+    group_label: "Crash"
+    group_item_label: "Android Model"
+
+    link: {
+      label: "Glean Dictionary reference for Crash: Android Model"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_enterprise_crashreporter/metrics/crash_android_model"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "End-user visible Android device model name. e.g. \"vivo 1907\""
+  }
+
+  dimension: metrics__string__crash_android_package_name {
+    label: "Crash: Android Package Name"
+    hidden: no
+    sql: ${TABLE}.metrics.string.crash_android_package_name ;;
+    type: string
+    group_label: "Crash"
+    group_item_label: "Android Package Name"
+
+    link: {
+      label: "Glean Dictionary reference for Crash: Android Package Name"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_enterprise_crashreporter/metrics/crash_android_package_name"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "The package name of an Android application that uniquely identifies the application on the device, Google Play Store, and third-party Android stores. e.g. \"com.example.referencebrowser\""
+  }
+
+  dimension: metrics__string__crash_android_version {
+    label: "Crash: Android Version"
+    hidden: no
+    sql: ${TABLE}.metrics.string.crash_android_version ;;
+    type: string
+    group_label: "Crash"
+    group_item_label: "Android Version"
+
+    link: {
+      label: "Glean Dictionary reference for Crash: Android Version"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_enterprise_crashreporter/metrics/crash_android_version"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "The developer preview revision of a prerelease SDK plus the current development codename, or the string \"REL\" if this is a release build. e.g. \"31 (REL)\""
+  }
+
   dimension: metrics__string__crash_app_build {
     label: "Crash: App Build"
     hidden: no
@@ -156,6 +360,23 @@ view: crash {
     }
 
     description: "The type of crash that occurred (Android-only)."
+  }
+
+  dimension: metrics__string__crash_distribution_id {
+    label: "Crash: Distribution ID"
+    hidden: no
+    sql: ${TABLE}.metrics.string.crash_distribution_id ;;
+    type: string
+    group_label: "Crash"
+    group_item_label: "Distribution ID"
+
+    link: {
+      label: "Glean Dictionary reference for Crash: Distribution ID"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_enterprise_crashreporter/metrics/crash_distribution_id"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "The distribution ID of the application."
   }
 
   dimension: metrics__boolean__crash_dom_fission_enabled {

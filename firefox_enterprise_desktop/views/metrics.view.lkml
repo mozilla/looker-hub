@@ -37771,7 +37771,6 @@ This metric was generated to correspond to the Legacy Telemetry boolean histogra
     }
 
     description: "Locally measured data rate on inbound audio (kbit/s). Computed every second of a call.
-This metric was generated to correspond to the Legacy Telemetry exponential histogram WEBRTC_AUDIO_QUALITY_INBOUND_BANDWIDTH_KBITS.
 "
   }
 
@@ -37790,7 +37789,6 @@ This metric was generated to correspond to the Legacy Telemetry exponential hist
     }
 
     description: "Locally measured jitter on inbound audio (ms). Sampled every second of a call.
-This metric was generated to correspond to the Legacy Telemetry exponential histogram WEBRTC_AUDIO_QUALITY_INBOUND_JITTER.
 "
   }
 
@@ -37809,7 +37807,6 @@ This metric was generated to correspond to the Legacy Telemetry exponential hist
     }
 
     description: "Locally measured packet loss on inbound audio (permille). Sampled every second of a call.
-This metric was generated to correspond to the Legacy Telemetry exponential histogram WEBRTC_AUDIO_QUALITY_INBOUND_PACKETLOSS_RATE.
 "
   }
 
@@ -37828,7 +37825,6 @@ This metric was generated to correspond to the Legacy Telemetry exponential hist
     }
 
     description: "RTCP-reported jitter by remote recipient of outbound audio (ms). Sampled every second of a call (for easy comparison).
-This metric was generated to correspond to the Legacy Telemetry exponential histogram WEBRTC_AUDIO_QUALITY_OUTBOUND_JITTER.
 "
   }
 
@@ -37847,7 +37843,6 @@ This metric was generated to correspond to the Legacy Telemetry exponential hist
     }
 
     description: "RTCP-reported packet loss by remote recipient of outbound audio (permille). Sampled every second of a call (for easy comparison).
-This metric was generated to correspond to the Legacy Telemetry exponential histogram WEBRTC_AUDIO_QUALITY_OUTBOUND_PACKETLOSS_RATE.
 "
   }
 
@@ -37866,7 +37861,6 @@ This metric was generated to correspond to the Legacy Telemetry exponential hist
     }
 
     description: "Roundtrip time of outbound audio (ms). Sampled every second of a call.
-This metric was generated to correspond to the Legacy Telemetry exponential histogram WEBRTC_AUDIO_QUALITY_OUTBOUND_RTT.
 "
   }
 
@@ -37885,7 +37879,6 @@ This metric was generated to correspond to the Legacy Telemetry exponential hist
     }
 
     description: "The length of time (in seconds) that a call with audio or video in it lasted.
-This metric was generated to correspond to the Legacy Telemetry exponential histogram WEBRTC_AV_CALL_DURATION.
 "
   }
 
@@ -37904,7 +37897,6 @@ This metric was generated to correspond to the Legacy Telemetry exponential hist
     }
 
     description: "The number of successfully connected calls made during a session (discounting re-negotiations).
-This metric was generated to correspond to the Legacy Telemetry count histogram WEBRTC_CALL_COUNT_3.
 "
   }
 
@@ -37923,7 +37915,6 @@ This metric was generated to correspond to the Legacy Telemetry count histogram 
     }
 
     description: "The length of time (in seconds) that a call lasted.
-This metric was generated to correspond to the Legacy Telemetry exponential histogram WEBRTC_CALL_DURATION.
 "
   }
 
@@ -37942,7 +37933,6 @@ This metric was generated to correspond to the Legacy Telemetry exponential hist
     }
 
     description: "Type of call: (Bitmask) Audio = 1, Video = 2, DataChannels = 4
-This metric was generated to correspond to the Legacy Telemetry enumerated histogram WEBRTC_CALL_TYPE.
 "
   }
 
@@ -37960,7 +37950,6 @@ This metric was generated to correspond to the Legacy Telemetry enumerated histo
     }
 
     description: "Was DataChannels negotiated
-This metric was generated to correspond to the Legacy Telemetry boolean histogram WEBRTC_DATACHANNEL_NEGOTIATED.
 "
   }
 
@@ -37996,7 +37985,6 @@ This metric was generated to correspond to the Legacy Telemetry boolean histogra
     }
 
     description: "Type for media in getUserMedia calls (0=Camera, 1=Screen, 2=Application, 3=Window, 4=Browser, 5=Microphone, 6=AudioCapture, 7=Other)
-This metric was generated to correspond to the Legacy Telemetry enumerated histogram WEBRTC_GET_USER_MEDIA_TYPE.
 "
   }
 
@@ -38014,7 +38002,6 @@ This metric was generated to correspond to the Legacy Telemetry enumerated histo
     }
 
     description: "Counts of GMP codec initialization success and failure
-This metric was generated to correspond to the Legacy Telemetry boolean histogram WEBRTC_GMP_INIT_SUCCESS.
 "
   }
 
@@ -38032,7 +38019,6 @@ This metric was generated to correspond to the Legacy Telemetry boolean histogra
     }
 
     description: "Whether any kind of H264 is enabled
-This metric was generated to correspond to the Legacy Telemetry boolean histogram WEBRTC_H264_ENABLED.
 "
   }
 
@@ -38050,7 +38036,6 @@ This metric was generated to correspond to the Legacy Telemetry boolean histogra
     }
 
     description: "Whether software H264 is enabled
-This metric was generated to correspond to the Legacy Telemetry boolean histogram WEBRTC_HARDWARE_H264_ENABLED.
 "
   }
 
@@ -38068,7 +38053,6 @@ This metric was generated to correspond to the Legacy Telemetry boolean histogra
     }
 
     description: "Whether the user has H264 hardware
-This metric was generated to correspond to the Legacy Telemetry boolean histogram WEBRTC_HAS_H264_HARDWARE.
 "
   }
 
@@ -38087,7 +38071,6 @@ This metric was generated to correspond to the Legacy Telemetry boolean histogra
     }
 
     description: "Number of Audio tracks received simultaneously
-This metric was generated to correspond to the Legacy Telemetry linear histogram WEBRTC_MAX_AUDIO_RECEIVE_TRACK.
 "
   }
 
@@ -38106,7 +38089,6 @@ This metric was generated to correspond to the Legacy Telemetry linear histogram
     }
 
     description: "Number of Audio tracks sent simultaneously
-This metric was generated to correspond to the Legacy Telemetry linear histogram WEBRTC_MAX_AUDIO_SEND_TRACK.
 "
   }
 
@@ -38125,7 +38107,6 @@ This metric was generated to correspond to the Legacy Telemetry linear histogram
     }
 
     description: "Number of Video tracks received simultaneously
-This metric was generated to correspond to the Legacy Telemetry linear histogram WEBRTC_MAX_VIDEO_RECEIVE_TRACK.
 "
   }
 
@@ -38144,7 +38125,6 @@ This metric was generated to correspond to the Legacy Telemetry linear histogram
     }
 
     description: "Number of Video tracks sent simultaneously
-This metric was generated to correspond to the Legacy Telemetry linear histogram WEBRTC_MAX_VIDEO_SEND_TRACK.
 "
   }
 
@@ -38163,7 +38143,6 @@ This metric was generated to correspond to the Legacy Telemetry linear histogram
     }
 
     description: "Number of Renegotiations during each call
-This metric was generated to correspond to the Legacy Telemetry linear histogram WEBRTC_RENEGOTIATIONS.
 "
   }
 
@@ -38181,7 +38160,6 @@ This metric was generated to correspond to the Legacy Telemetry linear histogram
     }
 
     description: "Whether hardware H264 is enabled
-This metric was generated to correspond to the Legacy Telemetry boolean histogram WEBRTC_SOFTWARE_H264_ENABLED.
 "
   }
 
@@ -38198,7 +38176,7 @@ This metric was generated to correspond to the Legacy Telemetry boolean histogra
       icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
     }
 
-    description: "The video codec used for receiving video on a WebRTC call. This metric was generated to correspond to the Legacy Telemetry scalar webrtc.video.recv_codec_used.
+    description: "The video codec used for receiving video on a WebRTC call.
 "
   }
 
@@ -38215,7 +38193,7 @@ This metric was generated to correspond to the Legacy Telemetry boolean histogra
       icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
     }
 
-    description: "The video codec used for sending video on a WebRTC call. This metric was generated to correspond to the Legacy Telemetry scalar webrtc.video.send_codec_used.
+    description: "The video codec used for sending video on a WebRTC call.
 "
   }
 
@@ -38234,7 +38212,6 @@ This metric was generated to correspond to the Legacy Telemetry boolean histogra
     }
 
     description: "Video decoder's average bitrate (in kbits/s) over an entire call
-This metric was generated to correspond to the Legacy Telemetry exponential histogram WEBRTC_VIDEO_DECODER_BITRATE_AVG_PER_CALL_KBPS.
 "
   }
 
@@ -38253,7 +38230,6 @@ This metric was generated to correspond to the Legacy Telemetry exponential hist
     }
 
     description: "Standard deviation from video decoder's average bitrate (in kbits/s) over an entire call
-This metric was generated to correspond to the Legacy Telemetry exponential histogram WEBRTC_VIDEO_DECODER_BITRATE_STD_DEV_PER_CALL_KBPS.
 "
   }
 
@@ -38272,7 +38248,6 @@ This metric was generated to correspond to the Legacy Telemetry exponential hist
     }
 
     description: "Video decoder's number of discarded packets (in packets/min) over an entire call
-This metric was generated to correspond to the Legacy Telemetry exponential histogram WEBRTC_VIDEO_DECODER_DISCARDED_PACKETS_PER_CALL_PPM.
 "
   }
 
@@ -38291,7 +38266,6 @@ This metric was generated to correspond to the Legacy Telemetry exponential hist
     }
 
     description: "Standard deviation from video decoder's average framerate (in 1/10 fps) over an entire call
-This metric was generated to correspond to the Legacy Telemetry exponential histogram WEBRTC_VIDEO_DECODER_FRAMERATE_10X_STD_DEV_PER_CALL.
 "
   }
 
@@ -38310,7 +38284,6 @@ This metric was generated to correspond to the Legacy Telemetry exponential hist
     }
 
     description: "Video decoder's average framerate (in fps) over an entire call
-This metric was generated to correspond to the Legacy Telemetry exponential histogram WEBRTC_VIDEO_DECODER_FRAMERATE_AVG_PER_CALL.
 "
   }
 
@@ -38329,7 +38302,6 @@ This metric was generated to correspond to the Legacy Telemetry exponential hist
     }
 
     description: "Video encoder's average bitrate (in kbits/s) over an entire call
-This metric was generated to correspond to the Legacy Telemetry exponential histogram WEBRTC_VIDEO_ENCODER_BITRATE_AVG_PER_CALL_KBPS.
 "
   }
 
@@ -38348,7 +38320,6 @@ This metric was generated to correspond to the Legacy Telemetry exponential hist
     }
 
     description: "Standard deviation from video encoder's average bitrate (in kbits/s) over an entire call
-This metric was generated to correspond to the Legacy Telemetry exponential histogram WEBRTC_VIDEO_ENCODER_BITRATE_STD_DEV_PER_CALL_KBPS.
 "
   }
 
@@ -38367,7 +38338,6 @@ This metric was generated to correspond to the Legacy Telemetry exponential hist
     }
 
     description: "Standard deviation from video encoder's average framerate (in 1/10 fps) over an entire call
-This metric was generated to correspond to the Legacy Telemetry exponential histogram WEBRTC_VIDEO_ENCODER_FRAMERATE_10X_STD_DEV_PER_CALL.
 "
   }
 
@@ -38386,7 +38356,6 @@ This metric was generated to correspond to the Legacy Telemetry exponential hist
     }
 
     description: "Video encoder's average framerate (in fps) over an entire call
-This metric was generated to correspond to the Legacy Telemetry exponential histogram WEBRTC_VIDEO_ENCODER_FRAMERATE_AVG_PER_CALL.
 "
   }
 
@@ -38405,7 +38374,6 @@ This metric was generated to correspond to the Legacy Telemetry exponential hist
     }
 
     description: "Locally measured data rate of inbound video (kbit/s). Computed every second of a call.
-This metric was generated to correspond to the Legacy Telemetry exponential histogram WEBRTC_VIDEO_QUALITY_INBOUND_BANDWIDTH_KBITS.
 "
   }
 
@@ -38424,7 +38392,6 @@ This metric was generated to correspond to the Legacy Telemetry exponential hist
     }
 
     description: "Locally measured jitter on inbound video (ms). Sampled every second of a call.
-This metric was generated to correspond to the Legacy Telemetry exponential histogram WEBRTC_VIDEO_QUALITY_INBOUND_JITTER.
 "
   }
 
@@ -38443,7 +38410,6 @@ This metric was generated to correspond to the Legacy Telemetry exponential hist
     }
 
     description: "Locally measured packet loss on inbound video (permille). Sampled every second of a call.
-This metric was generated to correspond to the Legacy Telemetry exponential histogram WEBRTC_VIDEO_QUALITY_INBOUND_PACKETLOSS_RATE.
 "
   }
 
@@ -38462,7 +38428,6 @@ This metric was generated to correspond to the Legacy Telemetry exponential hist
     }
 
     description: "RTCP-reported jitter by remote recipient of outbound video (ms). Sampled every second of a call (for easy comparison).
-This metric was generated to correspond to the Legacy Telemetry exponential histogram WEBRTC_VIDEO_QUALITY_OUTBOUND_JITTER.
 "
   }
 
@@ -38481,7 +38446,6 @@ This metric was generated to correspond to the Legacy Telemetry exponential hist
     }
 
     description: "RTCP-reported packet loss by remote recipient of outbound video (permille). Sampled every second of a call (for easy comparison).
-This metric was generated to correspond to the Legacy Telemetry exponential histogram WEBRTC_VIDEO_QUALITY_OUTBOUND_PACKETLOSS_RATE.
 "
   }
 
@@ -38500,7 +38464,6 @@ This metric was generated to correspond to the Legacy Telemetry exponential hist
     }
 
     description: "Roundtrip time of outbound video (ms). Sampled every second of a call.
-This metric was generated to correspond to the Legacy Telemetry exponential histogram WEBRTC_VIDEO_QUALITY_OUTBOUND_RTT.
 "
   }
 
@@ -39312,6 +39275,30 @@ when writing a pending ping to disk.
 Only sent if the buffer ever overflows.
 
 In Version 0 this reported the total number of tasks enqueued.
+"
+  }
+
+  dimension: metrics__labeled_counter__glean_flows_not_started {
+    label: "Glean: Flows Not Started"
+    hidden: yes
+    sql: ${TABLE}.metrics.labeled_counter.glean_flows_not_started ;;
+    group_label: "Glean"
+    group_item_label: "Flows Not Started"
+
+    link: {
+      label: "Glean Dictionary reference for Glean: Flows Not Started"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_enterprise_desktop/metrics/glean_flows_not_started"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "The number of times a flow's entry event was recorded while no session
+was active, so no instance of the flow could open. Labeled by flow name;
+the labels are the flows the application registers.
+
+Not incremented for a disabled flow. This shows the size of the
+problem, not a loss rate: it is sent in the metrics ping, on a different
+schedule from the events ping that carries tagged events and
+`glean.flow_end`, so it can't be used as a numerator against them.
 "
   }
 
@@ -57545,6 +57532,47 @@ view: metrics__metrics__labeled_counter__glean_error_invalid_value {
   }
 }
 
+view: metrics__metrics__labeled_counter__glean_flows_not_started {
+  label: "Glean: Flows Not Started"
+
+  dimension: document_id {
+    type: string
+    sql: ${metrics.document_id} ;;
+    hidden: yes
+  }
+
+  dimension: document_label_id {
+    type: string
+    sql: ${metrics.document_id}-${label} ;;
+    primary_key: yes
+    hidden: yes
+  }
+
+  dimension: value {
+    type: number
+    sql: ${TABLE}.value ;;
+    hidden: yes
+  }
+
+  dimension: label {
+    type: string
+    sql: ${TABLE}.key ;;
+    hidden: no
+  }
+
+  measure: count {
+    type: sum
+    sql: ${value} ;;
+    hidden: no
+  }
+
+  measure: client_count {
+    type: count_distinct
+    sql: case when ${value} > 0 then ${metrics.client_info__client_id} end ;;
+    hidden: no
+  }
+}
+
 view: metrics__metrics__labeled_counter__glean_upload_ping_upload_failure {
   label: "Glean Upload: Ping Upload Failure"
 
@@ -58267,19 +58295,19 @@ view: metrics__metrics__labeled_counter__http_tls_early_data_accepted {
   dimension: label {
     type: string
     sql: ${TABLE}.key ;;
-    hidden: no
+    hidden: yes
   }
 
   measure: count {
     type: sum
     sql: ${value} ;;
-    hidden: no
+    hidden: yes
   }
 
   measure: client_count {
     type: count_distinct
     sql: case when ${value} > 0 then ${metrics.client_info__client_id} end ;;
-    hidden: no
+    hidden: yes
   }
 }
 
@@ -79681,6 +79709,41 @@ view: metrics__metrics__labeled_custom_distribution__http_connection_close_reaso
   }
 }
 
+view: metrics__metrics__labeled_custom_distribution__http_transaction_retry_count {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value__sum {
+    sql: ${TABLE}.value.sum ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Value"
+    group_item_label: "Sum"
+  }
+
+  dimension: value__values {
+    sql: ${TABLE}.value.values ;;
+    hidden: yes
+  }
+}
+
+view: metrics__metrics__labeled_custom_distribution__http_transaction_retry_count__value__values {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    type: number
+    suggest_persist_for: "24 hours"
+  }
+}
+
 view: metrics__metrics__labeled_custom_distribution__http_upload_bandwidth_mbps {
   dimension: key {
     sql: ${TABLE}.key ;;
@@ -85030,6 +85093,41 @@ view: metrics__metrics__labeled_timing_distribution__service_worker_fetch_interc
 }
 
 view: metrics__metrics__labeled_timing_distribution__service_worker_fetch_interception_duration__value__values {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    type: number
+    suggest_persist_for: "24 hours"
+  }
+}
+
+view: metrics__metrics__labeled_timing_distribution__speculation_rules_prefetch_wait_duration {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value__sum {
+    sql: ${TABLE}.value.sum ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Value"
+    group_item_label: "Sum"
+  }
+
+  dimension: value__values {
+    sql: ${TABLE}.value.values ;;
+    hidden: yes
+  }
+}
+
+view: metrics__metrics__labeled_timing_distribution__speculation_rules_prefetch_wait_duration__value__values {
   dimension: key {
     sql: ${TABLE}.key ;;
     type: string
