@@ -4869,7 +4869,6 @@ This metric was generated to correspond to the Legacy Telemetry count histogram 
     group_label: "Metrics: Counter"
     group_item_label: "Webrtc Call Count 3"
     description: "The number of successfully connected calls made during a session (discounting re-negotiations).
-This metric was generated to correspond to the Legacy Telemetry count histogram WEBRTC_CALL_COUNT_3.
 "
   }
 
@@ -14462,6 +14461,20 @@ The labels are the `category.name` identifier of the metric.
 "
   }
 
+  dimension: metrics__labeled_counter__glean_flows_not_started {
+    sql: ${TABLE}.metrics.labeled_counter.glean_flows_not_started ;;
+    hidden: yes
+    description: "The number of times a flow's entry event was recorded while no session
+was active, so no instance of the flow could open. Labeled by flow name;
+the labels are the flows the application registers.
+
+Not incremented for a disabled flow. This shows the size of the
+problem, not a loss rate: it is sent in the metrics ping, on a different
+schedule from the events ping that carries tagged events and
+`glean.flow_end`, so it can't be used as a numerator against them.
+"
+  }
+
   dimension: metrics__labeled_counter__glean_upload_ping_upload_failure {
     sql: ${TABLE}.metrics.labeled_counter.glean_upload_ping_upload_failure ;;
     hidden: yes
@@ -16755,7 +16768,6 @@ This metric was generated to correspond to the Legacy Telemetry boolean histogra
     sql: ${TABLE}.metrics.labeled_counter.webrtc_datachannel_negotiated ;;
     hidden: yes
     description: "Was DataChannels negotiated
-This metric was generated to correspond to the Legacy Telemetry boolean histogram WEBRTC_DATACHANNEL_NEGOTIATED.
 "
   }
 
@@ -16770,7 +16782,6 @@ This metric was generated to correspond to the Legacy Telemetry boolean histogra
     sql: ${TABLE}.metrics.labeled_counter.webrtc_gmp_init_success ;;
     hidden: yes
     description: "Counts of GMP codec initialization success and failure
-This metric was generated to correspond to the Legacy Telemetry boolean histogram WEBRTC_GMP_INIT_SUCCESS.
 "
   }
 
@@ -16778,7 +16789,6 @@ This metric was generated to correspond to the Legacy Telemetry boolean histogra
     sql: ${TABLE}.metrics.labeled_counter.webrtc_h264_enabled ;;
     hidden: yes
     description: "Whether any kind of H264 is enabled
-This metric was generated to correspond to the Legacy Telemetry boolean histogram WEBRTC_H264_ENABLED.
 "
   }
 
@@ -16786,7 +16796,6 @@ This metric was generated to correspond to the Legacy Telemetry boolean histogra
     sql: ${TABLE}.metrics.labeled_counter.webrtc_hardware_h264_enabled ;;
     hidden: yes
     description: "Whether software H264 is enabled
-This metric was generated to correspond to the Legacy Telemetry boolean histogram WEBRTC_HARDWARE_H264_ENABLED.
 "
   }
 
@@ -16794,7 +16803,6 @@ This metric was generated to correspond to the Legacy Telemetry boolean histogra
     sql: ${TABLE}.metrics.labeled_counter.webrtc_has_h264_hardware ;;
     hidden: yes
     description: "Whether the user has H264 hardware
-This metric was generated to correspond to the Legacy Telemetry boolean histogram WEBRTC_HAS_H264_HARDWARE.
 "
   }
 
@@ -16802,21 +16810,20 @@ This metric was generated to correspond to the Legacy Telemetry boolean histogra
     sql: ${TABLE}.metrics.labeled_counter.webrtc_software_h264_enabled ;;
     hidden: yes
     description: "Whether hardware H264 is enabled
-This metric was generated to correspond to the Legacy Telemetry boolean histogram WEBRTC_SOFTWARE_H264_ENABLED.
 "
   }
 
   dimension: metrics__labeled_counter__webrtc_video_recv_codec_used {
     sql: ${TABLE}.metrics.labeled_counter.webrtc_video_recv_codec_used ;;
     hidden: yes
-    description: "The video codec used for receiving video on a WebRTC call. This metric was generated to correspond to the Legacy Telemetry scalar webrtc.video.recv_codec_used.
+    description: "The video codec used for receiving video on a WebRTC call.
 "
   }
 
   dimension: metrics__labeled_counter__webrtc_video_send_codec_used {
     sql: ${TABLE}.metrics.labeled_counter.webrtc_video_send_codec_used ;;
     hidden: yes
-    description: "The video codec used for sending video on a WebRTC call. This metric was generated to correspond to the Legacy Telemetry scalar webrtc.video.send_codec_used.
+    description: "The video codec used for sending video on a WebRTC call.
 "
   }
 
@@ -17044,6 +17051,13 @@ This metric was generated to correspond to the Legacy Telemetry exponential hist
     hidden: yes
     description: "Reason for HTTP connection closure, keyed by properties like HTTP version and connection state.
 This metric was generated to correspond to the Legacy Telemetry enumerated histogram HTTP_CONNECTION_CLOSE_REASON.
+"
+  }
+
+  dimension: metrics__labeled_custom_distribution__http_transaction_retry_count {
+    sql: ${TABLE}.metrics.labeled_custom_distribution.http_transaction_retry_count ;;
+    hidden: yes
+    description: "Number of times an HTTP transaction was retried before it finished, labeled by the final outcome.
 "
   }
 
@@ -18097,6 +18111,15 @@ This metric was generated to correspond to the Legacy Telemetry exponential hist
     sql: ${TABLE}.metrics.labeled_timing_distribution.service_worker_fetch_interception_duration ;;
     hidden: yes
     description: "Time delta (ms) between when a network request is intercepted in the parent process and the service worker provides a response.
+"
+  }
+
+  dimension: metrics__labeled_timing_distribution__speculation_rules_prefetch_wait_duration {
+    sql: ${TABLE}.metrics.labeled_timing_distribution.speculation_rules_prefetch_wait_duration ;;
+    hidden: yes
+    description: "Time a navigation spent in \"wait for a matching prefetch record\" before the PrefetchMatchWaiter resolved. Recorded once per waiter.
+matched: an ongoing prefetch completed and matched the navigation URL. timed_out: dom.speculation_rules.wait_timeout_ms fired first. prefetch_unusable: every ongoing record became unable to satisfy the navigation, a non-2xx final status for instance, so the waiter gave up without using the full timeout.
+Used to tune dom.speculation_rules.wait_timeout_ms (bug 2080290).
 "
   }
 
@@ -62062,6 +62085,50 @@ view: metrics_table__metrics__labeled_custom_distribution__http_connection_close
   }
 }
 
+view: metrics_table__metrics__labeled_custom_distribution__http_transaction_retry_count {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value__count {
+    sql: ${TABLE}.value.count ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Value"
+    group_item_label: "Count"
+    description: "This was accidentally sent in the past and is now deprecated. See https://bugzilla.mozilla.org/show_bug.cgi?id=1799509#c5"
+  }
+
+  dimension: value__sum {
+    sql: ${TABLE}.value.sum ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Value"
+    group_item_label: "Sum"
+  }
+
+  dimension: value__values {
+    sql: ${TABLE}.value.values ;;
+    hidden: yes
+  }
+}
+
+view: metrics_table__metrics__labeled_custom_distribution__http_transaction_retry_count__value__values {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    type: number
+    suggest_persist_for: "24 hours"
+  }
+}
+
 view: metrics_table__metrics__labeled_custom_distribution__http_upload_bandwidth_mbps {
   dimension: key {
     sql: ${TABLE}.key ;;
@@ -72181,6 +72248,95 @@ view: metrics_table__metrics__labeled_timing_distribution__service_worker_fetch_
 }
 
 view: metrics_table__metrics__labeled_timing_distribution__service_worker_fetch_interception_duration__value__values {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    type: number
+    suggest_persist_for: "24 hours"
+  }
+}
+
+view: metrics_table__metrics__labeled_timing_distribution__speculation_rules_prefetch_wait_duration {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value__bucket_count {
+    sql: ${TABLE}.value.bucket_count ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Value"
+    group_item_label: "Bucket Count"
+  }
+
+  dimension: value__count {
+    sql: ${TABLE}.value.count ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Value"
+    group_item_label: "Count"
+    description: "This was accidentally sent in the past and is now deprecated. See https://bugzilla.mozilla.org/show_bug.cgi?id=1799509#c5"
+  }
+
+  dimension: value__histogram_type {
+    sql: ${TABLE}.value.histogram_type ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Value"
+    group_item_label: "Histogram Type"
+  }
+
+  dimension: value__overflow {
+    sql: ${TABLE}.value.overflow ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Value"
+    group_item_label: "Overflow"
+  }
+
+  dimension: value__range {
+    sql: ${TABLE}.value.range ;;
+    hidden: yes
+  }
+
+  dimension: value__sum {
+    sql: ${TABLE}.value.sum ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Value"
+    group_item_label: "Sum"
+  }
+
+  dimension: value__time_unit {
+    sql: ${TABLE}.value.time_unit ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Value"
+    group_item_label: "Time Unit"
+  }
+
+  dimension: value__underflow {
+    sql: ${TABLE}.value.underflow ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Value"
+    group_item_label: "Underflow"
+  }
+
+  dimension: value__values {
+    sql: ${TABLE}.value.values ;;
+    hidden: yes
+  }
+}
+
+view: metrics_table__metrics__labeled_timing_distribution__speculation_rules_prefetch_wait_duration__value__values {
   dimension: key {
     sql: ${TABLE}.key ;;
     type: string

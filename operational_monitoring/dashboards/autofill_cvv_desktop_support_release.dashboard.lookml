@@ -10,6 +10,108 @@
   preferred_viewer: dashboards-next
 
   elements:
+  - title: Active Hours
+    name: Active Hours_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: autofill_cvv_desktop_support_release
+    type: looker_line
+    fields: [
+      autofill_cvv_desktop_support_release.submission_date,
+      autofill_cvv_desktop_support_release.branch,
+      autofill_cvv_desktop_support_release.point
+    ]
+    pivots: [
+      autofill_cvv_desktop_support_release.branch
+    ]
+    filters:
+      autofill_cvv_desktop_support_release.metric: 'active_hours'
+      autofill_cvv_desktop_support_release.statistic: mean
+    row: 0
+    col: 0
+    width: 12
+    height: 8
+    field_x: autofill_cvv_desktop_support_release.submission_date
+    field_y: autofill_cvv_desktop_support_release.point
+    log_scale: false
+    ci_lower: autofill_cvv_desktop_support_release.lower
+    ci_upper: autofill_cvv_desktop_support_release.upper
+    show_grid: true
+    listen:
+      Date: autofill_cvv_desktop_support_release.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Days Of Use
+    name: Days Of Use_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: autofill_cvv_desktop_support_release
+    type: looker_line
+    fields: [
+      autofill_cvv_desktop_support_release.submission_date,
+      autofill_cvv_desktop_support_release.branch,
+      autofill_cvv_desktop_support_release.point
+    ]
+    pivots: [
+      autofill_cvv_desktop_support_release.branch
+    ]
+    filters:
+      autofill_cvv_desktop_support_release.metric: 'days_of_use'
+      autofill_cvv_desktop_support_release.statistic: mean
+    row: 0
+    col: 12
+    width: 12
+    height: 8
+    field_x: autofill_cvv_desktop_support_release.submission_date
+    field_y: autofill_cvv_desktop_support_release.point
+    log_scale: false
+    ci_lower: autofill_cvv_desktop_support_release.lower
+    ci_upper: autofill_cvv_desktop_support_release.upper
+    show_grid: true
+    listen:
+      Date: autofill_cvv_desktop_support_release.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Qualified Cumulative Days Of Use
+    name: Qualified Cumulative Days Of Use_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: autofill_cvv_desktop_support_release
+    type: looker_line
+    fields: [
+      autofill_cvv_desktop_support_release.submission_date,
+      autofill_cvv_desktop_support_release.branch,
+      autofill_cvv_desktop_support_release.point
+    ]
+    pivots: [
+      autofill_cvv_desktop_support_release.branch
+    ]
+    filters:
+      autofill_cvv_desktop_support_release.metric: 'qualified_cumulative_days_of_use'
+      autofill_cvv_desktop_support_release.statistic: mean
+    row: 10
+    col: 0
+    width: 12
+    height: 8
+    field_x: autofill_cvv_desktop_support_release.submission_date
+    field_y: autofill_cvv_desktop_support_release.point
+    log_scale: false
+    ci_lower: autofill_cvv_desktop_support_release.lower
+    ci_upper: autofill_cvv_desktop_support_release.upper
+    show_grid: true
+    listen:
+      Date: autofill_cvv_desktop_support_release.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
   - title: URI Count
     name: URI Count_mean
     note_state: expanded
@@ -28,8 +130,76 @@
     filters:
       autofill_cvv_desktop_support_release.metric: 'uri_count'
       autofill_cvv_desktop_support_release.statistic: mean
-    row: 0
+    row: 10
+    col: 12
+    width: 12
+    height: 8
+    field_x: autofill_cvv_desktop_support_release.submission_date
+    field_y: autofill_cvv_desktop_support_release.point
+    log_scale: false
+    ci_lower: autofill_cvv_desktop_support_release.lower
+    ci_upper: autofill_cvv_desktop_support_release.upper
+    show_grid: true
+    listen:
+      Date: autofill_cvv_desktop_support_release.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Search Count
+    name: Search Count_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: autofill_cvv_desktop_support_release
+    type: looker_line
+    fields: [
+      autofill_cvv_desktop_support_release.submission_date,
+      autofill_cvv_desktop_support_release.branch,
+      autofill_cvv_desktop_support_release.point
+    ]
+    pivots: [
+      autofill_cvv_desktop_support_release.branch
+    ]
+    filters:
+      autofill_cvv_desktop_support_release.metric: 'search_count'
+      autofill_cvv_desktop_support_release.statistic: mean
+    row: 20
     col: 0
+    width: 12
+    height: 8
+    field_x: autofill_cvv_desktop_support_release.submission_date
+    field_y: autofill_cvv_desktop_support_release.point
+    log_scale: false
+    ci_lower: autofill_cvv_desktop_support_release.lower
+    ci_upper: autofill_cvv_desktop_support_release.upper
+    show_grid: true
+    listen:
+      Date: autofill_cvv_desktop_support_release.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Ad Clicks
+    name: Ad Clicks_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: autofill_cvv_desktop_support_release
+    type: looker_line
+    fields: [
+      autofill_cvv_desktop_support_release.submission_date,
+      autofill_cvv_desktop_support_release.branch,
+      autofill_cvv_desktop_support_release.point
+    ]
+    pivots: [
+      autofill_cvv_desktop_support_release.branch
+    ]
+    filters:
+      autofill_cvv_desktop_support_release.metric: 'ad_clicks'
+      autofill_cvv_desktop_support_release.statistic: mean
+    row: 20
+    col: 12
     width: 12
     height: 8
     field_x: autofill_cvv_desktop_support_release.submission_date
@@ -64,177 +234,6 @@
     filters:
       autofill_cvv_desktop_support_release.metric: 'memory_total'
       autofill_cvv_desktop_support_release.statistic: percentile
-    row: 0
-    col: 12
-    width: 12
-    height: 8
-    field_x: autofill_cvv_desktop_support_release.submission_date
-    field_y: autofill_cvv_desktop_support_release.point
-    log_scale: false
-    ci_lower: autofill_cvv_desktop_support_release.lower
-    ci_upper: autofill_cvv_desktop_support_release.upper
-    show_grid: true
-    listen:
-      Date: autofill_cvv_desktop_support_release.submission_date
-      Percentile: autofill_cvv_desktop_support_release.parameter
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Days Of Use
-    name: Days Of Use_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: autofill_cvv_desktop_support_release
-    type: looker_line
-    fields: [
-      autofill_cvv_desktop_support_release.submission_date,
-      autofill_cvv_desktop_support_release.branch,
-      autofill_cvv_desktop_support_release.point
-    ]
-    pivots: [
-      autofill_cvv_desktop_support_release.branch
-    ]
-    filters:
-      autofill_cvv_desktop_support_release.metric: 'days_of_use'
-      autofill_cvv_desktop_support_release.statistic: mean
-    row: 10
-    col: 0
-    width: 12
-    height: 8
-    field_x: autofill_cvv_desktop_support_release.submission_date
-    field_y: autofill_cvv_desktop_support_release.point
-    log_scale: false
-    ci_lower: autofill_cvv_desktop_support_release.lower
-    ci_upper: autofill_cvv_desktop_support_release.upper
-    show_grid: true
-    listen:
-      Date: autofill_cvv_desktop_support_release.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Active Hours
-    name: Active Hours_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: autofill_cvv_desktop_support_release
-    type: looker_line
-    fields: [
-      autofill_cvv_desktop_support_release.submission_date,
-      autofill_cvv_desktop_support_release.branch,
-      autofill_cvv_desktop_support_release.point
-    ]
-    pivots: [
-      autofill_cvv_desktop_support_release.branch
-    ]
-    filters:
-      autofill_cvv_desktop_support_release.metric: 'active_hours'
-      autofill_cvv_desktop_support_release.statistic: mean
-    row: 10
-    col: 12
-    width: 12
-    height: 8
-    field_x: autofill_cvv_desktop_support_release.submission_date
-    field_y: autofill_cvv_desktop_support_release.point
-    log_scale: false
-    ci_lower: autofill_cvv_desktop_support_release.lower
-    ci_upper: autofill_cvv_desktop_support_release.upper
-    show_grid: true
-    listen:
-      Date: autofill_cvv_desktop_support_release.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Qualified Cumulative Days Of Use
-    name: Qualified Cumulative Days Of Use_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: autofill_cvv_desktop_support_release
-    type: looker_line
-    fields: [
-      autofill_cvv_desktop_support_release.submission_date,
-      autofill_cvv_desktop_support_release.branch,
-      autofill_cvv_desktop_support_release.point
-    ]
-    pivots: [
-      autofill_cvv_desktop_support_release.branch
-    ]
-    filters:
-      autofill_cvv_desktop_support_release.metric: 'qualified_cumulative_days_of_use'
-      autofill_cvv_desktop_support_release.statistic: mean
-    row: 20
-    col: 0
-    width: 12
-    height: 8
-    field_x: autofill_cvv_desktop_support_release.submission_date
-    field_y: autofill_cvv_desktop_support_release.point
-    log_scale: false
-    ci_lower: autofill_cvv_desktop_support_release.lower
-    ci_upper: autofill_cvv_desktop_support_release.upper
-    show_grid: true
-    listen:
-      Date: autofill_cvv_desktop_support_release.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Search Count
-    name: Search Count_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: autofill_cvv_desktop_support_release
-    type: looker_line
-    fields: [
-      autofill_cvv_desktop_support_release.submission_date,
-      autofill_cvv_desktop_support_release.branch,
-      autofill_cvv_desktop_support_release.point
-    ]
-    pivots: [
-      autofill_cvv_desktop_support_release.branch
-    ]
-    filters:
-      autofill_cvv_desktop_support_release.metric: 'search_count'
-      autofill_cvv_desktop_support_release.statistic: mean
-    row: 20
-    col: 12
-    width: 12
-    height: 8
-    field_x: autofill_cvv_desktop_support_release.submission_date
-    field_y: autofill_cvv_desktop_support_release.point
-    log_scale: false
-    ci_lower: autofill_cvv_desktop_support_release.lower
-    ci_upper: autofill_cvv_desktop_support_release.upper
-    show_grid: true
-    listen:
-      Date: autofill_cvv_desktop_support_release.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Ad Clicks
-    name: Ad Clicks_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: autofill_cvv_desktop_support_release
-    type: looker_line
-    fields: [
-      autofill_cvv_desktop_support_release.submission_date,
-      autofill_cvv_desktop_support_release.branch,
-      autofill_cvv_desktop_support_release.point
-    ]
-    pivots: [
-      autofill_cvv_desktop_support_release.branch
-    ]
-    filters:
-      autofill_cvv_desktop_support_release.metric: 'ad_clicks'
-      autofill_cvv_desktop_support_release.statistic: mean
     row: 30
     col: 0
     width: 12
@@ -247,6 +246,7 @@
     show_grid: true
     listen:
       Date: autofill_cvv_desktop_support_release.submission_date
+      Percentile: autofill_cvv_desktop_support_release.parameter
       
     enabled: "#3FE1B0"
     disabled: "#0060E0"

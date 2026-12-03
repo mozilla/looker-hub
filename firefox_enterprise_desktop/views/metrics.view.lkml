@@ -5240,7 +5240,7 @@ This metric was generated to correspond to the Legacy Telemetry exponential hist
 
   dimension: metrics__boolean__installation_first_seen_other_inst {
     label: "Installation First Seen: Other Inst"
-    hidden: no
+    hidden: yes
     sql: ${TABLE}.metrics.boolean.installation_first_seen_other_inst ;;
     type: yesno
     group_label: "Installation First Seen"
@@ -5258,7 +5258,7 @@ This metric was generated to correspond to the Legacy Telemetry exponential hist
 
   dimension: metrics__boolean__installation_first_seen_other_msix_inst {
     label: "Installation First Seen: Other Msix Inst"
-    hidden: no
+    hidden: yes
     sql: ${TABLE}.metrics.boolean.installation_first_seen_other_msix_inst ;;
     type: yesno
     group_label: "Installation First Seen"

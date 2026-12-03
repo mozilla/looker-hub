@@ -2426,12 +2426,12 @@ view: events_stream {
     group_item_label: "Position"
     description: "Depending on the type of event:
 * The tile placement (1-based)
-* The position of the clicked recent site suggestion.
-* The position of the clicked top site suggestion.
-* The position of the clicked trending search suggestion.
 * The 1-based position of the item after being hidden: in the top-level hidden items list (ignoring the items inside a hidden More), or among the items inside the hidden More that the app can show when moved into a hidden More.
 * The flat 1-based position of the item after the move: in the shown items list (where More counts as an entry followed by its shown sub-items) when `hidden` is false, in the top-level hidden items list when `hidden` is true and the item is directly in the section, or among the items inside the hidden More that the app can show when `hidden` is true and the item is inside a hidden More.
 * The flat 1-based position of the item among the shown items after being shown again (where More counts as an entry followed by its shown sub-items).
+* The position of the clicked recent site suggestion.
+* The position of the clicked top site suggestion.
+* The position of the clicked trending search suggestion.
 * The position of the sect..."
   }
 
@@ -4777,7 +4777,9 @@ view: events_stream {
     suggest_persist_for: "24 hours"
     group_label: "Extras: String"
     group_item_label: "Hidden Items"
-    description: "Comma separated names of the items the user removed from the menu, from top to bottom, top level only: a hidden More is listed and its items are not (the screen shows it collapsed), and an item the user hid on its own is listed. Each name is one of: find_in_page, desktop_site, extensions, more, translate, summarize_page, move_to_normal_tabs, report_broken_site, shortcut, add_to_home_screen, tab_group, open_in_app, save_as_pdf, print."
+    description: "Depending on the type of event:
+* Comma separated names of the items the user removed from the menu, from top to bottom, top level only: a hidden More is listed and its items are not (the screen shows it collapsed), and an item the user hid on its own is listed. Each name is one of: find_in_page, desktop_site, extensions, more, translate, summarize_page, move_to_normal_tabs, report_broken_site, shortcut, add_to_home_screen, tab_group, open_in_app, save_as_pdf, print.
+* Comma separated names of the items the user removed from the menu, from top to bottom, top level only: a hidden More is listed and its items are not (the screen shows it collapsed), and an item the user hid on its own is listed. Each name is one of: bookmark, find_in_page, desktop_site, extensions, more, translate, summarize_page, move_to_normal_tabs, report_broken_site, shortcut, add_to_home_screen, tab_group, open_in_app, save_as_pdf, print."
   }
 
   dimension: extras__string__hidden_sections {
@@ -5546,7 +5548,9 @@ view: events_stream {
     suggest_persist_for: "24 hours"
     group_label: "Extras: String"
     group_item_label: "More Items"
-    description: "Comma separated names of the shown items inside More, from top to bottom (empty if none). Only More has items inside it today. Tells which entries of `shown_items` are inside More and which are directly in the section. Each name is one of: find_in_page, desktop_site, extensions, more, translate, summarize_page, move_to_normal_tabs, report_broken_site, shortcut, add_to_home_screen, tab_group, open_in_app, save_as_pdf, print."
+    description: "Depending on the type of event:
+* Comma separated names of the shown items inside More, from top to bottom (empty if none). Only More has items inside it today. Tells which entries of `shown_items` are inside More and which are directly in the section. Each name is one of: find_in_page, desktop_site, extensions, more, translate, summarize_page, move_to_normal_tabs, report_broken_site, shortcut, add_to_home_screen, tab_group, open_in_app, save_as_pdf, print.
+* Comma separated names of the shown items inside More, from top to bottom (empty if none). Only More has items inside it today. Tells which entries of `shown_items` are inside More and which are directly in the section. Each name is one of: bookmark, find_in_page, desktop_site, extensions, more, translate, summarize_page, move_to_normal_tabs, report_broken_site, shortcut, add_to_home_screen, tab_group, open_in_app, save_as_pdf, print."
   }
 
   dimension: extras__string__name {
@@ -6672,7 +6676,9 @@ view: events_stream {
     suggest_persist_for: "24 hours"
     group_label: "Extras: String"
     group_item_label: "Shown Items"
-    description: "Comma separated names of the items the screen lists as shown, from top to bottom, as one flat list where the shown items inside More come right after More (1-based placement by position). More is listed even when none of its items is shown. Each name is one of: find_in_page, desktop_site, extensions, more, translate, summarize_page, move_to_normal_tabs, report_broken_site, shortcut, add_to_home_screen, tab_group, open_in_app, save_as_pdf, print."
+    description: "Depending on the type of event:
+* Comma separated names of the items the screen lists as shown, from top to bottom, as one flat list where the shown items inside More come right after More (1-based placement by position). More is listed even when none of its items is shown. Each name is one of: find_in_page, desktop_site, extensions, more, translate, summarize_page, move_to_normal_tabs, report_broken_site, shortcut, add_to_home_screen, tab_group, open_in_app, save_as_pdf, print.
+* Comma separated names of the items the screen lists as shown, from top to bottom, as one flat list where the shown items inside More come right after More (1-based placement by position). More is listed even when none of its items is shown. Each name is one of: bookmark, find_in_page, desktop_site, extensions, more, translate, summarize_page, move_to_normal_tabs, report_broken_site, shortcut, add_to_home_screen, tab_group, open_in_app, save_as_pdf, print."
   }
 
   dimension: extras__string__shown_sections {

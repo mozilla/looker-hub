@@ -10,8 +10,8 @@
   preferred_viewer: dashboards-next
 
   elements:
-  - title: URI Count
-    name: URI Count_mean
+  - title: Active Hours
+    name: Active Hours_mean
     note_state: expanded
     note_display: above
     note_text: Mean
@@ -26,7 +26,7 @@
       local_network_access_android_release_rollout_155.branch
     ]
     filters:
-      local_network_access_android_release_rollout_155.metric: 'uri_count'
+      local_network_access_android_release_rollout_155.metric: 'active_hours'
       local_network_access_android_release_rollout_155.statistic: mean
     row: 0
     col: 0
@@ -78,8 +78,8 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: Active Hours
-    name: Active Hours_mean
+  - title: URI Count
+    name: URI Count_mean
     note_state: expanded
     note_display: above
     note_text: Mean
@@ -94,7 +94,7 @@
       local_network_access_android_release_rollout_155.branch
     ]
     filters:
-      local_network_access_android_release_rollout_155.metric: 'active_hours'
+      local_network_access_android_release_rollout_155.metric: 'uri_count'
       local_network_access_android_release_rollout_155.statistic: mean
     row: 10
     col: 0
