@@ -14220,8 +14220,8 @@ operational_monitoring:
             options:
             - release
             - aurora
-            - beta
             - nightly
+            - beta
             - esr
             - Other
           normalized_os:
@@ -18407,15 +18407,15 @@ operational_monitoring:
         compact_visualization: false
         dimensions: &id866
           app:
-            default: Darwin - vpn_session
+            default: Android - daemon_session
             options:
-            - Darwin - vpn_session
-            - Windows - vpn_session
-            - Linux - vpn_session
-            - Android - vpn_session
             - Android - daemon_session
-            - iOS - vpn_session
             - iOS - daemon_session
+            - Android - vpn_session
+            - Linux - vpn_session
+            - Windows - vpn_session
+            - Darwin - vpn_session
+            - iOS - vpn_session
         explore: mozilla_vpn
         group_by_dimension: app
         summaries: &id867
@@ -20204,17 +20204,17 @@ operational_monitoring:
         compact_visualization: false
         dimensions: &id998
           channel:
-            default: beta
+            default: nightly
             options:
-            - beta
             - nightly
+            - beta
             - release
           os:
-            default: Windows_NT
+            default: Darwin
             options:
+            - Darwin
             - Windows_NT
             - Linux
-            - Darwin
         explore: print_background_task_times
         group_by_dimension: null
         summaries: &id999

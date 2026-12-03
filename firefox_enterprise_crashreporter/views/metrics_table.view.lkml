@@ -618,6 +618,11 @@ The labels are the `category.name` identifier of the metric.
 "
   }
 
+  dimension: metrics__labeled_counter__glean_flows_not_started {
+    sql: ${TABLE}.metrics.labeled_counter.glean_flows_not_started ;;
+    hidden: yes
+  }
+
   dimension: metrics__labeled_counter__glean_upload_ping_upload_failure {
     sql: ${TABLE}.metrics.labeled_counter.glean_upload_ping_upload_failure ;;
     hidden: yes

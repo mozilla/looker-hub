@@ -1263,6 +1263,11 @@ explore: metrics {
     sql: LEFT JOIN UNNEST(${metrics.metrics__labeled_counter__glean_error_invalid_value}) AS metrics__metrics__labeled_counter__glean_error_invalid_value ON ${metrics.document_id} = ${metrics__metrics__labeled_counter__glean_error_invalid_value.document_id} ;;
   }
 
+  join: metrics__metrics__labeled_counter__glean_flows_not_started {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${metrics.metrics__labeled_counter__glean_flows_not_started}) AS metrics__metrics__labeled_counter__glean_flows_not_started ON ${metrics.document_id} = ${metrics__metrics__labeled_counter__glean_flows_not_started.document_id} ;;
+  }
+
   join: metrics__metrics__labeled_counter__glean_upload_ping_upload_failure {
     relationship: one_to_many
     sql: LEFT JOIN UNNEST(${metrics.metrics__labeled_counter__glean_upload_ping_upload_failure}) AS metrics__metrics__labeled_counter__glean_upload_ping_upload_failure ON ${metrics.document_id} = ${metrics__metrics__labeled_counter__glean_upload_ping_upload_failure.document_id} ;;
