@@ -403,6 +403,17 @@ The branding, model, and marketing name used to identify the mobile device."
     description: "Total pageviews for this session."
   }
 
+  dimension: redirect_source {
+    sql: ${TABLE}.redirect_source ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    description: "The redirect_source query string parameter (e.g. mozilla-org) on the
+page_location of the session's entrance event, identifying the vanity URL
+or redirect the session entered through. Normalized by lowercasing,
+removing trailing dots and keeping only values of up to 64 letters,
+digits, dots, underscores or hyphens, so anything else is NULL."
+  }
+
   dimension: region {
     sql: ${TABLE}.region ;;
     type: string
