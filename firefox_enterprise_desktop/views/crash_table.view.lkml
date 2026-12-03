@@ -740,6 +740,7 @@ The status of individual objects is constructed by taking selected object proper
     suggest_persist_for: "24 hours"
     group_label: "Metrics: String"
     group_item_label: "Crash Android Board"
+    description: "The name of the underlying board used by the Android device. e.g. \"k68v1_64\""
   }
 
   dimension: metrics__string__crash_android_brand {
@@ -748,6 +749,7 @@ The status of individual objects is constructed by taking selected object proper
     suggest_persist_for: "24 hours"
     group_label: "Metrics: String"
     group_item_label: "Crash Android Brand"
+    description: "The consumer-visible brand associated with this Android device. e.g. \"vivo\""
   }
 
   dimension: metrics__string__crash_android_cpu_abi {
@@ -756,6 +758,7 @@ The status of individual objects is constructed by taking selected object proper
     suggest_persist_for: "24 hours"
     group_label: "Metrics: String"
     group_item_label: "Crash Android CPU Abi"
+    description: "The Android primary CPU ABI being used. e.g. \"arm64-v8a\""
   }
 
   dimension: metrics__string__crash_android_cpu_abi2 {
@@ -764,6 +767,7 @@ The status of individual objects is constructed by taking selected object proper
     suggest_persist_for: "24 hours"
     group_label: "Metrics: String"
     group_item_label: "Crash Android CPU Abi2"
+    description: "The Android secondary CPU ABI being used. e.g. \"armeabi-v7a\""
   }
 
   dimension: metrics__string__crash_android_device {
@@ -772,6 +776,7 @@ The status of individual objects is constructed by taking selected object proper
     suggest_persist_for: "24 hours"
     group_label: "Metrics: String"
     group_item_label: "Crash Android Device"
+    description: "Android device name. e.g. \"1907\""
   }
 
   dimension: metrics__string__crash_android_display {
@@ -780,6 +785,7 @@ The status of individual objects is constructed by taking selected object proper
     suggest_persist_for: "24 hours"
     group_label: "Metrics: String"
     group_item_label: "Crash Android Display"
+    description: "End-user visible display name of the build id for the Android build. e.g. \"SP1A.210812.003 release-keys\""
   }
 
   dimension: metrics__string__crash_android_fingerprint {
@@ -788,6 +794,7 @@ The status of individual objects is constructed by taking selected object proper
     suggest_persist_for: "24 hours"
     group_label: "Metrics: String"
     group_item_label: "Crash Android Fingerprint"
+    description: "A string that uniquely identifies the Android build. e.g. \"vivo/1907/1907:12/SP1A.210812.003/compiler03091510:user/release-keys\""
   }
 
   dimension: metrics__string__crash_android_hardware {
@@ -796,6 +803,7 @@ The status of individual objects is constructed by taking selected object proper
     suggest_persist_for: "24 hours"
     group_label: "Metrics: String"
     group_item_label: "Crash Android Hardware"
+    description: "The name of the Android hardware from \"/proc\". e.g. \"mt6768\""
   }
 
   dimension: metrics__string__crash_android_manufacturer {
@@ -804,6 +812,7 @@ The status of individual objects is constructed by taking selected object proper
     suggest_persist_for: "24 hours"
     group_label: "Metrics: String"
     group_item_label: "Crash Android Manufacturer"
+    description: "Android device manufacturer. e.g. \"vivo\""
   }
 
   dimension: metrics__string__crash_android_model {
@@ -812,6 +821,7 @@ The status of individual objects is constructed by taking selected object proper
     suggest_persist_for: "24 hours"
     group_label: "Metrics: String"
     group_item_label: "Crash Android Model"
+    description: "End-user visible Android device model name. e.g. \"vivo 1907\""
   }
 
   dimension: metrics__string__crash_android_package_name {
@@ -820,6 +830,7 @@ The status of individual objects is constructed by taking selected object proper
     suggest_persist_for: "24 hours"
     group_label: "Metrics: String"
     group_item_label: "Crash Android Package Name"
+    description: "The package name of an Android application that uniquely identifies the application on the device, Google Play Store, and third-party Android stores. e.g. \"com.example.referencebrowser\""
   }
 
   dimension: metrics__string__crash_android_version {
@@ -828,6 +839,7 @@ The status of individual objects is constructed by taking selected object proper
     suggest_persist_for: "24 hours"
     group_label: "Metrics: String"
     group_item_label: "Crash Android Version"
+    description: "The developer preview revision of a prerelease SDK plus the current development codename, or the string \"REL\" if this is a release build. e.g. \"31 (REL)\""
   }
 
   dimension: metrics__string__crash_app_build {
@@ -917,6 +929,7 @@ The status of individual objects is constructed by taking selected object proper
     suggest_persist_for: "24 hours"
     group_label: "Metrics: String"
     group_item_label: "Crash Distribution ID"
+    description: "The distribution ID of the application."
   }
 
   dimension: metrics__string__crash_event_id {

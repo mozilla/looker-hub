@@ -2787,8 +2787,8 @@ view: events_stream_table {
     group_label: "Extras: Quantity"
     group_item_label: "HTTP Status"
     description: "Depending on the type of event:
-* HTTP status from the inference back-end, or 0 if no response
-* HTTP status from the search back-end, or 0 if no response arrived."
+* HTTP status from the search back-end, or 0 if no response arrived.
+* HTTP status from the inference back-end, or 0 if no response"
   }
 
   dimension: extras__quantity__identification_time {
@@ -6678,12 +6678,8 @@ view: events_stream_table {
 * The AddonManager error related to an install or update failure.
 * error class
 * Canonical error code, or absent on success: no_content, canceled, page_load_failed, page_not_found, page_not_editable, conversation_unavailable, pages_unreadable, nothing_to_change, history_limit, empty_response, invalid_json, content_related, invalid_format, or generation_failed
-* error class or message
-* Canonical error code, or absent on success: no_content, canceled, page_load_failed, page_not_found, conversation_unavailable, pages_unreadable, nothing_to_change, history_limit, empty_response, invalid_json, invalid_format, or generation_failed
-* Canonical error code, or absent on success: no_content, canceled, page_load_failed, page_not_found, conversation_unavailable, pages_unreadable, nothing_to_change, history_limit, empty_response, invalid_json, content_related, invalid_format, or generation_failed
-* Error code if Undo was not successful
-* Canonical chat error name, or empty on success
-*..."
+* Canonical reason the flow ended. One of: \"\" on success; \"invalid_query\" when the assistant supplied no usable query; \"config_error\" when the endpoint or auth token was unavailable; \"timeout\" when the search request exceeded its deadline; \"http_error\" when the back-end returned a non-2xx status, whose value is in http_status; \"network_error\" when the request failed below the HTTP layer; \"retrieval_failed\" for any other retrieval failure; \"no_results\" when nothing usable survived processing; \"internal_error\" when the flow itself threw, which is a client bug rather than a search failure. Never a free form message.
+* err..."
   }
 
   dimension: extras__string__errorName {

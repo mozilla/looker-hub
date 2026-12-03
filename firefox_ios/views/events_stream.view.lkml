@@ -560,8 +560,8 @@ view: events_stream {
     group_label: "Extras: Boolean"
     group_item_label: "Photo Selected"
     description: "Depending on the type of event:
-* Whether the user selected a photo before the camera interface closed.
-* Whether the user selected a photo before the photo picker closed."
+* Whether the user selected a photo before the photo picker closed.
+* Whether the user selected a photo before the camera interface closed."
   }
 
   dimension: extras__boolean__sampled_in {
@@ -1620,11 +1620,11 @@ view: events_stream {
 * The reason associated with the system camera interaction. Options are listed in the CameraReason enumeration.
 * The reason the client is in the noted status
 * The reason associated with the system photo picker interaction. Options are listed in the PhotoPickerReason enumeration.
+* The reason associated with the system photo picker interaction. Options are listed in the PhotoPickerReason enumeration (googleLens, wallpaper).
 * Why the instance ended: - \"exit\": an event in the flow's `ends_on` was recorded - \"timeout\": the flow's `auto_close_timeout` elapsed - \"session_end\": the session ended while the instance was active - \"abnormal\": the app ended abnormally while the instance was active
 * The reason for the enrollment failure
 * The reason for the unenrollment failure
-* Why the pill went away. One of `swipe` or `new_session`. See the `QuickAnswersReturnPillDismissReason` enum for the valid values.
-* The selected issue category. Options are listed in the WebCompatIssueCategory e..."
+* Why the pill went away. One of `swipe` or `new_session`. See the..."
   }
 
   dimension: extras__string__received_url {

@@ -621,6 +621,15 @@ The labels are the `category.name` identifier of the metric.
   dimension: metrics__labeled_counter__glean_flows_not_started {
     sql: ${TABLE}.metrics.labeled_counter.glean_flows_not_started ;;
     hidden: yes
+    description: "The number of times a flow's entry event was recorded while no session
+was active, so no instance of the flow could open. Labeled by flow name;
+the labels are the flows the application registers.
+
+Not incremented for a disabled flow. This shows the size of the
+problem, not a loss rate: it is sent in the metrics ping, on a different
+schedule from the events ping that carries tagged events and
+`glean.flow_end`, so it can't be used as a numerator against them.
+"
   }
 
   dimension: metrics__labeled_counter__glean_upload_ping_upload_failure {
