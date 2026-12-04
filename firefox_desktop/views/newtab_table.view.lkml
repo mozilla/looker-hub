@@ -581,6 +581,11 @@ overridden by a third-party add-on or OpenSearch engine.
 "
   }
 
+  dimension: metrics__dual_labeled_counter__newtab_widgets_merino_result {
+    sql: ${TABLE}.metrics.dual_labeled_counter.newtab_widgets_merino_result ;;
+    hidden: yes
+  }
+
   dimension: metrics__labeled_counter__glean_error_invalid_label {
     sql: ${TABLE}.metrics.labeled_counter.glean_error_invalid_label ;;
     hidden: yes
@@ -1321,6 +1326,33 @@ view: newtab_table__events__flows {
     type: number
     suggest_persist_for: "24 hours"
     description: "The instance's sequence number within its session, starting at 0. Together with the event's session_id, identifies the instance."
+  }
+}
+
+view: newtab_table__metrics__dual_labeled_counter__newtab_widgets_merino_result {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    hidden: yes
+  }
+}
+
+view: newtab_table__metrics__dual_labeled_counter__newtab_widgets_merino_result__value {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    type: number
+    suggest_persist_for: "24 hours"
   }
 }
 

@@ -1638,6 +1638,33 @@ view: newtab__events__flows {
   }
 }
 
+view: newtab__metrics__dual_labeled_counter__newtab_widgets_merino_result {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    hidden: yes
+  }
+}
+
+view: newtab__metrics__dual_labeled_counter__newtab_widgets_merino_result__value {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    type: number
+    suggest_persist_for: "24 hours"
+  }
+}
+
 view: newtab__metrics__timing_distribution__newtab_dwell_time__values {
   dimension: key {
     sql: ${TABLE}.key ;;

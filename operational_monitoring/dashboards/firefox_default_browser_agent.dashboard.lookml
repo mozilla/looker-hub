@@ -365,10 +365,10 @@
       display: inline
       options:
       - 'release'
-      - 'esr'
+      - 'nightly'
       - 'aurora'
       - 'beta'
-      - 'nightly'
+      - 'esr'
       - 'default'
       - 'nightly-pine'
       - 'nightly-larch'

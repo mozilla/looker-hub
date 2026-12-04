@@ -529,8 +529,8 @@ view: events_stream {
     group_label: "Extras: Boolean"
     group_item_label: "Is Using Fallback"
     description: "Depending on the type of event:
-* Set only when the VPN was connected and reconnected successfully. True when the selected location had no usable server, so a different location is used.
-* Set only when the connection succeeded. True when the selected location had no usable server, so a different location is used."
+* Set only when the connection succeeded. True when the selected location had no usable server, so a different location is used.
+* Set only when the VPN was connected and reconnected successfully. True when the selected location had no usable server, so a different location is used."
   }
 
   dimension: extras__boolean__is_vpn_connected {
@@ -956,6 +956,15 @@ view: events_stream {
     description: "The users alert setting."
   }
 
+  dimension: extras__string__blocked_api {
+    sql: ${TABLE}.extras.string.blocked_api ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: String"
+    group_item_label: "Blocked Api"
+    description: "The blocked API that triggered the toast. One of `webrtc` or `webauthn` (see `VPNLeakGuardBlockedAPI`)."
+  }
+
   dimension: extras__string__bookmark_count {
     sql: ${TABLE}.extras.string.bookmark_count ;;
     type: string
@@ -1189,7 +1198,8 @@ view: events_stream {
 * Describes the error type when summarization fails. Options are listed in the `SummarizerError.telemetryDescription`.
 * A key describing the type of error.
 * The reason for the failure, represented as a key (not a raw message).
-* Why the alert was shown. One of `monthly_limit` or `session_error` (see `VPNAlertType`)."
+* Why the alert was shown. One of `monthly_limit` or `session_error` (see `VPNAlertType`).
+* Why the alert was shown. One of `monthly_limit`, `session_error` or `launch_error` (see `VPNAlertType`)."
   }
 
   dimension: extras__string__etp_setting {
