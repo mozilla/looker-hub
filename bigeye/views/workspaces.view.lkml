@@ -164,3 +164,41 @@ view: workspaces {
 
   sql_table_name: `moz-fx-data-shared-prod.bigeye_derived.workspace_service_v1` ;;
 }
+
+view: workspaces__tags {
+  dimension: colorHex {
+    sql: ${TABLE}.colorHex ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: createdAt {
+    sql: ${TABLE}.createdAt ;;
+    type: number
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: id {
+    sql: ${TABLE}.id ;;
+    type: number
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: name {
+    sql: ${TABLE}.name ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: updatedAt {
+    sql: ${TABLE}.updatedAt ;;
+    type: number
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: workspaceId {
+    sql: ${TABLE}.workspaceId ;;
+    type: number
+    suggest_persist_for: "24 hours"
+  }
+}
