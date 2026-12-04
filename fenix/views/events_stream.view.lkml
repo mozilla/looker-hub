@@ -1537,6 +1537,24 @@ view: events_stream {
     description: "How long (in milliseconds) does the our media pipeline has been spent on the buffering state before the first frame is loaded."
   }
 
+  dimension: extras__quantity__bytes {
+    sql: ${TABLE}.extras.quantity.bytes ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Quantity"
+    group_item_label: "Bytes"
+    description: "The total size of the downloaded files, in bytes."
+  }
+
+  dimension: extras__quantity__cached_input_tokens {
+    sql: ${TABLE}.extras.quantity.cached_input_tokens ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Quantity"
+    group_item_label: "Cached Input Tokens"
+    description: "How many of the input tokens a completions endpoint read from its prompt cache, when it reports it."
+  }
+
   dimension: extras__quantity__cc_number_multi_parts {
     sql: ${TABLE}.extras.quantity.cc_number_multi_parts ;;
     type: number
@@ -1666,7 +1684,9 @@ view: events_stream {
     suggest_persist_for: "24 hours"
     group_label: "Extras: Quantity"
     group_item_label: "CPU Milliseconds"
-    description: "The combined milliseconds of every cpu core that was running."
+    description: "Depending on the type of event:
+* The combined milliseconds of every cpu core that was running.
+* CPU time in milliseconds the engine's process used during the run, across all its threads. Runs that overlap in one process each count the shared time. Set only for a run that returned a response."
   }
 
   dimension: extras__quantity__cpu_utilization {
@@ -1733,7 +1753,9 @@ view: events_stream {
 * Engine creation time in milliseconds
 * how long it took to reach the step from start
 * Total session duration in milliseconds.
+* How long the attempt took, in milliseconds, including any model download.
 * Milliseconds elapsed to reach the step from its start. For end_file_download_* this is the time to download a single file; for end_download_* this is the total time to download the whole model.
+* Milliseconds from the start of the first file to the end of the last one.
 * Wall-clock milliseconds from reaching [[started]] to teardown."
   }
 
@@ -1838,6 +1860,15 @@ view: events_stream {
     description: "Number of deletions the copy could not apply, whether removing a record the source no longer has or importing a tombstone for one it had already deleted. `result` tells the two apart: a record that would not delete is still in the store copied into, so the run fails on it, while a tombstone that would not import leaves that store correct and costs a deletion coming back at the next sync."
   }
 
+  dimension: extras__quantity__failed_files {
+    sql: ${TABLE}.extras.quantity.failed_files ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Quantity"
+    group_item_label: "Failed Files"
+    description: "How many files failed to download."
+  }
+
   dimension: extras__quantity__file_bytes {
     sql: ${TABLE}.extras.quantity.file_bytes ;;
     type: number
@@ -1845,6 +1876,15 @@ view: events_stream {
     group_label: "Extras: Quantity"
     group_item_label: "File Bytes"
     description: "Size of the session file, in bytes."
+  }
+
+  dimension: extras__quantity__files {
+    sql: ${TABLE}.extras.quantity.files ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Quantity"
+    group_item_label: "Files"
+    description: "How many files were downloaded."
   }
 
   dimension: extras__quantity__first_frame_loaded_time {
@@ -1919,6 +1959,15 @@ view: events_stream {
     description: "HTTP status returned by the Guardian enrollment endpoint, or 0 when no response was received (network error, or no GPI token was obtained)."
   }
 
+  dimension: extras__quantity__http_status {
+    sql: ${TABLE}.extras.quantity.http_status ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Quantity"
+    group_item_label: "HTTP Status"
+    description: "The HTTP status of the error response a service refused the run with, e.g. 401, 429, 500. Set only for a run that got one."
+  }
+
   dimension: extras__quantity__http_status_code {
     sql: ${TABLE}.extras.quantity.http_status_code ;;
     type: number
@@ -1988,7 +2037,9 @@ view: events_stream {
     suggest_persist_for: "24 hours"
     group_label: "Extras: Quantity"
     group_item_label: "Input Tokens"
-    description: "Number of tokens in the input prompt"
+    description: "Depending on the type of event:
+* Number of tokens in the input prompt
+* The number of tokens in the input, when the backend reports it."
   }
 
   dimension: extras__quantity__items_changed_count {
@@ -2125,7 +2176,9 @@ view: events_stream {
     suggest_persist_for: "24 hours"
     group_label: "Extras: Quantity"
     group_item_label: "Memory Bytes"
-    description: "The number of RSS bytes for the inference process."
+    description: "Depending on the type of event:
+* The number of RSS bytes for the inference process.
+* An estimate of the private physical memory of the engine's process after the run, in bytes. Set only for a run that returned a response."
   }
 
   dimension: extras__quantity__metadata_loaded_time {
@@ -2397,7 +2450,9 @@ view: events_stream {
     suggest_persist_for: "24 hours"
     group_label: "Extras: Quantity"
     group_item_label: "Output Tokens"
-    description: "Number of tokens generated"
+    description: "Depending on the type of event:
+* Number of tokens generated
+* The number of tokens generated, for text generation tasks."
   }
 
   dimension: extras__quantity__pc_negotiation_count {
@@ -3201,7 +3256,11 @@ view: events_stream {
     suggest_persist_for: "24 hours"
     group_label: "Extras: String"
     group_item_label: "Auth Provider"
-    description: "Authentication provider in the store when the failure was recorded. One of \"unknown\", \"fxa\", \"gpi\"."
+    description: "Depending on the type of event:
+* Authentication provider in the store when the event was recorded. One of \"unknown\", \"fxa\", \"gpi\".
+* Authentication provider in the store when the failure was recorded. One of \"unknown\", \"fxa\", \"gpi\".
+* Authentication provider in the store when the action was recorded. One of \"unknown\", \"fxa\", \"gpi\".
+* Authentication provider in the store when the error happened. One of \"unknown\", \"fxa\", \"gpi\"."
   }
 
   dimension: extras__string__auth_type {
@@ -3243,7 +3302,8 @@ view: events_stream {
 * Backend engine used, currently either \"kinto\" or \"rust\"
 * The backend that is being used, e.g. onnx, onnx-native, llama.cpp
 * The backend the migrator selected as active for this session, \"json\" or \"rust\". Both stores are initialized on every startup; this also says which store number_of_logins was counted from.
-* The storage backend that served the call: \"json\", \"rust\" or \"geckoview\"."
+* The storage backend that served the call: \"json\", \"rust\" or \"geckoview\".
+* The backend the engine runs on, e.g. onnx, onnx-native, llama.cpp, openai."
   }
 
   dimension: extras__string__backend_source_revision {
@@ -3583,6 +3643,15 @@ view: events_stream {
 * Why the dropdown closed: \"selected\" (the user picked a suggestion), \"dismissed\" (clicked elsewhere or pressed Escape without picking anything), \"typed_through\" (kept typing until no results remained), \"removal_prompt\" (hidden because a record removal reauthentication or confirmation prompt took focus; usually followed by a dropdown_shown with the same flow_id) or \"left_page\" (navigated away or closed the tab while the dropdown was open). \"left_page\" is be..."
   }
 
+  dimension: extras__string__club {
+    sql: ${TABLE}.extras.string.club ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: String"
+    group_item_label: "Club"
+    description: "Identifier of the football club shown by the widget. Possible values: wrexham"
+  }
+
   dimension: extras__string__codecs {
     sql: ${TABLE}.extras.string.codecs ;;
     type: string
@@ -3820,6 +3889,15 @@ view: events_stream {
     group_label: "Extras: String"
     group_item_label: "Deletedby"
     description: "the name of the feature that deleted the model"
+  }
+
+  dimension: extras__string__deleted_by {
+    sql: ${TABLE}.extras.string.deleted_by ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: String"
+    group_item_label: "Deleted By"
+    description: "The engine id or the Firefox component that deleted the model, e.g. denylist, webextensions-uninstall."
   }
 
   dimension: extras__string__descriptor_type {
@@ -4096,7 +4174,10 @@ view: events_stream {
     suggest_persist_for: "24 hours"
     group_label: "Extras: String"
     group_item_label: "Engine ID"
-    description: "Similar to the feature id, but is used to ensure only one engine is created under this name."
+    description: "Depending on the type of event:
+* Similar to the feature id, but is used to ensure only one engine is created under this name.
+* The id of the engine.
+* The id of the engine the model is downloaded for."
   }
 
   dimension: extras__string__enrollmentId {
@@ -4390,6 +4471,15 @@ view: events_stream {
     description: "When the trigger is failed-lookups, this contains the string representation of the failures that triggered the confirmation."
   }
 
+  dimension: extras__string__failed_step {
+    sql: ${TABLE}.extras.string.failed_step ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: String"
+    group_item_label: "Failed Step"
+    description: "The step a failed attempt was at: model-download, model-cache (storing or reading back a model file), runtime-load or model-load. For a model file, the last request to settle decides. Set when outcome is error and the attempt reached one of these steps."
+  }
+
   dimension: extras__string__failure_reason {
     sql: ${TABLE}.extras.string.failure_reason ;;
     type: string
@@ -4557,6 +4647,15 @@ view: events_stream {
     description: "Comma-separated list of detected parental controls/content filtering (browserParent,google,youtube)"
   }
 
+  dimension: extras__string__finish_reason {
+    sql: ${TABLE}.extras.string.finish_reason ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: String"
+    group_item_label: "Finish Reason"
+    description: "Why a generation stopped, as its backend reports it, e.g. stop, length, tool_calls or eos. Null when the run threw, or when its stream was cut off before the backend gave a reason."
+  }
+
   dimension: extras__string__first_panel {
     sql: ${TABLE}.extras.string.first_panel ;;
     type: string
@@ -4586,10 +4685,10 @@ view: events_stream {
 * Unique identifier for this ML workflow session. Used to correlate all events within this session across components.
 * Flow id of an interaction session with a credit card form
 * An id generated when the dropdown opened, shared with the matching dropdown_shown event so the two can be correlated. It is reused when the dropdown reopens after a record removal prompt.
+* Identifies the events of one user-level operation across components. On engine_run, it is the flowId passed to the run, defaulting to the flow the engine was created with.
 * Flow id of the interaction session with the credit card form, shared with the credit card form events.
 * An id generated when the dropdown opened, shared with the matching dropdown_shown event so the two can be correlated.
-* An id generated when the dropdown opened, letting this event be correlated with the matching dropdown_closed event (and any interactions in between), to measure things like how often a shown dropdown leads to a removal.
-* An id generated when the dropdown opened, letting this event be correlated with the matching dropdown_c..."
+* An id generated when the dropdown opened, letting this event be correlated with the matching dropdown_closed event (and any interactions in between), t..."
   }
 
   dimension: extras__string__flow_name {
@@ -5519,6 +5618,10 @@ view: events_stream {
     group_item_label: "Model ID"
     description: "Depending on the type of event:
 * The identifier for what model is being used by the engine, e.g. Xenova/all-MiniLM-L6-v2
+* The model the engine loaded. When its creator named none, Remote Settings or the task's default picks it. A failed attempt records the model its creator asked for.
+* The model the engine loaded, e.g. Xenova/all-MiniLM-L6-v2. When its creator named none, Remote Settings or the task's default picks it.
+* The model whose files are deleted.
+* The model whose files are downloaded.
 * The model the session negotiated to, as named by models.yaml. Unlike `lang`, this is what actually ran, so it can be grouped on."
   }
 
@@ -5529,6 +5632,15 @@ view: events_stream {
     group_label: "Extras: String"
     group_item_label: "Model Locale"
     description: "The model's own locale for `lang`, negotiated against the locales the model declares: `en`, `en-US` and `en-us` all negotiate to the same one, and an extension subtag is dropped here rather than passed through. Empty when no language was requested, in which case the engine picks its own default. The engine can still fall back to auto-detection if it in turn rejects this locale."
+  }
+
+  dimension: extras__string__model_revision {
+    sql: ${TABLE}.extras.string.model_revision ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: String"
+    group_item_label: "Model Revision"
+    description: "The revision of the model."
   }
 
   dimension: extras__string__module {
@@ -5819,6 +5931,9 @@ view: events_stream {
     group_label: "Extras: String"
     group_item_label: "Outcome"
     description: "Depending on the type of event:
+* How the attempt ended: success, error or aborted. aborted: the caller aborted the attempt, or the engine was terminated during it.
+* How the run ended: success, error, aborted or limited. aborted: the caller aborted the run. limited: a service refused it with HTTP 429.
+* How the download ended: success, error or aborted. error: a file failed. aborted: the caller aborted a file and no file failed.
 * `recovered` (focus returned and the session resumed), `ended_permanent` (a permanent loss inactivated it), or `unresolved_at_teardown` (a transient interruption never resolved before the controller went away).
 * How the session ended: `stopped`, `aborted`, `error` or `discarded` when the owning window went away before the session finished."
   }
@@ -6221,6 +6336,18 @@ view: events_stream {
     group_label: "Extras: String"
     group_item_label: "Psi Some Avg60"
     description: "PSI some avg60 value (60-second average partial stall percentage)"
+  }
+
+  dimension: extras__string__purpose {
+    sql: ${TABLE}.extras.string.purpose ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: String"
+    group_item_label: "Purpose"
+    description: "Depending on the type of event:
+* The purpose option of the engine, defaulting to its feature id.
+* The product feature the run is for, e.g. link-preview. A feature with several kinds of runs adds the kind after a colon, e.g. memories:index-store. Defaults to the purpose option of the engine, then to its feature id.
+* The purpose option of the engine the model is downloaded for, defaulting to its feature id."
   }
 
   dimension: extras__string__rating {
@@ -7493,7 +7620,9 @@ view: events_stream {
     suggest_persist_for: "24 hours"
     group_label: "Extras: String"
     group_item_label: "View"
-    description: "State of the bottom sheet. Possible values are: `half` or `full`."
+    description: "Depending on the type of event:
+* Where the menu item was triggered from. Possible values: onboarding, matches
+* State of the bottom sheet. Possible values are: `half` or `full`."
   }
 
   dimension: extras__string__view_name {

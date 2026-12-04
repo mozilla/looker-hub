@@ -284,9 +284,9 @@
       display: inline
       options:
       - 'release'
-      - 'aurora'
-      - 'nightly'
       - 'beta'
+      - 'nightly'
+      - 'aurora'
       - 'esr'
       - 'Other'
       
