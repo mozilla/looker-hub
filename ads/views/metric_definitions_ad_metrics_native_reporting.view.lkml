@@ -44,6 +44,7 @@ ad_metrics_native_reporting_image_url,
 ad_metrics_native_reporting_impressions,
 ad_metrics_native_reporting_kevel_metadata_updated_at,
 ad_metrics_native_reporting_line_item_id,
+ad_metrics_native_reporting_match_type,
 ad_metrics_native_reporting_normalized_os,
 ad_metrics_native_reporting_position,
 ad_metrics_native_reporting_price,
@@ -130,6 +131,7 @@ ad_metrics_native_reporting.image_url AS ad_metrics_native_reporting_image_url,
 ad_metrics_native_reporting.impressions AS ad_metrics_native_reporting_impressions,
 ad_metrics_native_reporting.kevel_metadata_updated_at AS ad_metrics_native_reporting_kevel_metadata_updated_at,
 ad_metrics_native_reporting.line_item_id AS ad_metrics_native_reporting_line_item_id,
+ad_metrics_native_reporting.match_type AS ad_metrics_native_reporting_match_type,
 ad_metrics_native_reporting.normalized_os AS ad_metrics_native_reporting_normalized_os,
 ad_metrics_native_reporting.position AS ad_metrics_native_reporting_position,
 ad_metrics_native_reporting.price AS ad_metrics_native_reporting_price,
@@ -234,6 +236,7 @@ ad_metrics_native_reporting_image_url,
 ad_metrics_native_reporting_impressions,
 ad_metrics_native_reporting_kevel_metadata_updated_at,
 ad_metrics_native_reporting_line_item_id,
+ad_metrics_native_reporting_match_type,
 ad_metrics_native_reporting_normalized_os,
 ad_metrics_native_reporting_position,
 ad_metrics_native_reporting_price,
@@ -514,6 +517,13 @@ ad_metrics_native_reporting_zone_name,
   dimension: line_item_id {
     sql: ${TABLE}.ad_metrics_native_reporting_line_item_id ;;
     type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Base Fields"
+  }
+
+  dimension: match_type {
+    sql: ${TABLE}.ad_metrics_native_reporting_match_type ;;
+    type: string
     suggest_persist_for: "24 hours"
     group_label: "Base Fields"
   }
