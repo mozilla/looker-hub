@@ -584,6 +584,8 @@ overridden by a third-party add-on or OpenSearch engine.
   dimension: metrics__dual_labeled_counter__newtab_widgets_merino_result {
     sql: ${TABLE}.metrics.dual_labeled_counter.newtab_widgets_merino_result ;;
     hidden: yes
+    description: "Merino requests from New Tab widgets, by request and result. Requests that aren't sent, because the widget used its cache or has no endpoint, aren't counted, and neither are requests replaced by a newer one. Clients whose requests fail retry sooner, so compare the share of clients with errors rather than raw counts.
+"
   }
 
   dimension: metrics__labeled_counter__glean_error_invalid_label {

@@ -1802,7 +1802,7 @@ view: events_stream {
 * Source that initiated the pinned shortcut. Options are listed in the HomepageTelemetry.TopSitesShortcutPinnedSource enumeration.
 * Source that initiated the unpinned shortcut. Options are listed in the HomepageTelemetry.TopSitesShortcutUnpinnedSource enumeration.
 * What started the connection. Currently always `settings`, when the user turns the VPN on in settings (see `VPNConnectionStartSource`).
-* What turned the VPN off. One of `settings`, when the user turns it off in settings, or the alert choice the user picked: `continue_without_vpn`, `close_this_tab` or `close_all_tabs`..."
+* What started the connection. One of `settings`, when the user turns the VPN on in settings, or `launch_default`, when the app reconnects at launch because the VPN was on before (see..."
   }
 
   dimension: extras__string__status {
