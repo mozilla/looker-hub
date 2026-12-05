@@ -5869,7 +5869,7 @@ This metric was generated to correspond to the Legacy Telemetry enumerated histo
 
   dimension: metrics__boolean__nova_enabled {
     label: "Nova: Enabled"
-    hidden: no
+    hidden: yes
     sql: ${TABLE}.metrics.boolean.nova_enabled ;;
     type: yesno
     group_label: "Nova"
