@@ -1958,6 +1958,11 @@ explore: metrics {
     sql: LEFT JOIN UNNEST(${metrics.metrics__labeled_counter__networking_http_channel_onstart_success_https_rr}) AS metrics__metrics__labeled_counter__networking_http_channel_onstart_success_https_rr ON ${metrics.document_id} = ${metrics__metrics__labeled_counter__networking_http_channel_onstart_success_https_rr.document_id} ;;
   }
 
+  join: metrics__metrics__labeled_counter__networking_http_chunked_line_endings {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${metrics.metrics__labeled_counter__networking_http_chunked_line_endings}) AS metrics__metrics__labeled_counter__networking_http_chunked_line_endings ON ${metrics.document_id} = ${metrics__metrics__labeled_counter__networking_http_chunked_line_endings.document_id} ;;
+  }
+
   join: metrics__metrics__labeled_counter__networking_http_ip_addr_any_count {
     relationship: one_to_many
     sql: LEFT JOIN UNNEST(${metrics.metrics__labeled_counter__networking_http_ip_addr_any_count}) AS metrics__metrics__labeled_counter__networking_http_ip_addr_any_count ON ${metrics.document_id} = ${metrics__metrics__labeled_counter__networking_http_ip_addr_any_count.document_id} ;;
@@ -2331,6 +2336,16 @@ explore: metrics {
   join: metrics__metrics__labeled_counter__sandbox_has_user_namespaces {
     relationship: one_to_many
     sql: LEFT JOIN UNNEST(${metrics.metrics__labeled_counter__sandbox_has_user_namespaces}) AS metrics__metrics__labeled_counter__sandbox_has_user_namespaces ON ${metrics.document_id} = ${metrics__metrics__labeled_counter__sandbox_has_user_namespaces.document_id} ;;
+  }
+
+  join: metrics__metrics__labeled_counter__sandbox_launch_attempts {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${metrics.metrics__labeled_counter__sandbox_launch_attempts}) AS metrics__metrics__labeled_counter__sandbox_launch_attempts ON ${metrics.document_id} = ${metrics__metrics__labeled_counter__sandbox_launch_attempts.document_id} ;;
+  }
+
+  join: metrics__metrics__labeled_counter__sandbox_launch_failures {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${metrics.metrics__labeled_counter__sandbox_launch_failures}) AS metrics__metrics__labeled_counter__sandbox_launch_failures ON ${metrics.document_id} = ${metrics__metrics__labeled_counter__sandbox_launch_failures.document_id} ;;
   }
 
   join: metrics__metrics__labeled_counter__sandbox_rejected_syscalls {

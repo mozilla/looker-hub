@@ -2526,6 +2526,15 @@ view: events_stream {
     description: "The restore pass this record belongs to, from signon.storage.rust.restoreTargetVersion. The attempt budget is counted per version."
   }
 
+  dimension: extras__quantity__result_code {
+    sql: ${TABLE}.extras.quantity.result_code ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Quantity"
+    group_item_label: "Result Code"
+    description: "The sandbox::ResultCode returned by SpawnTarget, see security/sandbox/chromium/sandbox/win/src/sandbox_types.h."
+  }
+
   dimension: extras__quantity__rss {
     sql: ${TABLE}.extras.quantity.rss ;;
     type: number
@@ -2971,6 +2980,15 @@ view: events_stream {
     description: "when the event was recorded"
   }
 
+  dimension: extras__quantity__win32_error {
+    sql: ${TABLE}.extras.quantity.win32_error ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Quantity"
+    group_item_label: "Win32 Error"
+    description: "The last Windows error code when the launch failed. This is usually the error from the failing Windows API call. If the failure was not caused by a Windows API call it is usually 0, but it can be left over from an earlier call that failed harmlessly."
+  }
+
   dimension: extras__quantity__words_added {
     sql: ${TABLE}.extras.quantity.words_added ;;
     type: number
@@ -3246,8 +3264,8 @@ view: events_stream {
     group_label: "Extras: String"
     group_item_label: "App State Before Click"
     description: "Depending on the type of event:
-* The state of the application before the notification was clicked. One of `foreground`, `background_with_window`, `background_no_window` or `unknown`. Only determined on Windows and macOS. `background_no_window` means no browser windows were open, and is only reported on macOS.
-* The state of the application before the notification was clicked. One of `foreground`, `background_with_window`, `background_no_window`, `closed` or `unknown`. Only determined on Windows and macOS. `background_no_window` means Firefox was running with no browser windows open. `closed` means the click launched Firefox because it wasn't running, and is only reported on Windows, as macOS removes Firefox's notifications when it quits."
+* The state of the application before the notification was clicked. One of `foreground`, `background_with_window`, `background_no_window`, `closed` or `unknown`. Only determined on Windows and macOS. `background_no_window` means Firefox was running with no browser windows open. `closed` means the click launched Firefox because it wasn't running, and is only reported on Windows, as macOS removes Firefox's notifications when it quits.
+* The state of the application before the notification was clicked. One of `foreground`, `background_with_window`, `background_no_window` or `unknown`. Only determined on Windows and macOS. `background_no_window` means no browser windows were open, and is only reported on macOS."
   }
 
   dimension: extras__string__auth_provider {
@@ -6588,6 +6606,15 @@ view: events_stream {
     description: "Depending on the type of event:
 * The same as SecurityPolicyViolationEvent's sample. (Only for violations from chrome: or the pdf.js viewer)
 * The same as SecurityPolicyViolationEvent's sample. (Only for violations from chrome:)"
+  }
+
+  dimension: extras__string__sandbox_kind {
+    sql: ${TABLE}.extras.string.sandbox_kind ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: String"
+    group_item_label: "Sandbox Kind"
+    description: "The kind of sandbox policy applied, as used for the launch_attempts labels, for example \"utility.generic\"."
   }
 
   dimension: extras__string__sandboxed {

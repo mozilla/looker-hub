@@ -32082,7 +32082,7 @@ view: use_counters {
 
   dimension: metrics__counter__use_counter_doc_filtered_cross_origin_iframe {
     label: "Use Counter Doc: Filtered Cross Origin Iframe"
-    hidden: no
+    hidden: yes
     sql: ${TABLE}.metrics.counter.use_counter_doc_filtered_cross_origin_iframe ;;
     type: number
     group_label: "Use Counter Doc"
@@ -42395,7 +42395,7 @@ view: use_counters {
 
   dimension: metrics__counter__use_counter_page_filtered_cross_origin_iframe {
     label: "Use Counter Page: Filtered Cross Origin Iframe"
-    hidden: no
+    hidden: yes
     sql: ${TABLE}.metrics.counter.use_counter_page_filtered_cross_origin_iframe ;;
     type: number
     group_label: "Use Counter Page"

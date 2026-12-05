@@ -14638,6 +14638,11 @@ bar, broken down by the originating action.
 "
   }
 
+  dimension: metrics__labeled_counter__browser_engagement_navigation_private_newtab_searchbar {
+    sql: ${TABLE}.metrics.labeled_counter.browser_engagement_navigation_private_newtab_searchbar ;;
+    hidden: yes
+  }
+
   dimension: metrics__labeled_counter__browser_engagement_navigation_searchbar {
     sql: ${TABLE}.metrics.labeled_counter.browser_engagement_navigation_searchbar ;;
     hidden: yes
@@ -17679,6 +17684,11 @@ This metric can be used to judge how HTTP3 connections behave in regard to their
 "
   }
 
+  dimension: metrics__labeled_counter__networking_http_chunked_line_endings {
+    sql: ${TABLE}.metrics.labeled_counter.networking_http_chunked_line_endings ;;
+    hidden: yes
+  }
+
   dimension: metrics__labeled_counter__networking_http_ip_addr_any_count {
     sql: ${TABLE}.metrics.labeled_counter.networking_http_ip_addr_any_count ;;
     hidden: yes
@@ -18285,6 +18295,16 @@ of `XDG_CONFIG_HOME` value defaulting to `$HOME/.config` when
     description: "Whether our process succedeed in creating a user namespace
 This metric was generated to correspond to the Legacy Telemetry boolean histogram SANDBOX_HAS_USER_NAMESPACES.
 "
+  }
+
+  dimension: metrics__labeled_counter__sandbox_launch_attempts {
+    sql: ${TABLE}.metrics.labeled_counter.sandbox_launch_attempts ;;
+    hidden: yes
+  }
+
+  dimension: metrics__labeled_counter__sandbox_launch_failures {
+    sql: ${TABLE}.metrics.labeled_counter.sandbox_launch_failures ;;
+    hidden: yes
   }
 
   dimension: metrics__labeled_counter__sandbox_rejected_syscalls {

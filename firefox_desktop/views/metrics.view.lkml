@@ -1151,6 +1151,24 @@ bar, broken down by the originating action.
 "
   }
 
+  dimension: metrics__labeled_counter__browser_engagement_navigation_private_newtab_searchbar {
+    label: "Browser Engagement Navigation: Private Newtab Searchbar"
+    hidden: yes
+    sql: ${TABLE}.metrics.labeled_counter.browser_engagement_navigation_private_newtab_searchbar ;;
+    group_label: "Browser Engagement Navigation"
+    group_item_label: "Private Newtab Searchbar"
+
+    link: {
+      label: "Glean Dictionary reference for Browser Engagement Navigation: Private Newtab Searchbar"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_desktop/metrics/browser_engagement_navigation_private_newtab_searchbar"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "The count of URI loads triggered from the about:privatebrowsing
+search bar, broken down by the originating action.
+"
+  }
+
   dimension: metrics__labeled_counter__browser_engagement_navigation_searchbar {
     label: "Browser Engagement Navigation: Searchbar"
     hidden: yes
@@ -6468,7 +6486,7 @@ This metric was generated to correspond to the Legacy Telemetry enumerated histo
 
   dimension: metrics__boolean__nova_enabled {
     label: "Nova: Enabled"
-    hidden: no
+    hidden: yes
     sql: ${TABLE}.metrics.boolean.nova_enabled ;;
     type: yesno
     group_label: "Nova"
@@ -30789,6 +30807,23 @@ This metric can be used to judge how HTTP3 connections behave in regard to their
 "
   }
 
+  dimension: metrics__labeled_counter__networking_http_chunked_line_endings {
+    label: "Networking: HTTP Chunked Line Endings"
+    hidden: yes
+    sql: ${TABLE}.metrics.labeled_counter.networking_http_chunked_line_endings ;;
+    group_label: "Networking"
+    group_item_label: "HTTP Chunked Line Endings"
+
+    link: {
+      label: "Glean Dictionary reference for Networking: HTTP Chunked Line Endings"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_desktop/metrics/networking_http_chunked_line_endings"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "Number of chunked HTTP/1.x responses, by whether any of their chunked framing lines ended with a bare LF instead of CRLF, and by whether they were sent through an HTTP or HTTPS proxy without CONNECT (\"proxied\") or not (\"direct\", which includes SOCKS proxies and CONNECT tunnels). A response is counted once: when the first bare LF is found, or when it reaches the end of its chunked body without one. Used to tell whether CRLF can be required on every connection.
+"
+  }
+
   dimension: metrics__timing_distribution__networking_http_content_cssloader_ondatafinished_to_onstop_delay__sum {
     label: "Networking: HTTP Content Cssloader Ondatafinished To Onstop Delay Sum"
     hidden: yes
@@ -36292,6 +36327,40 @@ The \"security.sandbox.content.level\" preference rounded up to the current mini
 
     description: "Whether our process succedeed in creating a user namespace
 This metric was generated to correspond to the Legacy Telemetry boolean histogram SANDBOX_HAS_USER_NAMESPACES.
+"
+  }
+
+  dimension: metrics__labeled_counter__sandbox_launch_attempts {
+    label: "Sandbox: Launch Attempts"
+    hidden: yes
+    sql: ${TABLE}.metrics.labeled_counter.sandbox_launch_attempts ;;
+    group_label: "Sandbox"
+    group_item_label: "Launch Attempts"
+
+    link: {
+      label: "Glean Dictionary reference for Sandbox: Launch Attempts"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_desktop/metrics/sandbox_launch_attempts"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "Number of attempts to launch a Windows sandboxed process that reach the sandbox broker's SpawnTarget, labeled by the kind of sandbox policy applied. Labels start with the process type, followed by the sandbox kind where the process type has more than one, for example \"utility.generic\".
+"
+  }
+
+  dimension: metrics__labeled_counter__sandbox_launch_failures {
+    label: "Sandbox: Launch Failures"
+    hidden: yes
+    sql: ${TABLE}.metrics.labeled_counter.sandbox_launch_failures ;;
+    group_label: "Sandbox"
+    group_item_label: "Launch Failures"
+
+    link: {
+      label: "Glean Dictionary reference for Sandbox: Launch Failures"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_desktop/metrics/sandbox_launch_failures"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "Number of attempts to launch a Windows sandboxed process that reach the sandbox broker's SpawnTarget and fail, labeled the same way as launch_attempts.
 "
   }
 
@@ -54037,6 +54106,47 @@ view: metrics__metrics__labeled_counter__browser_engagement_navigation_newtab_se
   }
 }
 
+view: metrics__metrics__labeled_counter__browser_engagement_navigation_private_newtab_searchbar {
+  label: "Browser Engagement Navigation: Private Newtab Searchbar"
+
+  dimension: document_id {
+    type: string
+    sql: ${metrics.document_id} ;;
+    hidden: yes
+  }
+
+  dimension: document_label_id {
+    type: string
+    sql: ${metrics.document_id}-${label} ;;
+    primary_key: yes
+    hidden: yes
+  }
+
+  dimension: value {
+    type: number
+    sql: ${TABLE}.value ;;
+    hidden: yes
+  }
+
+  dimension: label {
+    type: string
+    sql: ${TABLE}.key ;;
+    hidden: no
+  }
+
+  measure: count {
+    type: sum
+    sql: ${value} ;;
+    hidden: no
+  }
+
+  measure: client_count {
+    type: count_distinct
+    sql: case when ${value} > 0 then ${metrics.client_info__client_id} end ;;
+    hidden: no
+  }
+}
+
 view: metrics__metrics__labeled_counter__browser_engagement_navigation_searchbar {
   label: "Browser Engagement Navigation: Searchbar"
 
@@ -69740,6 +69850,47 @@ view: metrics__metrics__labeled_counter__networking_http_channel_onstart_success
   }
 }
 
+view: metrics__metrics__labeled_counter__networking_http_chunked_line_endings {
+  label: "Networking: HTTP Chunked Line Endings"
+
+  dimension: document_id {
+    type: string
+    sql: ${metrics.document_id} ;;
+    hidden: yes
+  }
+
+  dimension: document_label_id {
+    type: string
+    sql: ${metrics.document_id}-${label} ;;
+    primary_key: yes
+    hidden: yes
+  }
+
+  dimension: value {
+    type: number
+    sql: ${TABLE}.value ;;
+    hidden: yes
+  }
+
+  dimension: label {
+    type: string
+    sql: ${TABLE}.key ;;
+    hidden: no
+  }
+
+  measure: count {
+    type: sum
+    sql: ${value} ;;
+    hidden: no
+  }
+
+  measure: client_count {
+    type: count_distinct
+    sql: case when ${value} > 0 then ${metrics.client_info__client_id} end ;;
+    hidden: no
+  }
+}
+
 view: metrics__metrics__labeled_counter__networking_http_ip_addr_any_count {
   label: "Networking: HTTP IP Addr Any Count"
 
@@ -73263,6 +73414,88 @@ view: metrics__metrics__labeled_counter__sandbox_has_user_namespaces {
     type: count_distinct
     sql: case when ${value} > 0 then ${metrics.client_info__client_id} end ;;
     hidden: yes
+  }
+}
+
+view: metrics__metrics__labeled_counter__sandbox_launch_attempts {
+  label: "Sandbox: Launch Attempts"
+
+  dimension: document_id {
+    type: string
+    sql: ${metrics.document_id} ;;
+    hidden: yes
+  }
+
+  dimension: document_label_id {
+    type: string
+    sql: ${metrics.document_id}-${label} ;;
+    primary_key: yes
+    hidden: yes
+  }
+
+  dimension: value {
+    type: number
+    sql: ${TABLE}.value ;;
+    hidden: yes
+  }
+
+  dimension: label {
+    type: string
+    sql: ${TABLE}.key ;;
+    hidden: no
+  }
+
+  measure: count {
+    type: sum
+    sql: ${value} ;;
+    hidden: no
+  }
+
+  measure: client_count {
+    type: count_distinct
+    sql: case when ${value} > 0 then ${metrics.client_info__client_id} end ;;
+    hidden: no
+  }
+}
+
+view: metrics__metrics__labeled_counter__sandbox_launch_failures {
+  label: "Sandbox: Launch Failures"
+
+  dimension: document_id {
+    type: string
+    sql: ${metrics.document_id} ;;
+    hidden: yes
+  }
+
+  dimension: document_label_id {
+    type: string
+    sql: ${metrics.document_id}-${label} ;;
+    primary_key: yes
+    hidden: yes
+  }
+
+  dimension: value {
+    type: number
+    sql: ${TABLE}.value ;;
+    hidden: yes
+  }
+
+  dimension: label {
+    type: string
+    sql: ${TABLE}.key ;;
+    hidden: no
+  }
+
+  measure: count {
+    type: sum
+    sql: ${value} ;;
+    hidden: no
+  }
+
+  measure: client_count {
+    type: count_distinct
+    sql: case when ${value} > 0 then ${metrics.client_info__client_id} end ;;
+    hidden: no
   }
 }
 

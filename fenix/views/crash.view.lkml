@@ -53,7 +53,7 @@ view: crash {
       icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
     }
 
-    description: "The Android primary CPU ABI being used. e.g. \"arm64-v8a\""
+    description: "The device's preferred CPU ABI, which can differ from the crashing process's ABI, for example in a 32-bit build on a 64-bit device. e.g. \"arm64-v8a\""
   }
 
   dimension: metrics__string__crash_android_cpu_abi2 {
@@ -70,7 +70,7 @@ view: crash {
       icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
     }
 
-    description: "The Android secondary CPU ABI being used. e.g. \"armeabi-v7a\""
+    description: "The device's second preferred CPU ABI, if it has one. e.g. \"armeabi-v7a\""
   }
 
   dimension: metrics__string__crash_android_device {

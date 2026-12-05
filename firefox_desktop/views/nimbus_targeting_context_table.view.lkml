@@ -663,6 +663,11 @@ The labels are the `category.name` identifier of the metric.
 "
   }
 
+  dimension: metrics__object__nimbus_targeting_context_newtab_settings {
+    sql: ${TABLE}.metrics.object.nimbus_targeting_context_newtab_settings ;;
+    hidden: yes
+  }
+
   dimension: metrics__object__nimbus_targeting_context_os {
     sql: ${TABLE}.metrics.object.nimbus_targeting_context_os ;;
     hidden: yes
@@ -673,6 +678,11 @@ The labels are the `category.name` identifier of the metric.
     sql: ${TABLE}.metrics.object.nimbus_targeting_context_primary_resolution ;;
     hidden: yes
     description: "The resolution of the primary display."
+  }
+
+  dimension: metrics__object__nimbus_targeting_context_search_engines {
+    sql: ${TABLE}.metrics.object.nimbus_targeting_context_search_engines ;;
+    hidden: yes
   }
 
   dimension: metrics__object__nimbus_targeting_context_user_monthly_activity {
@@ -855,6 +865,14 @@ for the purpose of experimentation enrollment.
     group_label: "Metrics: String"
     group_item_label: "Nimbus Targeting Context Locale"
     description: "What is the active locale of the browser?"
+  }
+
+  dimension: metrics__string__nimbus_targeting_context_newtab_addon_version {
+    sql: ${TABLE}.metrics.string.nimbus_targeting_context_newtab_addon_version ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: String"
+    group_item_label: "Nimbus Targeting Context Newtab Addon Version"
   }
 
   dimension: metrics__string__nimbus_targeting_context_region {
