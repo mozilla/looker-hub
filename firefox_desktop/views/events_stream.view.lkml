@@ -2353,6 +2353,15 @@ view: events_stream {
     description: "How many of the input tokens a completions endpoint read from its prompt cache, when it reports it."
   }
 
+  dimension: extras__quantity__cached_tokens {
+    sql: ${TABLE}.extras.quantity.cached_tokens ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Quantity"
+    group_item_label: "Cached Tokens"
+    description: "Total cached prompt tokens across all replies."
+  }
+
   dimension: extras__quantity__candidates {
     sql: ${TABLE}.extras.quantity.candidates ;;
     type: number
@@ -2465,6 +2474,15 @@ view: events_stream {
     group_label: "Extras: Quantity"
     group_item_label: "Comments Count"
     description: "Number of comments in the sidebar."
+  }
+
+  dimension: extras__quantity__completion_tokens {
+    sql: ${TABLE}.extras.quantity.completion_tokens ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Quantity"
+    group_item_label: "Completion Tokens"
+    description: "Total completion tokens across all replies."
   }
 
   dimension: extras__quantity__component_summaries {
@@ -2695,10 +2713,10 @@ view: events_stream {
 * Milliseconds the menu was shown.
 * Total time of the run from start to completion, including page extraction and the model call.
 * The time from the original response request start to turn completion, including engine and prompt preparation.
+* Milliseconds spent generating the widget's files.
 * How long the attempt took, in milliseconds, including any model download.
 * Milliseconds elapsed to reach the step from its start. For end_file_download_* this is the time to download a single file; for end_download_* this is the total time to download the whole model.
-* Milliseconds from the start of the first file to the end of the last one.
-* Wall-clock milliseconds from reaching [[s..."
+* Milliseconds from the start of the first file to the end of the l..."
   }
 
   dimension: extras__quantity__duration_ms {
@@ -3069,6 +3087,7 @@ view: events_stream {
     description: "Depending on the type of event:
 * HTTP status from the inference back-end, or 0 if no response
 * HTTP status from the search back-end, or 0 if no response arrived.
+* HTTP status code from the failed request. Omitted when no response was received.
 * The HTTP status of the error response a service refused the run with, e.g. 401, 429, 500. Set only for a run that got one."
   }
 
@@ -4246,6 +4265,15 @@ view: events_stream {
     description: "Number of aged memories whose type changed from short term to long term. Memories deleted by decay in the same run are not counted. Absent when the run failed before ageing finished."
   }
 
+  dimension: extras__quantity__prompt_tokens {
+    sql: ${TABLE}.extras.quantity.prompt_tokens ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Quantity"
+    group_item_label: "Prompt Tokens"
+    description: "Total prompt tokens across all replies."
+  }
+
   dimension: extras__quantity__prompts {
     sql: ${TABLE}.extras.quantity.prompts ;;
     type: number
@@ -4298,6 +4326,15 @@ view: events_stream {
     group_label: "Extras: Quantity"
     group_item_label: "Restore Version"
     description: "The restore pass this record belongs to, from signon.storage.rust.restoreTargetVersion. The attempt budget is counted per version."
+  }
+
+  dimension: extras__quantity__result_code {
+    sql: ${TABLE}.extras.quantity.result_code ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Quantity"
+    group_item_label: "Result Code"
+    description: "The sandbox::ResultCode returned by SpawnTarget, see security/sandbox/chromium/sandbox/win/src/sandbox_types.h."
   }
 
   dimension: extras__quantity__results_retrieved {
@@ -5342,6 +5379,15 @@ view: events_stream {
     description: "Current chat turn number"
   }
 
+  dimension: extras__quantity__turns {
+    sql: ${TABLE}.extras.quantity.turns ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Quantity"
+    group_item_label: "Turns"
+    description: "Number of model replies that reported token usage."
+  }
+
   dimension: extras__quantity__undecryptable {
     sql: ${TABLE}.extras.quantity.undecryptable ;;
     type: number
@@ -5458,6 +5504,15 @@ view: events_stream {
 * The width that the window was created at
 * The width that the window was resized to
 * Rounded percentage of view area width"
+  }
+
+  dimension: extras__quantity__win32_error {
+    sql: ${TABLE}.extras.quantity.win32_error ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Quantity"
+    group_item_label: "Win32 Error"
+    description: "The last Windows error code when the launch failed. This is usually the error from the failing Windows API call. If the failure was not caused by a Windows API call it is usually 0, but it can be left over from an earlier call that failed harmlessly."
   }
 
   dimension: extras__quantity__window_height {
@@ -5856,8 +5911,8 @@ view: events_stream {
     group_label: "Extras: String"
     group_item_label: "App State Before Click"
     description: "Depending on the type of event:
-* The state of the application before the notification was clicked. One of `foreground`, `background_with_window`, `background_no_window` or `unknown`. Only determined on Windows and macOS. `background_no_window` means no browser windows were open, and is only reported on macOS.
-* The state of the application before the notification was clicked. One of `foreground`, `background_with_window`, `background_no_window`, `closed` or `unknown`. Only determined on Windows and macOS. `background_no_window` means Firefox was running with no browser windows open. `closed` means the click launched Firefox because it wasn't running, and is only reported on Windows, as macOS removes Firefox's notifications when it quits."
+* The state of the application before the notification was clicked. One of `foreground`, `background_with_window`, `background_no_window`, `closed` or `unknown`. Only determined on Windows and macOS. `background_no_window` means Firefox was running with no browser windows open. `closed` means the click launched Firefox because it wasn't running, and is only reported on Windows, as macOS removes Firefox's notifications when it quits.
+* The state of the application before the notification was clicked. One of `foreground`, `background_with_window`, `background_no_window` or `unknown`. Only determined on Windows and macOS. `background_no_window` means no browser windows were open, and is only reported on macOS."
   }
 
   dimension: extras__string__appearance {
@@ -6448,7 +6503,9 @@ view: events_stream {
     suggest_persist_for: "24 hours"
     group_label: "Extras: String"
     group_item_label: "Code"
-    description: "The nsresult or HRESULT as an unsigned hexadecimal string, e.g. 0x800705b4. Absent for the other code types, whose payload is a free-form message."
+    description: "Depending on the type of event:
+* The nsresult or HRESULT as an unsigned hexadecimal string, e.g. 0x800705b4. Absent for the other code types, whose payload is a free-form message.
+* Code of the error that ended the request. Possible values are blocked, auth, service, budget, rate_limit, capacity, network, generation, policy, unsupported, unclear, and install. Omitted when the error has no code."
   }
 
   dimension: extras__string__code_type {
@@ -7070,6 +7127,15 @@ view: events_stream {
     description: "The window density actually applied to the window, one of \"standard\", \"compact\" or \"touch\". This can differ from `current` when the chosen setting resolves automatically."
   }
 
+  dimension: extras__string__effort {
+    sql: ${TABLE}.extras.string.effort ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: String"
+    group_item_label: "Effort"
+    description: "reasoning_effort from the widget-generation Remote Settings record. Empty if unset."
+  }
+
   dimension: extras__string__element {
     sql: ${TABLE}.extras.string.element ;;
     type: string
@@ -7129,8 +7195,8 @@ view: events_stream {
     group_item_label: "Engagement Type"
     description: "Depending on the type of event:
 * Records how the user selected the result. The possible values are: `ask_button`, `click`, `dismiss`, `drop_go`, `enter`, `go_button`, `help`, `inaccurate_location`, `manage`, `navigate_button`, `not_interested`, `not_now`, `opt_in`, `paste_go`, `search_button`, `show_less_frequently`
-* Records how the user selected the result. The possible values are: `click`, `dismiss`, `drop_go`, `enter`, `go_button`, `help`, `inaccurate_location`, `manage`, `not_interested`, `not_relevant`, `paste_go`, `show_less_frequently`
 * Records how the user selected the result. The possible values are the same as those defined for the engagement event engagement_type property.
+* Records how the user selected the result. The possible values are: `click`, `dismiss`, `drop_go`, `enter`, `go_button`, `help`, `inaccurate_location`, `manage`, `not_interested`, `not_relevant`, `paste_go`, `show_less_frequently`
 * Records how the user selected the result. The possible values are: `click`, `dismiss`, `drop_go`, `enter`, `go_button`, `help`, `inaccurate_location`, `manage`, `not_interested`, `not_now`, `not_relevant`, `opt_in`, `paste_go`, `show_less_frequently`
 * Records how the user selected the result. The possible values are: `as..."
   }
@@ -7218,7 +7284,7 @@ view: events_stream {
 * Where the promo was clicked: \"panel\" for the VPN panel, \"settings\" for about:settings.
 * Where the promo was shown: \"panel\" for the VPN panel, \"settings\" for about:settings.
 * The UI surface used to open the referrals tab. One of: app_menu, accounts_menu, preferences, help_menu, about_dialog.
-* Where the card came from: browser_action (a chat request handled by the..."
+* The UI surface used to open the referrals tab. One of: app_menu, accoun..."
   }
 
   dimension: extras__string__error {
@@ -7922,8 +7988,8 @@ view: events_stream {
     group_label: "Extras: String"
     group_item_label: "Groups"
     description: "Depending on the type of event:
-* Comma separated list of result groups in the order they were shown to the user. The groups may be repeated, since the list will match 1:1 the results list, so we can link each result to a group. The possible group names are: `heuristic`, `adaptive_history`, `search_history`, `search_suggest`, `search_suggest_rich`, `trending_search`, `trending_search_rich`, `top_pick`, `top_site`, `recent_search`, `remote_tab`, `addon`, `general`, `suggest`, `about_page`, `suggested_index`, and `restrict_keyword`. If the group did not fall into any of these, this will be `unknown` and a bug should be filed to investigate it. If engagement_type is `drop_go` or `paste_go`, this will be empty string because no results are shown.
-* Comma separated list of result groups in the order they were shown to the user. The groups may be repeated, since the list will match 1:1 the results list, so we can link each result to a group. The possible group names are: `heuristic`, `adaptive_history`, `search_..."
+* Comma separated list of result groups in the order they were shown to the user. The groups may be repeated, since the list will match 1:1 the results list, so we can link each result to a group. The possible group names are: `heuristic`, `adaptive_history`, `search_history`, `search_suggest`, `search_suggest_rich`, `trending_search`, `trending_search_rich`, `top_pick`, `top_site`, `remote_tab`, `addon`, `general`, `suggest`, `about_page`, `suggested_index`, and `restrict_keyword`. If the group did not fall into any of these, this will be `unknown` and a bug should be filed to investigate it.
+* Comma separated list of result groups in the order they were shown to the user. The groups may be repeated, since the list will match 1:1 the results list, so we can link each result to a group. The possible group names are: `heuristic`, `adaptive_history`, `search_history`, `search_suggest`, `search_suggest_rich`, `trending_search`, `trending_search_rich`, `top_pick`, `top_site`, `r..."
   }
 
   dimension: extras__string__hadPrevious {
@@ -8952,6 +9018,7 @@ view: events_stream {
 * Name of the shadowed HTML property that was accessed.
 * The `name` of the system (chrome privileged) alert that Firefox was launched to complete.
 * Error name (e.g. TypeError, SyntaxError, or a custom Error name)
+* Name of the error that ended the request, such as WidgetGeneratorError, AbortError, or TypeError.
 * name result
 * Name of the shadowed property that was accessed."
   }
@@ -9819,7 +9886,8 @@ view: events_stream {
 * Remote Settings prompt configuration version, or empty if unavailable
 * Version of the generation prompt config.
 * Version of the relevant tabs prompt config.
-* Version of the classification prompt config."
+* Version of the classification prompt config.
+* Version of the Remote Settings record that supplied the prompt. Empty for the prompt bundled with Firefox."
   }
 
   dimension: extras__string__property {
@@ -10289,6 +10357,15 @@ view: events_stream {
 * The same as SecurityPolicyViolationEvent's sample. (Only for violations from chrome:)"
   }
 
+  dimension: extras__string__sandbox_kind {
+    sql: ${TABLE}.extras.string.sandbox_kind ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: String"
+    group_item_label: "Sandbox Kind"
+    description: "The kind of sandbox policy applied, as used for the launch_attempts labels, for example \"utility.generic\"."
+  }
+
   dimension: extras__string__sandboxed {
     sql: ${TABLE}.extras.string.sandboxed ;;
     type: string
@@ -10309,7 +10386,7 @@ view: events_stream {
 * `sap` is the meaning of `search access point`. It records where the user started the search action from. The possible values are: `urlbar` , `handoff`, `urlbar_newtab`, `urlbar_addonpage`, and `searchbar`.
 * `sap` is the meaning of `search access point`. It records where the user started the search action from. The possible values are: `urlbar` , `handoff`, `urlbar_newtab`, `urlbar_addonpage`, `newtab_searchbar`, and `searchbar`.
 * `sap` is the meaning of `search access point`. It records where the user started the search action from. The possible values are: `urlbar` , `handoff`, `urlbar_newtab`, `urlbar_addonpage`, `newtab_searchbar`, `searchbar`, and `smartbar`.
-* The search access point. It records where the exposure happened. The possible values are: `urlbar`, `handoff`, `urlba..."
+* `sap` is the meaning of `search access point`. It records where the user started the search action from. The possible..."
   }
 
   dimension: extras__string__scan {
