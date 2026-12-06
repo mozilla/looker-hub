@@ -78,45 +78,8 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: Memory Total
-    name: Memory Total_percentile
-    note_state: expanded
-    note_display: above
-    note_text: Percentile
-    explore: credit_card_storage_migration_release_rollout_min_version_161_maclinux
-    type: "ci-line-chart"
-    fields: [
-      credit_card_storage_migration_release_rollout_min_version_161_maclinux.submission_date,
-      credit_card_storage_migration_release_rollout_min_version_161_maclinux.branch,
-      credit_card_storage_migration_release_rollout_min_version_161_maclinux.upper,
-      credit_card_storage_migration_release_rollout_min_version_161_maclinux.lower,
-      credit_card_storage_migration_release_rollout_min_version_161_maclinux.point
-    ]
-    pivots: [
-      credit_card_storage_migration_release_rollout_min_version_161_maclinux.branch
-    ]
-    filters:
-      credit_card_storage_migration_release_rollout_min_version_161_maclinux.metric: 'memory_total'
-      credit_card_storage_migration_release_rollout_min_version_161_maclinux.statistic: percentile
-    row: 10
-    col: 0
-    width: 12
-    height: 8
-    field_x: credit_card_storage_migration_release_rollout_min_version_161_maclinux.submission_date
-    field_y: credit_card_storage_migration_release_rollout_min_version_161_maclinux.point
-    log_scale: false
-    ci_lower: credit_card_storage_migration_release_rollout_min_version_161_maclinux.lower
-    ci_upper: credit_card_storage_migration_release_rollout_min_version_161_maclinux.upper
-    show_grid: true
-    listen:
-      Date: credit_card_storage_migration_release_rollout_min_version_161_maclinux.submission_date
-      Percentile: credit_card_storage_migration_release_rollout_min_version_161_maclinux.parameter
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Retained
-    name: Retained_mean
+  - title: Days Of Use
+    name: Days Of Use_mean
     note_state: expanded
     note_display: above
     note_text: Mean
@@ -131,78 +94,10 @@
       credit_card_storage_migration_release_rollout_min_version_161_maclinux.branch
     ]
     filters:
-      credit_card_storage_migration_release_rollout_min_version_161_maclinux.metric: 'retained'
+      credit_card_storage_migration_release_rollout_min_version_161_maclinux.metric: 'days_of_use'
       credit_card_storage_migration_release_rollout_min_version_161_maclinux.statistic: mean
     row: 10
-    col: 12
-    width: 12
-    height: 8
-    field_x: credit_card_storage_migration_release_rollout_min_version_161_maclinux.submission_date
-    field_y: credit_card_storage_migration_release_rollout_min_version_161_maclinux.point
-    log_scale: false
-    ci_lower: credit_card_storage_migration_release_rollout_min_version_161_maclinux.lower
-    ci_upper: credit_card_storage_migration_release_rollout_min_version_161_maclinux.upper
-    show_grid: true
-    listen:
-      Date: credit_card_storage_migration_release_rollout_min_version_161_maclinux.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Active Hours
-    name: Active Hours_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: credit_card_storage_migration_release_rollout_min_version_161_maclinux
-    type: looker_line
-    fields: [
-      credit_card_storage_migration_release_rollout_min_version_161_maclinux.submission_date,
-      credit_card_storage_migration_release_rollout_min_version_161_maclinux.branch,
-      credit_card_storage_migration_release_rollout_min_version_161_maclinux.point
-    ]
-    pivots: [
-      credit_card_storage_migration_release_rollout_min_version_161_maclinux.branch
-    ]
-    filters:
-      credit_card_storage_migration_release_rollout_min_version_161_maclinux.metric: 'active_hours'
-      credit_card_storage_migration_release_rollout_min_version_161_maclinux.statistic: mean
-    row: 20
     col: 0
-    width: 12
-    height: 8
-    field_x: credit_card_storage_migration_release_rollout_min_version_161_maclinux.submission_date
-    field_y: credit_card_storage_migration_release_rollout_min_version_161_maclinux.point
-    log_scale: false
-    ci_lower: credit_card_storage_migration_release_rollout_min_version_161_maclinux.lower
-    ci_upper: credit_card_storage_migration_release_rollout_min_version_161_maclinux.upper
-    show_grid: true
-    listen:
-      Date: credit_card_storage_migration_release_rollout_min_version_161_maclinux.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Search Count
-    name: Search Count_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: credit_card_storage_migration_release_rollout_min_version_161_maclinux
-    type: looker_line
-    fields: [
-      credit_card_storage_migration_release_rollout_min_version_161_maclinux.submission_date,
-      credit_card_storage_migration_release_rollout_min_version_161_maclinux.branch,
-      credit_card_storage_migration_release_rollout_min_version_161_maclinux.point
-    ]
-    pivots: [
-      credit_card_storage_migration_release_rollout_min_version_161_maclinux.branch
-    ]
-    filters:
-      credit_card_storage_migration_release_rollout_min_version_161_maclinux.metric: 'search_count'
-      credit_card_storage_migration_release_rollout_min_version_161_maclinux.statistic: mean
-    row: 20
-    col: 12
     width: 12
     height: 8
     field_x: credit_card_storage_migration_release_rollout_min_version_161_maclinux.submission_date
@@ -235,6 +130,111 @@
     filters:
       credit_card_storage_migration_release_rollout_min_version_161_maclinux.metric: 'qualified_cumulative_days_of_use'
       credit_card_storage_migration_release_rollout_min_version_161_maclinux.statistic: mean
+    row: 10
+    col: 12
+    width: 12
+    height: 8
+    field_x: credit_card_storage_migration_release_rollout_min_version_161_maclinux.submission_date
+    field_y: credit_card_storage_migration_release_rollout_min_version_161_maclinux.point
+    log_scale: false
+    ci_lower: credit_card_storage_migration_release_rollout_min_version_161_maclinux.lower
+    ci_upper: credit_card_storage_migration_release_rollout_min_version_161_maclinux.upper
+    show_grid: true
+    listen:
+      Date: credit_card_storage_migration_release_rollout_min_version_161_maclinux.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Memory Total
+    name: Memory Total_percentile
+    note_state: expanded
+    note_display: above
+    note_text: Percentile
+    explore: credit_card_storage_migration_release_rollout_min_version_161_maclinux
+    type: "ci-line-chart"
+    fields: [
+      credit_card_storage_migration_release_rollout_min_version_161_maclinux.submission_date,
+      credit_card_storage_migration_release_rollout_min_version_161_maclinux.branch,
+      credit_card_storage_migration_release_rollout_min_version_161_maclinux.upper,
+      credit_card_storage_migration_release_rollout_min_version_161_maclinux.lower,
+      credit_card_storage_migration_release_rollout_min_version_161_maclinux.point
+    ]
+    pivots: [
+      credit_card_storage_migration_release_rollout_min_version_161_maclinux.branch
+    ]
+    filters:
+      credit_card_storage_migration_release_rollout_min_version_161_maclinux.metric: 'memory_total'
+      credit_card_storage_migration_release_rollout_min_version_161_maclinux.statistic: percentile
+    row: 20
+    col: 0
+    width: 12
+    height: 8
+    field_x: credit_card_storage_migration_release_rollout_min_version_161_maclinux.submission_date
+    field_y: credit_card_storage_migration_release_rollout_min_version_161_maclinux.point
+    log_scale: false
+    ci_lower: credit_card_storage_migration_release_rollout_min_version_161_maclinux.lower
+    ci_upper: credit_card_storage_migration_release_rollout_min_version_161_maclinux.upper
+    show_grid: true
+    listen:
+      Date: credit_card_storage_migration_release_rollout_min_version_161_maclinux.submission_date
+      Percentile: credit_card_storage_migration_release_rollout_min_version_161_maclinux.parameter
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Active Hours
+    name: Active Hours_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: credit_card_storage_migration_release_rollout_min_version_161_maclinux
+    type: looker_line
+    fields: [
+      credit_card_storage_migration_release_rollout_min_version_161_maclinux.submission_date,
+      credit_card_storage_migration_release_rollout_min_version_161_maclinux.branch,
+      credit_card_storage_migration_release_rollout_min_version_161_maclinux.point
+    ]
+    pivots: [
+      credit_card_storage_migration_release_rollout_min_version_161_maclinux.branch
+    ]
+    filters:
+      credit_card_storage_migration_release_rollout_min_version_161_maclinux.metric: 'active_hours'
+      credit_card_storage_migration_release_rollout_min_version_161_maclinux.statistic: mean
+    row: 20
+    col: 12
+    width: 12
+    height: 8
+    field_x: credit_card_storage_migration_release_rollout_min_version_161_maclinux.submission_date
+    field_y: credit_card_storage_migration_release_rollout_min_version_161_maclinux.point
+    log_scale: false
+    ci_lower: credit_card_storage_migration_release_rollout_min_version_161_maclinux.lower
+    ci_upper: credit_card_storage_migration_release_rollout_min_version_161_maclinux.upper
+    show_grid: true
+    listen:
+      Date: credit_card_storage_migration_release_rollout_min_version_161_maclinux.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Retained
+    name: Retained_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: credit_card_storage_migration_release_rollout_min_version_161_maclinux
+    type: looker_line
+    fields: [
+      credit_card_storage_migration_release_rollout_min_version_161_maclinux.submission_date,
+      credit_card_storage_migration_release_rollout_min_version_161_maclinux.branch,
+      credit_card_storage_migration_release_rollout_min_version_161_maclinux.point
+    ]
+    pivots: [
+      credit_card_storage_migration_release_rollout_min_version_161_maclinux.branch
+    ]
+    filters:
+      credit_card_storage_migration_release_rollout_min_version_161_maclinux.metric: 'retained'
+      credit_card_storage_migration_release_rollout_min_version_161_maclinux.statistic: mean
     row: 30
     col: 0
     width: 12
@@ -251,8 +251,8 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: Days Of Use
-    name: Days Of Use_mean
+  - title: Search Count
+    name: Search Count_mean
     note_state: expanded
     note_display: above
     note_text: Mean
@@ -267,7 +267,7 @@
       credit_card_storage_migration_release_rollout_min_version_161_maclinux.branch
     ]
     filters:
-      credit_card_storage_migration_release_rollout_min_version_161_maclinux.metric: 'days_of_use'
+      credit_card_storage_migration_release_rollout_min_version_161_maclinux.metric: 'search_count'
       credit_card_storage_migration_release_rollout_min_version_161_maclinux.statistic: mean
     row: 30
     col: 12

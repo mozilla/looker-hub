@@ -3759,8 +3759,8 @@ view: events_stream_table {
     group_item_label: "Output Tokens"
     description: "Depending on the type of event:
 * Number of tokens generated
-* The sum of backend completion tokens across chat model responses in the turn, including tool follow-up responses but excluding direct tool answer streams. Omitted if any chat model response lacks completion-token usage.
-* The number of tokens generated, for text generation tasks."
+* The number of tokens generated, for text generation tasks.
+* The sum of backend completion tokens across chat model responses in the turn, including tool follow-up responses but excluding direct tool answer streams. Omitted if any chat model response lacks completion-token usage."
   }
 
   dimension: extras__quantity__pc_negotiation_count {
@@ -7194,8 +7194,8 @@ view: events_stream_table {
 * A uuid to relate events associated with the current panel session.
 * Unique identifier for this ML workflow session. Used to correlate all events within this session across components.
 * Unique id for this fill invocation; correlates all of its events.
-* An id generated when the dropdown opened, shared with the matching dropdown_shown event so the two can be correlated. It is reused when the dropdown reopens after a record removal prompt.
 * Identifies the events of one user-level operation across components. On engine_run, it is the flowId passed to the run, defaulting to the flow the engine was created with.
+* An id generated when the dropdown opened, shared with the matching dropdown_shown event so the two can be correlated. It is reused when the dropdown reopens after a record removal prompt.
 * Flow id of the interaction session with the credit card form, shared with the credit card form events.
 * Flow id of an interaction session with a credit card form
 * Joins to sibling firefox.ai.runtime.engine_run and run_inference_success_flow events for the same inference.
@@ -8287,8 +8287,8 @@ view: events_stream_table {
     description: "Depending on the type of event:
 * The identifier for what model is being used by the engine, e.g. Xenova/all-MiniLM-L6-v2
 * Model identifier used by the smoke test run.
-* The model the engine loaded. When its creator named none, Remote Settings or the task's default picks it. A failed attempt records the model its creator asked for.
 * The model the engine loaded, e.g. Xenova/all-MiniLM-L6-v2. When its creator named none, Remote Settings or the task's default picks it.
+* The model the engine loaded. When its creator named none, Remote Settings or the task's default picks it. A failed attempt records the model its creator asked for.
 * The model whose files are deleted.
 * The model whose files are downloaded.
 * The model the session negotiated to, as named by models.yaml. Unlike `lang`, this is what actually ran, so it can be grouped on."
@@ -8713,8 +8713,9 @@ view: events_stream_table {
 * \"ready\", \"unavailable\", or \"error\".
 * Whether the user kept the value. One of: kept, edited, or cleared.
 * How the flow ended. One of: completed (the user signed in), abandoned (the user closed the sign-in tab or window without finishing), blocked (an account cannot be connected, so the sign-in page was never shown), or error (the flow threw)
+* How the run ended: success, error, aborted or limited. aborted: the caller aborted the run. limited: a service refused it with HTTP 429.
 * \"deleted\" if the user confirmed deleting, recorded when the deletion starts; \"cancelled\" if the user backed out with Cancel, the dialog's close button or Escape; \"dismissed\" if the dialog closed without a choice, for example from the Settings dialog's close button or because its window closed.
-* \"deleted\" if data was cleared, \"cancelled\" if the user explicitly backed out with Cancel, \"dismissed\" if the confirmation panel was closed without a choice, for example with Escape or a click outside it, \"aborted\" if the user confirmed but nothing was deleted because the windows could not be ..."
+* \"deleted\" if data was cleared, \"cancelled\" if the user explicitly backed out with Cancel, \"dismissed\" if the confirmation panel was closed without a choic..."
   }
 
   dimension: extras__string__output_hash {
@@ -9321,8 +9322,8 @@ view: events_stream_table {
     group_label: "Extras: String"
     group_item_label: "Purpose"
     description: "Depending on the type of event:
-* The purpose option of the engine, defaulting to its feature id.
 * The product feature the run is for, e.g. link-preview. A feature with several kinds of runs adds the kind after a colon, e.g. memories:index-store. Defaults to the purpose option of the engine, then to its feature id.
+* The purpose option of the engine, defaulting to its feature id.
 * The purpose option of the engine the model is downloaded for, defaulting to its feature id."
   }
 

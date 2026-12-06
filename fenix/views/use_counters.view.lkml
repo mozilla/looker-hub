@@ -12354,7 +12354,7 @@ view: use_counters {
 
   dimension: metrics__counter__use_counter_css_doc_webkit_box_decoration_break {
     label: "Use Counter Css Doc: Webkit Box Decoration Break"
-    hidden: no
+    hidden: yes
     sql: ${TABLE}.metrics.counter.use_counter_css_doc_webkit_box_decoration_break ;;
     type: number
     group_label: "Use Counter Css Doc"
@@ -25962,7 +25962,7 @@ view: use_counters {
 
   dimension: metrics__counter__use_counter_css_page_webkit_box_decoration_break {
     label: "Use Counter Css Page: Webkit Box Decoration Break"
-    hidden: no
+    hidden: yes
     sql: ${TABLE}.metrics.counter.use_counter_css_page_webkit_box_decoration_break ;;
     type: number
     group_label: "Use Counter Css Page"
