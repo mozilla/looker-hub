@@ -3316,9 +3316,9 @@ view: events_stream {
     group_item_label: "Backend"
     description: "Depending on the type of event:
 * The backend that is being used, e.g. onnx, onnx-native, wllama
+* The backend that is being used, e.g. onnx, onnx-native, llama.cpp
 * The selected backend (\"JSONFile\" / \"IndexedDB\").
 * Backend engine used, currently either \"kinto\" or \"rust\"
-* The backend that is being used, e.g. onnx, onnx-native, llama.cpp
 * The backend the migrator selected as active for this session, \"json\" or \"rust\". Both stores are initialized on every startup; this also says which store number_of_logins was counted from.
 * The storage backend that served the call: \"json\", \"rust\" or \"geckoview\".
 * The backend the engine runs on, e.g. onnx, onnx-native, llama.cpp, openai."
@@ -4255,10 +4255,10 @@ view: events_stream {
 * The AddonManager error related to an install or update failure.
 * error class
 * error class or message
+* The name of the error the run threw, e.g. TypeError, or InferenceProcessCrash when the engine's process died. Set when outcome is error.
 * If the event value is \"decryptionError\" or \"encryptionError\", this contains the thrown error name (for example \"NS_ERROR_ILLEGAL_VALUE\").
 * The error causing email mask autofill to fail.
-* A string containing the name of the error that occurred. Possible values are predefined in TranslationError and include: unknown, unexpected-null, missing-session-coordinator, engine-not-supported, unknown-engine-support could-not-translate, could-not-restore, could-not-determine-translation-download-size, could-not-load-languages, could-not-load-settings, could-not-load-language-settings, could-not-load-never-translate-sites, language-not-supported, model-could-not-retrieve, model-could-not-delete, model-could-not-download, model-language-required, model-download-required
-* A string containing the name of the error that occurred. Possible values are predefined in TranslationError and..."
+* A string containing the name of the error that occurred. Possible values are predefined in TranslationError and include: unknown, unexpected-null, missing-session-coordinator, engine-not-supported, unknown-engine-support could-not-translate, could-not-restore, could-not-determine-translation-download-size, could-not-load-languages, could-not-load-settings, could-not-load-language-settings, could-not-load-never-translate-sites, language-not-supported, model-could-not-retrieve, model-could-not-delete, model-could-not-download, model-language-required..."
   }
 
   dimension: extras__string__errorName {
@@ -4702,8 +4702,8 @@ view: events_stream {
 * A uuid to relate events associated with the current panel session.
 * Unique identifier for this ML workflow session. Used to correlate all events within this session across components.
 * Flow id of an interaction session with a credit card form
-* An id generated when the dropdown opened, shared with the matching dropdown_shown event so the two can be correlated. It is reused when the dropdown reopens after a record removal prompt.
 * Identifies the events of one user-level operation across components. On engine_run, it is the flowId passed to the run, defaulting to the flow the engine was created with.
+* An id generated when the dropdown opened, shared with the matching dropdown_shown event so the two can be correlated. It is reused when the dropdown reopens after a record removal prompt.
 * Flow id of the interaction session with the credit card form, shared with the credit card form events.
 * An id generated when the dropdown opened, shared with the matching dropdown_shown event so the two can be correlated.
 * An id generated when the dropdown opened, letting this event be correlated with the matching dropdown_closed event (and any interactions in between), t..."
@@ -5636,8 +5636,8 @@ view: events_stream {
     group_item_label: "Model ID"
     description: "Depending on the type of event:
 * The identifier for what model is being used by the engine, e.g. Xenova/all-MiniLM-L6-v2
-* The model the engine loaded. When its creator named none, Remote Settings or the task's default picks it. A failed attempt records the model its creator asked for.
 * The model the engine loaded, e.g. Xenova/all-MiniLM-L6-v2. When its creator named none, Remote Settings or the task's default picks it.
+* The model the engine loaded. When its creator named none, Remote Settings or the task's default picks it. A failed attempt records the model its creator asked for.
 * The model whose files are deleted.
 * The model whose files are downloaded.
 * The model the session negotiated to, as named by models.yaml. Unlike `lang`, this is what actually ran, so it can be grouped on."
@@ -5949,8 +5949,8 @@ view: events_stream {
     group_label: "Extras: String"
     group_item_label: "Outcome"
     description: "Depending on the type of event:
-* How the attempt ended: success, error or aborted. aborted: the caller aborted the attempt, or the engine was terminated during it.
 * How the run ended: success, error, aborted or limited. aborted: the caller aborted the run. limited: a service refused it with HTTP 429.
+* How the attempt ended: success, error or aborted. aborted: the caller aborted the attempt, or the engine was terminated during it.
 * How the download ended: success, error or aborted. error: a file failed. aborted: the caller aborted a file and no file failed.
 * `recovered` (focus returned and the session resumed), `ended_permanent` (a permanent loss inactivated it), or `unresolved_at_teardown` (a transient interruption never resolved before the controller went away).
 * How the session ended: `stopped`, `aborted`, `error` or `discarded` when the owning window went away before the session finished."
@@ -6363,8 +6363,8 @@ view: events_stream {
     group_label: "Extras: String"
     group_item_label: "Purpose"
     description: "Depending on the type of event:
-* The purpose option of the engine, defaulting to its feature id.
 * The product feature the run is for, e.g. link-preview. A feature with several kinds of runs adds the kind after a colon, e.g. memories:index-store. Defaults to the purpose option of the engine, then to its feature id.
+* The purpose option of the engine, defaulting to its feature id.
 * The purpose option of the engine the model is downloaded for, defaulting to its feature id."
   }
 

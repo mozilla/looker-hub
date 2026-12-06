@@ -78,45 +78,8 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: Memory Total
-    name: Memory Total_percentile
-    note_state: expanded
-    note_display: above
-    note_text: Percentile
-    explore: desktop_vpn_holiday_promo_202627
-    type: "ci-line-chart"
-    fields: [
-      desktop_vpn_holiday_promo_202627.submission_date,
-      desktop_vpn_holiday_promo_202627.branch,
-      desktop_vpn_holiday_promo_202627.upper,
-      desktop_vpn_holiday_promo_202627.lower,
-      desktop_vpn_holiday_promo_202627.point
-    ]
-    pivots: [
-      desktop_vpn_holiday_promo_202627.branch
-    ]
-    filters:
-      desktop_vpn_holiday_promo_202627.metric: 'memory_total'
-      desktop_vpn_holiday_promo_202627.statistic: percentile
-    row: 10
-    col: 0
-    width: 12
-    height: 8
-    field_x: desktop_vpn_holiday_promo_202627.submission_date
-    field_y: desktop_vpn_holiday_promo_202627.point
-    log_scale: false
-    ci_lower: desktop_vpn_holiday_promo_202627.lower
-    ci_upper: desktop_vpn_holiday_promo_202627.upper
-    show_grid: true
-    listen:
-      Date: desktop_vpn_holiday_promo_202627.submission_date
-      Percentile: desktop_vpn_holiday_promo_202627.parameter
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Retained
-    name: Retained_mean
+  - title: Days Of Use
+    name: Days Of Use_mean
     note_state: expanded
     note_display: above
     note_text: Mean
@@ -131,78 +94,10 @@
       desktop_vpn_holiday_promo_202627.branch
     ]
     filters:
-      desktop_vpn_holiday_promo_202627.metric: 'retained'
+      desktop_vpn_holiday_promo_202627.metric: 'days_of_use'
       desktop_vpn_holiday_promo_202627.statistic: mean
     row: 10
-    col: 12
-    width: 12
-    height: 8
-    field_x: desktop_vpn_holiday_promo_202627.submission_date
-    field_y: desktop_vpn_holiday_promo_202627.point
-    log_scale: false
-    ci_lower: desktop_vpn_holiday_promo_202627.lower
-    ci_upper: desktop_vpn_holiday_promo_202627.upper
-    show_grid: true
-    listen:
-      Date: desktop_vpn_holiday_promo_202627.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Active Hours
-    name: Active Hours_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: desktop_vpn_holiday_promo_202627
-    type: looker_line
-    fields: [
-      desktop_vpn_holiday_promo_202627.submission_date,
-      desktop_vpn_holiday_promo_202627.branch,
-      desktop_vpn_holiday_promo_202627.point
-    ]
-    pivots: [
-      desktop_vpn_holiday_promo_202627.branch
-    ]
-    filters:
-      desktop_vpn_holiday_promo_202627.metric: 'active_hours'
-      desktop_vpn_holiday_promo_202627.statistic: mean
-    row: 20
     col: 0
-    width: 12
-    height: 8
-    field_x: desktop_vpn_holiday_promo_202627.submission_date
-    field_y: desktop_vpn_holiday_promo_202627.point
-    log_scale: false
-    ci_lower: desktop_vpn_holiday_promo_202627.lower
-    ci_upper: desktop_vpn_holiday_promo_202627.upper
-    show_grid: true
-    listen:
-      Date: desktop_vpn_holiday_promo_202627.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Search Count
-    name: Search Count_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: desktop_vpn_holiday_promo_202627
-    type: looker_line
-    fields: [
-      desktop_vpn_holiday_promo_202627.submission_date,
-      desktop_vpn_holiday_promo_202627.branch,
-      desktop_vpn_holiday_promo_202627.point
-    ]
-    pivots: [
-      desktop_vpn_holiday_promo_202627.branch
-    ]
-    filters:
-      desktop_vpn_holiday_promo_202627.metric: 'search_count'
-      desktop_vpn_holiday_promo_202627.statistic: mean
-    row: 20
-    col: 12
     width: 12
     height: 8
     field_x: desktop_vpn_holiday_promo_202627.submission_date
@@ -235,6 +130,111 @@
     filters:
       desktop_vpn_holiday_promo_202627.metric: 'qualified_cumulative_days_of_use'
       desktop_vpn_holiday_promo_202627.statistic: mean
+    row: 10
+    col: 12
+    width: 12
+    height: 8
+    field_x: desktop_vpn_holiday_promo_202627.submission_date
+    field_y: desktop_vpn_holiday_promo_202627.point
+    log_scale: false
+    ci_lower: desktop_vpn_holiday_promo_202627.lower
+    ci_upper: desktop_vpn_holiday_promo_202627.upper
+    show_grid: true
+    listen:
+      Date: desktop_vpn_holiday_promo_202627.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Memory Total
+    name: Memory Total_percentile
+    note_state: expanded
+    note_display: above
+    note_text: Percentile
+    explore: desktop_vpn_holiday_promo_202627
+    type: "ci-line-chart"
+    fields: [
+      desktop_vpn_holiday_promo_202627.submission_date,
+      desktop_vpn_holiday_promo_202627.branch,
+      desktop_vpn_holiday_promo_202627.upper,
+      desktop_vpn_holiday_promo_202627.lower,
+      desktop_vpn_holiday_promo_202627.point
+    ]
+    pivots: [
+      desktop_vpn_holiday_promo_202627.branch
+    ]
+    filters:
+      desktop_vpn_holiday_promo_202627.metric: 'memory_total'
+      desktop_vpn_holiday_promo_202627.statistic: percentile
+    row: 20
+    col: 0
+    width: 12
+    height: 8
+    field_x: desktop_vpn_holiday_promo_202627.submission_date
+    field_y: desktop_vpn_holiday_promo_202627.point
+    log_scale: false
+    ci_lower: desktop_vpn_holiday_promo_202627.lower
+    ci_upper: desktop_vpn_holiday_promo_202627.upper
+    show_grid: true
+    listen:
+      Date: desktop_vpn_holiday_promo_202627.submission_date
+      Percentile: desktop_vpn_holiday_promo_202627.parameter
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Active Hours
+    name: Active Hours_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: desktop_vpn_holiday_promo_202627
+    type: looker_line
+    fields: [
+      desktop_vpn_holiday_promo_202627.submission_date,
+      desktop_vpn_holiday_promo_202627.branch,
+      desktop_vpn_holiday_promo_202627.point
+    ]
+    pivots: [
+      desktop_vpn_holiday_promo_202627.branch
+    ]
+    filters:
+      desktop_vpn_holiday_promo_202627.metric: 'active_hours'
+      desktop_vpn_holiday_promo_202627.statistic: mean
+    row: 20
+    col: 12
+    width: 12
+    height: 8
+    field_x: desktop_vpn_holiday_promo_202627.submission_date
+    field_y: desktop_vpn_holiday_promo_202627.point
+    log_scale: false
+    ci_lower: desktop_vpn_holiday_promo_202627.lower
+    ci_upper: desktop_vpn_holiday_promo_202627.upper
+    show_grid: true
+    listen:
+      Date: desktop_vpn_holiday_promo_202627.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Retained
+    name: Retained_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: desktop_vpn_holiday_promo_202627
+    type: looker_line
+    fields: [
+      desktop_vpn_holiday_promo_202627.submission_date,
+      desktop_vpn_holiday_promo_202627.branch,
+      desktop_vpn_holiday_promo_202627.point
+    ]
+    pivots: [
+      desktop_vpn_holiday_promo_202627.branch
+    ]
+    filters:
+      desktop_vpn_holiday_promo_202627.metric: 'retained'
+      desktop_vpn_holiday_promo_202627.statistic: mean
     row: 30
     col: 0
     width: 12
@@ -251,8 +251,8 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: Days Of Use
-    name: Days Of Use_mean
+  - title: Search Count
+    name: Search Count_mean
     note_state: expanded
     note_display: above
     note_text: Mean
@@ -267,7 +267,7 @@
       desktop_vpn_holiday_promo_202627.branch
     ]
     filters:
-      desktop_vpn_holiday_promo_202627.metric: 'days_of_use'
+      desktop_vpn_holiday_promo_202627.metric: 'search_count'
       desktop_vpn_holiday_promo_202627.statistic: mean
     row: 30
     col: 12
