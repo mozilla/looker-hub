@@ -10750,6 +10750,24 @@ view: use_counters {
 "
   }
 
+  dimension: metrics__counter__use_counter_css_doc_css_webkit_box_decoration_break {
+    label: "Use Counter Css Doc: Css Webkit Box Decoration Break"
+    hidden: no
+    sql: ${TABLE}.metrics.counter.use_counter_css_doc_css_webkit_box_decoration_break ;;
+    type: number
+    group_label: "Use Counter Css Doc"
+    group_item_label: "Css Webkit Box Decoration Break"
+
+    link: {
+      label: "Glean Dictionary reference for Use Counter Css Doc: Css Webkit Box Decoration Break"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/use_counter_css_doc_css_webkit_box_decoration_break"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "Whether a document used the CSS property -webkit-box-decoration-break. Compare against `use.counter.content_documents_destroyed` to calculate the rate.
+"
+  }
+
   dimension: metrics__counter__use_counter_css_doc_css_webkit_box_direction {
     label: "Use Counter Css Doc: Css Webkit Box Direction"
     hidden: no
@@ -24358,6 +24376,24 @@ view: use_counters {
 "
   }
 
+  dimension: metrics__counter__use_counter_css_page_css_webkit_box_decoration_break {
+    label: "Use Counter Css Page: Css Webkit Box Decoration Break"
+    hidden: no
+    sql: ${TABLE}.metrics.counter.use_counter_css_page_css_webkit_box_decoration_break ;;
+    type: number
+    group_label: "Use Counter Css Page"
+    group_item_label: "Css Webkit Box Decoration Break"
+
+    link: {
+      label: "Glean Dictionary reference for Use Counter Css Page: Css Webkit Box Decoration Break"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/use_counter_css_page_css_webkit_box_decoration_break"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "Whether a page used the CSS property -webkit-box-decoration-break. Compare against `use.counter.top_level_content_documents_destroyed` to calculate the rate.
+"
+  }
+
   dimension: metrics__counter__use_counter_css_page_css_webkit_box_direction {
     label: "Use Counter Css Page: Css Webkit Box Direction"
     hidden: no
@@ -33877,6 +33913,60 @@ view: use_counters {
     }
 
     description: "Whether a document TypedArray is Type III subclassed. Compare against `use.counter.content_documents_destroyed` to calculate the rate.
+"
+  }
+
+  dimension: metrics__counter__use_counter_doc_js_super_call_in_eval_in_nested_class_computed_key {
+    label: "Use Counter Doc: Js Super Call In Eval In Nested Class Computed Key"
+    hidden: no
+    sql: ${TABLE}.metrics.counter.use_counter_doc_js_super_call_in_eval_in_nested_class_computed_key ;;
+    type: number
+    group_label: "Use Counter Doc"
+    group_item_label: "Js Super Call In Eval In Nested Class Computed Key"
+
+    link: {
+      label: "Glean Dictionary reference for Use Counter Doc: Js Super Call In Eval In Nested Class Computed Key"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/use_counter_doc_js_super_call_in_eval_in_nested_class_computed_key"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "Whether a document contains super() in a direct eval in the computed property name of a class nested in a derived class constructor. Compare against `use.counter.content_documents_destroyed` to calculate the rate.
+"
+  }
+
+  dimension: metrics__counter__use_counter_doc_js_super_call_in_nested_class_computed_key {
+    label: "Use Counter Doc: Js Super Call In Nested Class Computed Key"
+    hidden: no
+    sql: ${TABLE}.metrics.counter.use_counter_doc_js_super_call_in_nested_class_computed_key ;;
+    type: number
+    group_label: "Use Counter Doc"
+    group_item_label: "Js Super Call In Nested Class Computed Key"
+
+    link: {
+      label: "Glean Dictionary reference for Use Counter Doc: Js Super Call In Nested Class Computed Key"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/use_counter_doc_js_super_call_in_nested_class_computed_key"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "Whether a document contains super() in the computed property name of a class nested in a derived class constructor. Compare against `use.counter.content_documents_destroyed` to calculate the rate.
+"
+  }
+
+  dimension: metrics__counter__use_counter_doc_js_super_call_in_nested_class_heritage {
+    label: "Use Counter Doc: Js Super Call In Nested Class Heritage"
+    hidden: no
+    sql: ${TABLE}.metrics.counter.use_counter_doc_js_super_call_in_nested_class_heritage ;;
+    type: number
+    group_label: "Use Counter Doc"
+    group_item_label: "Js Super Call In Nested Class Heritage"
+
+    link: {
+      label: "Glean Dictionary reference for Use Counter Doc: Js Super Call In Nested Class Heritage"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/use_counter_doc_js_super_call_in_nested_class_heritage"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "Whether a document contains super() in the extends clause of a class nested in a derived class constructor. Compare against `use.counter.content_documents_destroyed` to calculate the rate.
 "
   }
 
@@ -44190,6 +44280,60 @@ view: use_counters {
     }
 
     description: "Whether a page TypedArray is Type III subclassed. Compare against `use.counter.top_level_content_documents_destroyed` to calculate the rate.
+"
+  }
+
+  dimension: metrics__counter__use_counter_page_js_super_call_in_eval_in_nested_class_computed_key {
+    label: "Use Counter Page: Js Super Call In Eval In Nested Class Computed Key"
+    hidden: no
+    sql: ${TABLE}.metrics.counter.use_counter_page_js_super_call_in_eval_in_nested_class_computed_key ;;
+    type: number
+    group_label: "Use Counter Page"
+    group_item_label: "Js Super Call In Eval In Nested Class Computed Key"
+
+    link: {
+      label: "Glean Dictionary reference for Use Counter Page: Js Super Call In Eval In Nested Class Computed Key"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/use_counter_page_js_super_call_in_eval_in_nested_class_computed_key"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "Whether a page contains super() in a direct eval in the computed property name of a class nested in a derived class constructor. Compare against `use.counter.top_level_content_documents_destroyed` to calculate the rate.
+"
+  }
+
+  dimension: metrics__counter__use_counter_page_js_super_call_in_nested_class_computed_key {
+    label: "Use Counter Page: Js Super Call In Nested Class Computed Key"
+    hidden: no
+    sql: ${TABLE}.metrics.counter.use_counter_page_js_super_call_in_nested_class_computed_key ;;
+    type: number
+    group_label: "Use Counter Page"
+    group_item_label: "Js Super Call In Nested Class Computed Key"
+
+    link: {
+      label: "Glean Dictionary reference for Use Counter Page: Js Super Call In Nested Class Computed Key"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/use_counter_page_js_super_call_in_nested_class_computed_key"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "Whether a page contains super() in the computed property name of a class nested in a derived class constructor. Compare against `use.counter.top_level_content_documents_destroyed` to calculate the rate.
+"
+  }
+
+  dimension: metrics__counter__use_counter_page_js_super_call_in_nested_class_heritage {
+    label: "Use Counter Page: Js Super Call In Nested Class Heritage"
+    hidden: no
+    sql: ${TABLE}.metrics.counter.use_counter_page_js_super_call_in_nested_class_heritage ;;
+    type: number
+    group_label: "Use Counter Page"
+    group_item_label: "Js Super Call In Nested Class Heritage"
+
+    link: {
+      label: "Glean Dictionary reference for Use Counter Page: Js Super Call In Nested Class Heritage"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/use_counter_page_js_super_call_in_nested_class_heritage"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "Whether a page contains super() in the extends clause of a class nested in a derived class constructor. Compare against `use.counter.top_level_content_documents_destroyed` to calculate the rate.
 "
   }
 
@@ -69952,6 +70096,31 @@ The labels are the `category.name` identifier of the metric.
     }
   }
 
+  measure: use_counter_css_doc_css_webkit_box_decoration_break {
+    type: sum
+    sql: ${metrics__counter__use_counter_css_doc_css_webkit_box_decoration_break} ;;
+
+    link: {
+      label: "Glean Dictionary reference for Use Counter Css Doc Css Webkit Box Decoration Break"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/use_counter_css_doc_css_webkit_box_decoration_break"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+  }
+
+  measure: use_counter_css_doc_css_webkit_box_decoration_break_client_count {
+    type: count_distinct
+    filters: [
+      metrics__counter__use_counter_css_doc_css_webkit_box_decoration_break: ">0",
+    ]
+    sql: ${client_info__client_id} ;;
+
+    link: {
+      label: "Glean Dictionary reference for Use Counter Css Doc Css Webkit Box Decoration Break"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/use_counter_css_doc_css_webkit_box_decoration_break"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+  }
+
   measure: use_counter_css_doc_css_webkit_box_direction {
     type: sum
     sql: ${metrics__counter__use_counter_css_doc_css_webkit_box_direction} ;;
@@ -88852,6 +89021,31 @@ The labels are the `category.name` identifier of the metric.
     }
   }
 
+  measure: use_counter_css_page_css_webkit_box_decoration_break {
+    type: sum
+    sql: ${metrics__counter__use_counter_css_page_css_webkit_box_decoration_break} ;;
+
+    link: {
+      label: "Glean Dictionary reference for Use Counter Css Page Css Webkit Box Decoration Break"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/use_counter_css_page_css_webkit_box_decoration_break"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+  }
+
+  measure: use_counter_css_page_css_webkit_box_decoration_break_client_count {
+    type: count_distinct
+    filters: [
+      metrics__counter__use_counter_css_page_css_webkit_box_decoration_break: ">0",
+    ]
+    sql: ${client_info__client_id} ;;
+
+    link: {
+      label: "Glean Dictionary reference for Use Counter Css Page Css Webkit Box Decoration Break"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/use_counter_css_page_css_webkit_box_decoration_break"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+  }
+
   measure: use_counter_css_page_css_webkit_box_direction {
     type: sum
     sql: ${metrics__counter__use_counter_css_page_css_webkit_box_direction} ;;
@@ -102073,6 +102267,81 @@ The labels are the `category.name` identifier of the metric.
     link: {
       label: "Glean Dictionary reference for Use Counter Doc Js Subclassing Typedarray Type 3"
       url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/use_counter_doc_js_subclassing_typedarray_type_3"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+  }
+
+  measure: use_counter_doc_js_super_call_in_eval_in_nested_class_computed_key {
+    type: sum
+    sql: ${metrics__counter__use_counter_doc_js_super_call_in_eval_in_nested_class_computed_key} ;;
+
+    link: {
+      label: "Glean Dictionary reference for Use Counter Doc Js Super Call In Eval In Nested Class Computed Key"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/use_counter_doc_js_super_call_in_eval_in_nested_class_computed_key"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+  }
+
+  measure: use_counter_doc_js_super_call_in_eval_in_nested_class_computed_key_client_count {
+    type: count_distinct
+    filters: [
+      metrics__counter__use_counter_doc_js_super_call_in_eval_in_nested_class_computed_key: ">0",
+    ]
+    sql: ${client_info__client_id} ;;
+
+    link: {
+      label: "Glean Dictionary reference for Use Counter Doc Js Super Call In Eval In Nested Class Computed Key"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/use_counter_doc_js_super_call_in_eval_in_nested_class_computed_key"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+  }
+
+  measure: use_counter_doc_js_super_call_in_nested_class_computed_key {
+    type: sum
+    sql: ${metrics__counter__use_counter_doc_js_super_call_in_nested_class_computed_key} ;;
+
+    link: {
+      label: "Glean Dictionary reference for Use Counter Doc Js Super Call In Nested Class Computed Key"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/use_counter_doc_js_super_call_in_nested_class_computed_key"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+  }
+
+  measure: use_counter_doc_js_super_call_in_nested_class_computed_key_client_count {
+    type: count_distinct
+    filters: [
+      metrics__counter__use_counter_doc_js_super_call_in_nested_class_computed_key: ">0",
+    ]
+    sql: ${client_info__client_id} ;;
+
+    link: {
+      label: "Glean Dictionary reference for Use Counter Doc Js Super Call In Nested Class Computed Key"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/use_counter_doc_js_super_call_in_nested_class_computed_key"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+  }
+
+  measure: use_counter_doc_js_super_call_in_nested_class_heritage {
+    type: sum
+    sql: ${metrics__counter__use_counter_doc_js_super_call_in_nested_class_heritage} ;;
+
+    link: {
+      label: "Glean Dictionary reference for Use Counter Doc Js Super Call In Nested Class Heritage"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/use_counter_doc_js_super_call_in_nested_class_heritage"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+  }
+
+  measure: use_counter_doc_js_super_call_in_nested_class_heritage_client_count {
+    type: count_distinct
+    filters: [
+      metrics__counter__use_counter_doc_js_super_call_in_nested_class_heritage: ">0",
+    ]
+    sql: ${client_info__client_id} ;;
+
+    link: {
+      label: "Glean Dictionary reference for Use Counter Doc Js Super Call In Nested Class Heritage"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/use_counter_doc_js_super_call_in_nested_class_heritage"
       icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
     }
   }
@@ -116373,6 +116642,81 @@ The labels are the `category.name` identifier of the metric.
     link: {
       label: "Glean Dictionary reference for Use Counter Page Js Subclassing Typedarray Type 3"
       url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/use_counter_page_js_subclassing_typedarray_type_3"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+  }
+
+  measure: use_counter_page_js_super_call_in_eval_in_nested_class_computed_key {
+    type: sum
+    sql: ${metrics__counter__use_counter_page_js_super_call_in_eval_in_nested_class_computed_key} ;;
+
+    link: {
+      label: "Glean Dictionary reference for Use Counter Page Js Super Call In Eval In Nested Class Computed Key"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/use_counter_page_js_super_call_in_eval_in_nested_class_computed_key"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+  }
+
+  measure: use_counter_page_js_super_call_in_eval_in_nested_class_computed_key_client_count {
+    type: count_distinct
+    filters: [
+      metrics__counter__use_counter_page_js_super_call_in_eval_in_nested_class_computed_key: ">0",
+    ]
+    sql: ${client_info__client_id} ;;
+
+    link: {
+      label: "Glean Dictionary reference for Use Counter Page Js Super Call In Eval In Nested Class Computed Key"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/use_counter_page_js_super_call_in_eval_in_nested_class_computed_key"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+  }
+
+  measure: use_counter_page_js_super_call_in_nested_class_computed_key {
+    type: sum
+    sql: ${metrics__counter__use_counter_page_js_super_call_in_nested_class_computed_key} ;;
+
+    link: {
+      label: "Glean Dictionary reference for Use Counter Page Js Super Call In Nested Class Computed Key"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/use_counter_page_js_super_call_in_nested_class_computed_key"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+  }
+
+  measure: use_counter_page_js_super_call_in_nested_class_computed_key_client_count {
+    type: count_distinct
+    filters: [
+      metrics__counter__use_counter_page_js_super_call_in_nested_class_computed_key: ">0",
+    ]
+    sql: ${client_info__client_id} ;;
+
+    link: {
+      label: "Glean Dictionary reference for Use Counter Page Js Super Call In Nested Class Computed Key"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/use_counter_page_js_super_call_in_nested_class_computed_key"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+  }
+
+  measure: use_counter_page_js_super_call_in_nested_class_heritage {
+    type: sum
+    sql: ${metrics__counter__use_counter_page_js_super_call_in_nested_class_heritage} ;;
+
+    link: {
+      label: "Glean Dictionary reference for Use Counter Page Js Super Call In Nested Class Heritage"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/use_counter_page_js_super_call_in_nested_class_heritage"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+  }
+
+  measure: use_counter_page_js_super_call_in_nested_class_heritage_client_count {
+    type: count_distinct
+    filters: [
+      metrics__counter__use_counter_page_js_super_call_in_nested_class_heritage: ">0",
+    ]
+    sql: ${client_info__client_id} ;;
+
+    link: {
+      label: "Glean Dictionary reference for Use Counter Page Js Super Call In Nested Class Heritage"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/use_counter_page_js_super_call_in_nested_class_heritage"
       icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
     }
   }

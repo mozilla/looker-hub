@@ -666,6 +666,7 @@ The labels are the `category.name` identifier of the metric.
   dimension: metrics__object__nimbus_targeting_context_newtab_settings {
     sql: ${TABLE}.metrics.object.nimbus_targeting_context_newtab_settings ;;
     hidden: yes
+    description: "Information about the user's new tab page settings."
   }
 
   dimension: metrics__object__nimbus_targeting_context_os {
@@ -683,6 +684,7 @@ The labels are the `category.name` identifier of the metric.
   dimension: metrics__object__nimbus_targeting_context_search_engines {
     sql: ${TABLE}.metrics.object.nimbus_targeting_context_search_engines ;;
     hidden: yes
+    description: "Information about the user's search engines."
   }
 
   dimension: metrics__object__nimbus_targeting_context_user_monthly_activity {
@@ -873,6 +875,7 @@ for the purpose of experimentation enrollment.
     suggest_persist_for: "24 hours"
     group_label: "Metrics: String"
     group_item_label: "Nimbus Targeting Context Newtab Addon Version"
+    description: "The version of the built-in New Tab add-on."
   }
 
   dimension: metrics__string__nimbus_targeting_context_region {

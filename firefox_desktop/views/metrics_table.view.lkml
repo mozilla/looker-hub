@@ -14641,6 +14641,9 @@ bar, broken down by the originating action.
   dimension: metrics__labeled_counter__browser_engagement_navigation_private_newtab_searchbar {
     sql: ${TABLE}.metrics.labeled_counter.browser_engagement_navigation_private_newtab_searchbar ;;
     hidden: yes
+    description: "The count of URI loads triggered from the about:privatebrowsing
+search bar, broken down by the originating action.
+"
   }
 
   dimension: metrics__labeled_counter__browser_engagement_navigation_searchbar {
@@ -17687,6 +17690,8 @@ This metric can be used to judge how HTTP3 connections behave in regard to their
   dimension: metrics__labeled_counter__networking_http_chunked_line_endings {
     sql: ${TABLE}.metrics.labeled_counter.networking_http_chunked_line_endings ;;
     hidden: yes
+    description: "Number of chunked HTTP/1.x responses, by whether any of their chunked framing lines ended with a bare LF instead of CRLF, and by whether they were sent through an HTTP or HTTPS proxy without CONNECT (\"proxied\") or not (\"direct\", which includes SOCKS proxies and CONNECT tunnels). A response is counted once: when the first bare LF is found, or when it reaches the end of its chunked body without one. Used to tell whether CRLF can be required on every connection.
+"
   }
 
   dimension: metrics__labeled_counter__networking_http_ip_addr_any_count {
@@ -18300,11 +18305,15 @@ This metric was generated to correspond to the Legacy Telemetry boolean histogra
   dimension: metrics__labeled_counter__sandbox_launch_attempts {
     sql: ${TABLE}.metrics.labeled_counter.sandbox_launch_attempts ;;
     hidden: yes
+    description: "Number of attempts to launch a Windows sandboxed process that reach the sandbox broker's SpawnTarget, labeled by the kind of sandbox policy applied. Labels start with the process type, followed by the sandbox kind where the process type has more than one, for example \"utility.generic\".
+"
   }
 
   dimension: metrics__labeled_counter__sandbox_launch_failures {
     sql: ${TABLE}.metrics.labeled_counter.sandbox_launch_failures ;;
     hidden: yes
+    description: "Number of attempts to launch a Windows sandboxed process that reach the sandbox broker's SpawnTarget and fail, labeled the same way as launch_attempts.
+"
   }
 
   dimension: metrics__labeled_counter__sandbox_rejected_syscalls {

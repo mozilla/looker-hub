@@ -765,7 +765,7 @@ The status of individual objects is constructed by taking selected object proper
     suggest_persist_for: "24 hours"
     group_label: "Metrics: String"
     group_item_label: "Crash Android CPU Abi"
-    description: "The Android primary CPU ABI being used. e.g. \"arm64-v8a\""
+    description: "The device's preferred CPU ABI, which can differ from the crashing process's ABI, for example in a 32-bit build on a 64-bit device. e.g. \"arm64-v8a\""
   }
 
   dimension: metrics__string__crash_android_cpu_abi2 {
@@ -774,7 +774,7 @@ The status of individual objects is constructed by taking selected object proper
     suggest_persist_for: "24 hours"
     group_label: "Metrics: String"
     group_item_label: "Crash Android CPU Abi2"
-    description: "The Android secondary CPU ABI being used. e.g. \"armeabi-v7a\""
+    description: "The device's second preferred CPU ABI, if it has one. e.g. \"armeabi-v7a\""
   }
 
   dimension: metrics__string__crash_android_device {
