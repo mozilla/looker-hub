@@ -6415,6 +6415,8 @@ view: use_counters_table {
     suggest_persist_for: "24 hours"
     group_label: "Metrics: Counter"
     group_item_label: "Use Counter Css Doc Css Webkit Box Decoration Break"
+    description: "Whether a document used the CSS property -webkit-box-decoration-break. Compare against `use.counter.content_documents_destroyed` to calculate the rate.
+"
   }
 
   dimension: metrics__counter__use_counter_css_doc_css_webkit_box_direction {
@@ -13983,6 +13985,8 @@ view: use_counters_table {
     suggest_persist_for: "24 hours"
     group_label: "Metrics: Counter"
     group_item_label: "Use Counter Css Page Css Webkit Box Decoration Break"
+    description: "Whether a page used the CSS property -webkit-box-decoration-break. Compare against `use.counter.top_level_content_documents_destroyed` to calculate the rate.
+"
   }
 
   dimension: metrics__counter__use_counter_css_page_css_webkit_box_direction {
@@ -19521,6 +19525,8 @@ view: use_counters_table {
     suggest_persist_for: "24 hours"
     group_label: "Metrics: Counter"
     group_item_label: "Use Counter Doc Js Super Call In Eval In Nested Class Computed Key"
+    description: "Whether a document contains super() in a direct eval in the computed property name of a class nested in a derived class constructor. Compare against `use.counter.content_documents_destroyed` to calculate the rate.
+"
   }
 
   dimension: metrics__counter__use_counter_doc_js_super_call_in_nested_class_computed_key {
@@ -19529,6 +19535,8 @@ view: use_counters_table {
     suggest_persist_for: "24 hours"
     group_label: "Metrics: Counter"
     group_item_label: "Use Counter Doc Js Super Call In Nested Class Computed Key"
+    description: "Whether a document contains super() in the computed property name of a class nested in a derived class constructor. Compare against `use.counter.content_documents_destroyed` to calculate the rate.
+"
   }
 
   dimension: metrics__counter__use_counter_doc_js_super_call_in_nested_class_heritage {
@@ -19537,6 +19545,8 @@ view: use_counters_table {
     suggest_persist_for: "24 hours"
     group_label: "Metrics: Counter"
     group_item_label: "Use Counter Doc Js Super Call In Nested Class Heritage"
+    description: "Whether a document contains super() in the extends clause of a class nested in a derived class constructor. Compare against `use.counter.content_documents_destroyed` to calculate the rate.
+"
   }
 
   dimension: metrics__counter__use_counter_doc_js_thenable {
@@ -25265,6 +25275,8 @@ view: use_counters_table {
     suggest_persist_for: "24 hours"
     group_label: "Metrics: Counter"
     group_item_label: "Use Counter Page Js Super Call In Eval In Nested Class Computed Key"
+    description: "Whether a page contains super() in a direct eval in the computed property name of a class nested in a derived class constructor. Compare against `use.counter.top_level_content_documents_destroyed` to calculate the rate.
+"
   }
 
   dimension: metrics__counter__use_counter_page_js_super_call_in_nested_class_computed_key {
@@ -25273,6 +25285,8 @@ view: use_counters_table {
     suggest_persist_for: "24 hours"
     group_label: "Metrics: Counter"
     group_item_label: "Use Counter Page Js Super Call In Nested Class Computed Key"
+    description: "Whether a page contains super() in the computed property name of a class nested in a derived class constructor. Compare against `use.counter.top_level_content_documents_destroyed` to calculate the rate.
+"
   }
 
   dimension: metrics__counter__use_counter_page_js_super_call_in_nested_class_heritage {
@@ -25281,6 +25295,8 @@ view: use_counters_table {
     suggest_persist_for: "24 hours"
     group_label: "Metrics: Counter"
     group_item_label: "Use Counter Page Js Super Call In Nested Class Heritage"
+    description: "Whether a page contains super() in the extends clause of a class nested in a derived class constructor. Compare against `use.counter.top_level_content_documents_destroyed` to calculate the rate.
+"
   }
 
   dimension: metrics__counter__use_counter_page_js_thenable {

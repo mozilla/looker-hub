@@ -10,8 +10,8 @@
   preferred_viewer: dashboards-next
 
   elements:
-  - title: Ad Clicks
-    name: Ad Clicks_mean
+  - title: Search Count
+    name: Search Count_mean
     note_state: expanded
     note_display: above
     note_text: Mean
@@ -26,112 +26,10 @@
       ad_blocker_user_survey_us_gen.branch
     ]
     filters:
-      ad_blocker_user_survey_us_gen.metric: 'ad_clicks'
+      ad_blocker_user_survey_us_gen.metric: 'search_count'
       ad_blocker_user_survey_us_gen.statistic: mean
     row: 0
     col: 0
-    width: 12
-    height: 8
-    field_x: ad_blocker_user_survey_us_gen.submission_date
-    field_y: ad_blocker_user_survey_us_gen.point
-    log_scale: false
-    ci_lower: ad_blocker_user_survey_us_gen.lower
-    ci_upper: ad_blocker_user_survey_us_gen.upper
-    show_grid: true
-    listen:
-      Date: ad_blocker_user_survey_us_gen.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: URI Count
-    name: URI Count_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: ad_blocker_user_survey_us_gen
-    type: looker_line
-    fields: [
-      ad_blocker_user_survey_us_gen.submission_date,
-      ad_blocker_user_survey_us_gen.branch,
-      ad_blocker_user_survey_us_gen.point
-    ]
-    pivots: [
-      ad_blocker_user_survey_us_gen.branch
-    ]
-    filters:
-      ad_blocker_user_survey_us_gen.metric: 'uri_count'
-      ad_blocker_user_survey_us_gen.statistic: mean
-    row: 0
-    col: 12
-    width: 12
-    height: 8
-    field_x: ad_blocker_user_survey_us_gen.submission_date
-    field_y: ad_blocker_user_survey_us_gen.point
-    log_scale: false
-    ci_lower: ad_blocker_user_survey_us_gen.lower
-    ci_upper: ad_blocker_user_survey_us_gen.upper
-    show_grid: true
-    listen:
-      Date: ad_blocker_user_survey_us_gen.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Days Of Use
-    name: Days Of Use_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: ad_blocker_user_survey_us_gen
-    type: looker_line
-    fields: [
-      ad_blocker_user_survey_us_gen.submission_date,
-      ad_blocker_user_survey_us_gen.branch,
-      ad_blocker_user_survey_us_gen.point
-    ]
-    pivots: [
-      ad_blocker_user_survey_us_gen.branch
-    ]
-    filters:
-      ad_blocker_user_survey_us_gen.metric: 'days_of_use'
-      ad_blocker_user_survey_us_gen.statistic: mean
-    row: 10
-    col: 0
-    width: 12
-    height: 8
-    field_x: ad_blocker_user_survey_us_gen.submission_date
-    field_y: ad_blocker_user_survey_us_gen.point
-    log_scale: false
-    ci_lower: ad_blocker_user_survey_us_gen.lower
-    ci_upper: ad_blocker_user_survey_us_gen.upper
-    show_grid: true
-    listen:
-      Date: ad_blocker_user_survey_us_gen.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Qualified Cumulative Days Of Use
-    name: Qualified Cumulative Days Of Use_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: ad_blocker_user_survey_us_gen
-    type: looker_line
-    fields: [
-      ad_blocker_user_survey_us_gen.submission_date,
-      ad_blocker_user_survey_us_gen.branch,
-      ad_blocker_user_survey_us_gen.point
-    ]
-    pivots: [
-      ad_blocker_user_survey_us_gen.branch
-    ]
-    filters:
-      ad_blocker_user_survey_us_gen.metric: 'qualified_cumulative_days_of_use'
-      ad_blocker_user_survey_us_gen.statistic: mean
-    row: 10
-    col: 12
     width: 12
     height: 8
     field_x: ad_blocker_user_survey_us_gen.submission_date
@@ -166,8 +64,8 @@
     filters:
       ad_blocker_user_survey_us_gen.metric: 'memory_total'
       ad_blocker_user_survey_us_gen.statistic: percentile
-    row: 20
-    col: 0
+    row: 0
+    col: 12
     width: 12
     height: 8
     field_x: ad_blocker_user_survey_us_gen.submission_date
@@ -179,6 +77,74 @@
     listen:
       Date: ad_blocker_user_survey_us_gen.submission_date
       Percentile: ad_blocker_user_survey_us_gen.parameter
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Ad Clicks
+    name: Ad Clicks_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: ad_blocker_user_survey_us_gen
+    type: looker_line
+    fields: [
+      ad_blocker_user_survey_us_gen.submission_date,
+      ad_blocker_user_survey_us_gen.branch,
+      ad_blocker_user_survey_us_gen.point
+    ]
+    pivots: [
+      ad_blocker_user_survey_us_gen.branch
+    ]
+    filters:
+      ad_blocker_user_survey_us_gen.metric: 'ad_clicks'
+      ad_blocker_user_survey_us_gen.statistic: mean
+    row: 10
+    col: 0
+    width: 12
+    height: 8
+    field_x: ad_blocker_user_survey_us_gen.submission_date
+    field_y: ad_blocker_user_survey_us_gen.point
+    log_scale: false
+    ci_lower: ad_blocker_user_survey_us_gen.lower
+    ci_upper: ad_blocker_user_survey_us_gen.upper
+    show_grid: true
+    listen:
+      Date: ad_blocker_user_survey_us_gen.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: URI Count
+    name: URI Count_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: ad_blocker_user_survey_us_gen
+    type: looker_line
+    fields: [
+      ad_blocker_user_survey_us_gen.submission_date,
+      ad_blocker_user_survey_us_gen.branch,
+      ad_blocker_user_survey_us_gen.point
+    ]
+    pivots: [
+      ad_blocker_user_survey_us_gen.branch
+    ]
+    filters:
+      ad_blocker_user_survey_us_gen.metric: 'uri_count'
+      ad_blocker_user_survey_us_gen.statistic: mean
+    row: 10
+    col: 12
+    width: 12
+    height: 8
+    field_x: ad_blocker_user_survey_us_gen.submission_date
+    field_y: ad_blocker_user_survey_us_gen.point
+    log_scale: false
+    ci_lower: ad_blocker_user_survey_us_gen.lower
+    ci_upper: ad_blocker_user_survey_us_gen.upper
+    show_grid: true
+    listen:
+      Date: ad_blocker_user_survey_us_gen.submission_date
       
     enabled: "#3FE1B0"
     disabled: "#0060E0"
@@ -202,7 +168,7 @@
       ad_blocker_user_survey_us_gen.metric: 'active_hours'
       ad_blocker_user_survey_us_gen.statistic: mean
     row: 20
-    col: 12
+    col: 0
     width: 12
     height: 8
     field_x: ad_blocker_user_survey_us_gen.submission_date
@@ -235,6 +201,40 @@
     filters:
       ad_blocker_user_survey_us_gen.metric: 'retained'
       ad_blocker_user_survey_us_gen.statistic: mean
+    row: 20
+    col: 12
+    width: 12
+    height: 8
+    field_x: ad_blocker_user_survey_us_gen.submission_date
+    field_y: ad_blocker_user_survey_us_gen.point
+    log_scale: false
+    ci_lower: ad_blocker_user_survey_us_gen.lower
+    ci_upper: ad_blocker_user_survey_us_gen.upper
+    show_grid: true
+    listen:
+      Date: ad_blocker_user_survey_us_gen.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Qualified Cumulative Days Of Use
+    name: Qualified Cumulative Days Of Use_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: ad_blocker_user_survey_us_gen
+    type: looker_line
+    fields: [
+      ad_blocker_user_survey_us_gen.submission_date,
+      ad_blocker_user_survey_us_gen.branch,
+      ad_blocker_user_survey_us_gen.point
+    ]
+    pivots: [
+      ad_blocker_user_survey_us_gen.branch
+    ]
+    filters:
+      ad_blocker_user_survey_us_gen.metric: 'qualified_cumulative_days_of_use'
+      ad_blocker_user_survey_us_gen.statistic: mean
     row: 30
     col: 0
     width: 12
@@ -251,8 +251,8 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: Search Count
-    name: Search Count_mean
+  - title: Days Of Use
+    name: Days Of Use_mean
     note_state: expanded
     note_display: above
     note_text: Mean
@@ -267,7 +267,7 @@
       ad_blocker_user_survey_us_gen.branch
     ]
     filters:
-      ad_blocker_user_survey_us_gen.metric: 'search_count'
+      ad_blocker_user_survey_us_gen.metric: 'days_of_use'
       ad_blocker_user_survey_us_gen.statistic: mean
     row: 30
     col: 12

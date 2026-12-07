@@ -6409,6 +6409,16 @@ view: use_counters_table {
 "
   }
 
+  dimension: metrics__counter__use_counter_css_doc_css_webkit_box_decoration_break {
+    sql: ${TABLE}.metrics.counter.use_counter_css_doc_css_webkit_box_decoration_break ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Counter"
+    group_item_label: "Use Counter Css Doc Css Webkit Box Decoration Break"
+    description: "Whether a document used the CSS property -webkit-box-decoration-break. Compare against `use.counter.content_documents_destroyed` to calculate the rate.
+"
+  }
+
   dimension: metrics__counter__use_counter_css_doc_css_webkit_box_direction {
     sql: ${TABLE}.metrics.counter.use_counter_css_doc_css_webkit_box_direction ;;
     type: number
@@ -13969,6 +13979,16 @@ view: use_counters_table {
 "
   }
 
+  dimension: metrics__counter__use_counter_css_page_css_webkit_box_decoration_break {
+    sql: ${TABLE}.metrics.counter.use_counter_css_page_css_webkit_box_decoration_break ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Counter"
+    group_item_label: "Use Counter Css Page Css Webkit Box Decoration Break"
+    description: "Whether a page used the CSS property -webkit-box-decoration-break. Compare against `use.counter.top_level_content_documents_destroyed` to calculate the rate.
+"
+  }
+
   dimension: metrics__counter__use_counter_css_page_css_webkit_box_direction {
     sql: ${TABLE}.metrics.counter.use_counter_css_page_css_webkit_box_direction ;;
     type: number
@@ -19496,6 +19516,36 @@ view: use_counters_table {
     group_label: "Metrics: Counter"
     group_item_label: "Use Counter Doc Js Subclassing Typedarray Type 3"
     description: "Whether a document TypedArray is Type III subclassed. Compare against `use.counter.content_documents_destroyed` to calculate the rate.
+"
+  }
+
+  dimension: metrics__counter__use_counter_doc_js_super_call_in_eval_in_nested_class_computed_key {
+    sql: ${TABLE}.metrics.counter.use_counter_doc_js_super_call_in_eval_in_nested_class_computed_key ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Counter"
+    group_item_label: "Use Counter Doc Js Super Call In Eval In Nested Class Computed Key"
+    description: "Whether a document contains super() in a direct eval in the computed property name of a class nested in a derived class constructor. Compare against `use.counter.content_documents_destroyed` to calculate the rate.
+"
+  }
+
+  dimension: metrics__counter__use_counter_doc_js_super_call_in_nested_class_computed_key {
+    sql: ${TABLE}.metrics.counter.use_counter_doc_js_super_call_in_nested_class_computed_key ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Counter"
+    group_item_label: "Use Counter Doc Js Super Call In Nested Class Computed Key"
+    description: "Whether a document contains super() in the computed property name of a class nested in a derived class constructor. Compare against `use.counter.content_documents_destroyed` to calculate the rate.
+"
+  }
+
+  dimension: metrics__counter__use_counter_doc_js_super_call_in_nested_class_heritage {
+    sql: ${TABLE}.metrics.counter.use_counter_doc_js_super_call_in_nested_class_heritage ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Counter"
+    group_item_label: "Use Counter Doc Js Super Call In Nested Class Heritage"
+    description: "Whether a document contains super() in the extends clause of a class nested in a derived class constructor. Compare against `use.counter.content_documents_destroyed` to calculate the rate.
 "
   }
 
@@ -25216,6 +25266,36 @@ view: use_counters_table {
     group_label: "Metrics: Counter"
     group_item_label: "Use Counter Page Js Subclassing Typedarray Type 3"
     description: "Whether a page TypedArray is Type III subclassed. Compare against `use.counter.top_level_content_documents_destroyed` to calculate the rate.
+"
+  }
+
+  dimension: metrics__counter__use_counter_page_js_super_call_in_eval_in_nested_class_computed_key {
+    sql: ${TABLE}.metrics.counter.use_counter_page_js_super_call_in_eval_in_nested_class_computed_key ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Counter"
+    group_item_label: "Use Counter Page Js Super Call In Eval In Nested Class Computed Key"
+    description: "Whether a page contains super() in a direct eval in the computed property name of a class nested in a derived class constructor. Compare against `use.counter.top_level_content_documents_destroyed` to calculate the rate.
+"
+  }
+
+  dimension: metrics__counter__use_counter_page_js_super_call_in_nested_class_computed_key {
+    sql: ${TABLE}.metrics.counter.use_counter_page_js_super_call_in_nested_class_computed_key ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Counter"
+    group_item_label: "Use Counter Page Js Super Call In Nested Class Computed Key"
+    description: "Whether a page contains super() in the computed property name of a class nested in a derived class constructor. Compare against `use.counter.top_level_content_documents_destroyed` to calculate the rate.
+"
+  }
+
+  dimension: metrics__counter__use_counter_page_js_super_call_in_nested_class_heritage {
+    sql: ${TABLE}.metrics.counter.use_counter_page_js_super_call_in_nested_class_heritage ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Counter"
+    group_item_label: "Use Counter Page Js Super Call In Nested Class Heritage"
+    description: "Whether a page contains super() in the extends clause of a class nested in a derived class constructor. Compare against `use.counter.top_level_content_documents_destroyed` to calculate the rate.
 "
   }
 
