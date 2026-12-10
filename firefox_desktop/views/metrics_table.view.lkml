@@ -15877,7 +15877,7 @@ This metric was generated to correspond to the Legacy Telemetry categorical hist
   dimension: metrics__labeled_counter__contentblocking_storage_access_granted_count {
     sql: ${TABLE}.metrics.labeled_counter.contentblocking_storage_access_granted_count ;;
     hidden: yes
-    description: "A count of the granted storage access. ('StorageGranted' = There was a storage access granted, 'StorageAccessAPI' = the storage access was granted by the storage access API, 'OpenerAfterUserInteraction' = the storage access was granted due to the heuristic 'OpenerAfterUserInteraction', 'Opener' = the storage access was granted due to the heuristic 'Opener', 'Redirect' = the storage access was granted due to the heuristic 'Redirect', 'RedirectTracker' = the storage access was granted due to the heuristic 'RedirectTracker'.) Note, StorageGranted is used as a baseline measurement, which should be the sum of all other measurements. We also duplicate all data reported into a corresponding *_CT label where the grant is given to a known classified tracker.
+    description: "A count of the granted storage access. ('StorageGranted' = There was a storage access granted, 'StorageAccessAPI' = the storage access was granted by the storage access API, 'OpenerAfterUserInteraction' = the storage access was granted due to the heuristic 'OpenerAfterUserInteraction', 'Opener' = retired with the window.open heuristic, no longer recorded, 'Redirect' = the storage access was granted due to the heuristic 'Redirect', 'RedirectTracker' = retired with the tracker redirect heuristic, no longer recorded.) Note, StorageGranted is used as a baseline measurement, which should be the sum of all other measurements. We also duplicate all data reported into a corresponding *_CT label where the grant is given to a known classified tracker.
 This metric was generated to correspond to the Legacy Telemetry categorical histogram STORAGE_ACCESS_GRANTED_COUNT.
 "
   }
@@ -18443,6 +18443,13 @@ categorical histogram FX_SEARCHBAR_SELECTED_RESULT_METHOD.
 "
   }
 
+  dimension: metrics__labeled_counter__security_clickfix_clipboard_write {
+    sql: ${TABLE}.metrics.labeled_counter.security_clickfix_clipboard_write ;;
+    hidden: yes
+    description: "Counts web content writing text to the system clipboard that starts with a command commonly used in ClickFix attacks, labeled by the matching command. Leading whitespace is ignored, matching is ASCII case-insensitive, and the command must be followed by the end of the text or a character other than an ASCII letter, digit or underscore (so \"echoes\" does not count as echo). Writes are counted from navigator.clipboard.write(), navigator.clipboard.writeText(), document.execCommand(\"copy\"/\"cut\") called by content, and copy/cut events whose clipboardData was replaced by the page.
+"
+  }
+
   dimension: metrics__labeled_counter__security_client_auth_cert_usage {
     sql: ${TABLE}.metrics.labeled_counter.security_client_auth_cert_usage ;;
     hidden: yes
@@ -18567,6 +18574,14 @@ panel the click originated from:
     sql: ${TABLE}.metrics.labeled_counter.smart_window_bookmarkbar ;;
     hidden: yes
     description: "Bookmark bar adoption originating from the Smart Window new tab, when the \"Only show on New Tab\" bookmarks toolbar setting is enabled. The \"opened\" label counts each time the user opens a bookmark from the bookmarks toolbar while on the Smart Window new tab.
+"
+  }
+
+  dimension: metrics__labeled_counter__speculation_rules_prefetch_limited {
+    sql: ${TABLE}.metrics.labeled_counter.speculation_rules_prefetch_limited ;;
+    hidden: yes
+    description: "Speculation Rules prefetch records affected by a per-document prefetch limit, counted once per record and limit. A record can be counted under more than one label, for instance when it is queued and later rejected.
+immediate_budget_full: an immediate record was not fetched, because the document already had as many immediate prefetches, in flight or completed and not expired, as allowed. non_immediate_evicted: a completed non-immediate record was discarded to make room for a newer one. inflight_queued: a record had to wait, because the document already had as many prefetches in flight as allowed. total_bytes_exceeded: a record was not fetched, or its fetch was cancelled, because the document's prefetches had received as much data as allowed.
 "
   }
 
@@ -21425,8 +21440,8 @@ This metric was generated to correspond to the Legacy Telemetry exponential hist
     sql: ${TABLE}.metrics.labeled_timing_distribution.speculation_rules_prefetch_wait_duration ;;
     hidden: yes
     description: "Time a navigation spent in \"wait for a matching prefetch record\" before the PrefetchMatchWaiter resolved. Recorded once per waiter.
-matched: an ongoing prefetch completed and matched the navigation URL. timed_out: dom.speculation_rules.wait_timeout_ms fired first. prefetch_unusable: every ongoing record became unable to satisfy the navigation, a non-2xx final status for instance, so the waiter gave up without using the full timeout.
-Used to tune dom.speculation_rules.wait_timeout_ms (bug 2080290).
+matched: an ongoing prefetch completed and matched the navigation URL. timed_out: the wait timeout fired first, either dom.speculation_rules.wait_timeout_immediate_ms or dom.speculation_rules.wait_timeout_non_immediate_ms. prefetch_unusable: every ongoing record became unable to satisfy the navigation, a non-2xx final status for instance, so the waiter gave up without using the full timeout.
+Used to tune those timeouts (bug 2080290).
 "
   }
 

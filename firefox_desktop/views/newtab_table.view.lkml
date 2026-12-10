@@ -687,7 +687,7 @@ for the purpose of experimentation enrollment.
     suggest_persist_for: "24 hours"
     group_label: "Metrics: String"
     group_item_label: "Newtab Locale"
-    description: "The application's locale as of when newtab's TelemetryFeed was init. Comes from `Services.local.appLocaleAsBCP47`. Looks like `en-US`.
+    description: "The application's locale as of when newtab's TelemetryFeed was init. Comes from `Services.local.appLocale`. Looks like `en-US`.
 "
   }
 

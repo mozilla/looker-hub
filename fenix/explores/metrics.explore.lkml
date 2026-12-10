@@ -1973,6 +1973,11 @@ explore: metrics {
     sql: LEFT JOIN UNNEST(${metrics.metrics__labeled_counter__script_preloader_requests}) AS metrics__metrics__labeled_counter__script_preloader_requests ON ${metrics.document_id} = ${metrics__metrics__labeled_counter__script_preloader_requests.document_id} ;;
   }
 
+  join: metrics__metrics__labeled_counter__security_clickfix_clipboard_write {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${metrics.metrics__labeled_counter__security_clickfix_clipboard_write}) AS metrics__metrics__labeled_counter__security_clickfix_clipboard_write ON ${metrics.document_id} = ${metrics__metrics__labeled_counter__security_clickfix_clipboard_write.document_id} ;;
+  }
+
   join: metrics__metrics__labeled_counter__security_client_auth_cert_usage {
     relationship: one_to_many
     sql: LEFT JOIN UNNEST(${metrics.metrics__labeled_counter__security_client_auth_cert_usage}) AS metrics__metrics__labeled_counter__security_client_auth_cert_usage ON ${metrics.document_id} = ${metrics__metrics__labeled_counter__security_client_auth_cert_usage.document_id} ;;
@@ -1991,6 +1996,11 @@ explore: metrics {
   join: metrics__metrics__labeled_counter__security_ui_neterror_search_cta_reason {
     relationship: one_to_many
     sql: LEFT JOIN UNNEST(${metrics.metrics__labeled_counter__security_ui_neterror_search_cta_reason}) AS metrics__metrics__labeled_counter__security_ui_neterror_search_cta_reason ON ${metrics.document_id} = ${metrics__metrics__labeled_counter__security_ui_neterror_search_cta_reason.document_id} ;;
+  }
+
+  join: metrics__metrics__labeled_counter__speculation_rules_prefetch_limited {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${metrics.metrics__labeled_counter__speculation_rules_prefetch_limited}) AS metrics__metrics__labeled_counter__speculation_rules_prefetch_limited ON ${metrics.document_id} = ${metrics__metrics__labeled_counter__speculation_rules_prefetch_limited.document_id} ;;
   }
 
   join: metrics__metrics__labeled_counter__ssl_resumed_session {

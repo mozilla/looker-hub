@@ -610,7 +610,7 @@ If you're unsure, please ask in
       icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
     }
 
-    description: "The locale as supplied to the messaging system by `Services.locale.appLocaleAsBCP47`.
+    description: "The locale as supplied to the messaging system by `Services.locale.appLocale`.
 "
   }
 

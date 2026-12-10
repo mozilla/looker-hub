@@ -416,6 +416,23 @@ Until the push service starts, which is usually the case for the targeting conte
     description: "The amount of system memory, in mebibytes (MiB)."
   }
 
+  dimension: metrics__string__nimbus_targeting_context_newtab_addon_version {
+    label: "Nimbus Targeting Context: Newtab Addon Version"
+    hidden: no
+    sql: ${TABLE}.metrics.string.nimbus_targeting_context_newtab_addon_version ;;
+    type: string
+    group_label: "Nimbus Targeting Context"
+    group_item_label: "Newtab Addon Version"
+
+    link: {
+      label: "Glean Dictionary reference for Nimbus Targeting Context: Newtab Addon Version"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_enterprise_desktop/metrics/nimbus_targeting_context_newtab_addon_version"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "The version of the built-in New Tab add-on."
+  }
+
   dimension: metrics__quantity__nimbus_targeting_context_previous_session_end {
     label: "Nimbus Targeting Context: Previous Session End"
     hidden: no

@@ -5,16 +5,16 @@
 # Using a datagroup in an Explore: https://cloud.google.com/looker/docs/reference/param-explore-persist-with
 # Using a datagroup in a derived table: https://cloud.google.com/looker/docs/reference/param-view-datagroup-trigger
 
-datagroup: sanitization_job_languages_last_updated {
-  label: "sanitization_job_languages Last Updated"
+datagroup: ad_blocker_user_survey_us_noblr_last_updated {
+  label: "ad_blocker_user_survey_us_noblr Last Updated"
   sql_trigger: SELECT MAX(storage_last_modified_time)
     FROM (
         
     SELECT MAX(storage_last_modified_time) AS storage_last_modified_time
     FROM `moz-fx-data-shared-prod`.`region-us`.INFORMATION_SCHEMA.TABLE_STORAGE
-    WHERE (table_schema = 'search_terms' AND table_name = 'sanitization_job_languages')
+    WHERE (table_schema = 'operational_monitoring' AND table_name = 'ad_blocker_user_survey_us_noblr_statistics')
 
     ) ;;
-  description: "Updates for sanitization_job_languages when referenced tables are modified."
+  description: "Updates for ad_blocker_user_survey_us_noblr when referenced tables are modified."
   max_cache_age: "24 hours"
 }

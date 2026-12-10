@@ -28462,6 +28462,24 @@ view: use_counters {
 "
   }
 
+  dimension: metrics__counter__use_counter_deprecated_ops_doc_synology_file_station_compat_hack {
+    label: "Use Counter Deprecated Ops Doc: Synology File Station Compat Hack"
+    hidden: no
+    sql: ${TABLE}.metrics.counter.use_counter_deprecated_ops_doc_synology_file_station_compat_hack ;;
+    type: number
+    group_label: "Use Counter Deprecated Ops Doc"
+    group_item_label: "Synology File Station Compat Hack"
+
+    link: {
+      label: "Glean Dictionary reference for Use Counter Deprecated Ops Doc: Synology File Station Compat Hack"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_enterprise_desktop/metrics/use_counter_deprecated_ops_doc_synology_file_station_compat_hack"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "Whether a document used SynologyFileStationCompatHack. Compare against `use.counter.content_documents_destroyed` to calculate the rate.
+"
+  }
+
   dimension: metrics__counter__use_counter_deprecated_ops_doc_use_of_capture_events {
     label: "Use Counter Deprecated Ops Doc: Use Of Capture Events"
     hidden: no
@@ -29701,6 +29719,24 @@ view: use_counters {
     }
 
     description: "Whether a page used SyncXMLHttpRequestDeprecated. Compare against `use.counter.top_level_content_documents_destroyed` to calculate the rate.
+"
+  }
+
+  dimension: metrics__counter__use_counter_deprecated_ops_page_synology_file_station_compat_hack {
+    label: "Use Counter Deprecated Ops Page: Synology File Station Compat Hack"
+    hidden: no
+    sql: ${TABLE}.metrics.counter.use_counter_deprecated_ops_page_synology_file_station_compat_hack ;;
+    type: number
+    group_label: "Use Counter Deprecated Ops Page"
+    group_item_label: "Synology File Station Compat Hack"
+
+    link: {
+      label: "Glean Dictionary reference for Use Counter Deprecated Ops Page: Synology File Station Compat Hack"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_enterprise_desktop/metrics/use_counter_deprecated_ops_page_synology_file_station_compat_hack"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "Whether a page used SynologyFileStationCompatHack. Compare against `use.counter.top_level_content_documents_destroyed` to calculate the rate.
 "
   }
 
@@ -94689,6 +94725,31 @@ The labels are the `category.name` identifier of the metric.
     }
   }
 
+  measure: use_counter_deprecated_ops_doc_synology_file_station_compat_hack {
+    type: sum
+    sql: ${metrics__counter__use_counter_deprecated_ops_doc_synology_file_station_compat_hack} ;;
+
+    link: {
+      label: "Glean Dictionary reference for Use Counter Deprecated Ops Doc Synology File Station Compat Hack"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_enterprise_desktop/metrics/use_counter_deprecated_ops_doc_synology_file_station_compat_hack"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+  }
+
+  measure: use_counter_deprecated_ops_doc_synology_file_station_compat_hack_client_count {
+    type: count_distinct
+    filters: [
+      metrics__counter__use_counter_deprecated_ops_doc_synology_file_station_compat_hack: ">0",
+    ]
+    sql: ${client_info__client_id} ;;
+
+    link: {
+      label: "Glean Dictionary reference for Use Counter Deprecated Ops Doc Synology File Station Compat Hack"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_enterprise_desktop/metrics/use_counter_deprecated_ops_doc_synology_file_station_compat_hack"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+  }
+
   measure: use_counter_deprecated_ops_doc_use_of_capture_events {
     type: sum
     sql: ${metrics__counter__use_counter_deprecated_ops_doc_use_of_capture_events} ;;
@@ -96410,6 +96471,31 @@ The labels are the `category.name` identifier of the metric.
     link: {
       label: "Glean Dictionary reference for Use Counter Deprecated Ops Page Sync Xmlhttp Request Deprecated"
       url: "https://dictionary.telemetry.mozilla.org/apps/firefox_enterprise_desktop/metrics/use_counter_deprecated_ops_page_sync_xmlhttp_request_deprecated"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+  }
+
+  measure: use_counter_deprecated_ops_page_synology_file_station_compat_hack {
+    type: sum
+    sql: ${metrics__counter__use_counter_deprecated_ops_page_synology_file_station_compat_hack} ;;
+
+    link: {
+      label: "Glean Dictionary reference for Use Counter Deprecated Ops Page Synology File Station Compat Hack"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_enterprise_desktop/metrics/use_counter_deprecated_ops_page_synology_file_station_compat_hack"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+  }
+
+  measure: use_counter_deprecated_ops_page_synology_file_station_compat_hack_client_count {
+    type: count_distinct
+    filters: [
+      metrics__counter__use_counter_deprecated_ops_page_synology_file_station_compat_hack: ">0",
+    ]
+    sql: ${client_info__client_id} ;;
+
+    link: {
+      label: "Glean Dictionary reference for Use Counter Deprecated Ops Page Synology File Station Compat Hack"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_enterprise_desktop/metrics/use_counter_deprecated_ops_page_synology_file_station_compat_hack"
       icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
     }
   }

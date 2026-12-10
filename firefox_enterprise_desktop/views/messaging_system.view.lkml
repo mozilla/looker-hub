@@ -579,7 +579,7 @@ the message (and any action it may still be running) to finish.
       icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
     }
 
-    description: "The locale as supplied to the messaging system by `Services.locale.appLocaleAsBCP47`.
+    description: "The locale as supplied to the messaging system by `Services.locale.appLocale`.
 "
   }
 

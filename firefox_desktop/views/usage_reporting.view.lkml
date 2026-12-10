@@ -302,6 +302,7 @@ not shared with other telemetry data.
     }
 
     description: "Tracks if Windows Backup is enabled and configured to back up applications.
+False when the state cannot be detected, see `usage.windows_backup_error`.
 "
   }
 

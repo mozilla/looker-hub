@@ -2127,6 +2127,15 @@ view: events_stream {
     description: "How many of the input tokens a completions endpoint read from its prompt cache, when it reports it."
   }
 
+  dimension: extras__quantity__cached_tokens {
+    sql: ${TABLE}.extras.quantity.cached_tokens ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Quantity"
+    group_item_label: "Cached Tokens"
+    description: "Total cached prompt tokens across all replies."
+  }
+
   dimension: extras__quantity__candidates {
     sql: ${TABLE}.extras.quantity.candidates ;;
     type: number
@@ -2230,6 +2239,15 @@ view: events_stream {
     group_label: "Extras: Quantity"
     group_item_label: "Comments Count"
     description: "Number of comments in the sidebar."
+  }
+
+  dimension: extras__quantity__completion_tokens {
+    sql: ${TABLE}.extras.quantity.completion_tokens ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Quantity"
+    group_item_label: "Completion Tokens"
+    description: "Total completion tokens across all replies."
   }
 
   dimension: extras__quantity__component_summaries {
@@ -2458,10 +2476,10 @@ view: events_stream {
 * Milliseconds the menu was shown.
 * Total time of the run from start to completion, including page extraction and the model call.
 * The time from the original response request start to turn completion, including engine and prompt preparation.
+* Milliseconds spent generating the widget's files.
 * How long the attempt took, in milliseconds, including any model download.
 * Milliseconds elapsed to reach the step from its start. For end_file_download_* this is the time to download a single file; for end_download_* this is the total time to download the whole model.
-* Milliseconds from the start of the first file to the end of the last one.
-* Wall-clock milliseconds from reaching [[s..."
+* Milliseconds from the start of the first file to the end of the l..."
   }
 
   dimension: extras__quantity__duration_ms {
@@ -2832,6 +2850,7 @@ view: events_stream {
     description: "Depending on the type of event:
 * HTTP status from the search back-end, or 0 if no response arrived.
 * HTTP status from the inference back-end, or 0 if no response
+* HTTP status code from the failed request. Omitted when no response was received.
 * The HTTP status of the error response a service refused the run with, e.g. 401, 429, 500. Set only for a run that got one."
   }
 
@@ -3816,8 +3835,8 @@ view: events_stream {
     group_label: "Extras: Quantity"
     group_item_label: "Position"
     description: "Depending on the type of event:
-* The position of the tab in the recently closed tab list (starting at 1)
 * The position (0-index) of the card acted on.
+* The position of the tab in the recently closed tab list (starting at 1)
 * Position of the entry that was clicked
 * The position (0-index) of the card when it became visible.
 * The position (0-index) of the Top Sites tile. For example: 2 means the third tile in the row."
@@ -3922,6 +3941,15 @@ view: events_stream {
     group_label: "Extras: Quantity"
     group_item_label: "Promoted To Long Term"
     description: "Number of aged memories whose type changed from short term to long term. Memories deleted by decay in the same run are not counted. Absent when the run failed before ageing finished."
+  }
+
+  dimension: extras__quantity__prompt_tokens {
+    sql: ${TABLE}.extras.quantity.prompt_tokens ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Quantity"
+    group_item_label: "Prompt Tokens"
+    description: "Total prompt tokens across all replies."
   }
 
   dimension: extras__quantity__prompts {
@@ -4933,6 +4961,15 @@ view: events_stream {
     group_label: "Extras: Quantity"
     group_item_label: "Turn Number"
     description: "Current chat turn number"
+  }
+
+  dimension: extras__quantity__turns {
+    sql: ${TABLE}.extras.quantity.turns ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Quantity"
+    group_item_label: "Turns"
+    description: "Number of model replies that reported token usage."
   }
 
   dimension: extras__quantity__undecryptable {
@@ -6019,7 +6056,9 @@ view: events_stream {
     suggest_persist_for: "24 hours"
     group_label: "Extras: String"
     group_item_label: "Code"
-    description: "The nsresult or HRESULT as an unsigned hexadecimal string, e.g. 0x800705b4. Absent for the other code types, whose payload is a free-form message."
+    description: "Depending on the type of event:
+* Code of the error that ended the request. Possible values are blocked, auth, service, budget, rate_limit, capacity, network, generation, policy, unsupported, unclear, and install. Omitted when the error has no code.
+* The nsresult or HRESULT as an unsigned hexadecimal string, e.g. 0x800705b4. Absent for the other code types, whose payload is a free-form message."
   }
 
   dimension: extras__string__code_type {
@@ -6606,6 +6645,15 @@ view: events_stream {
     group_label: "Extras: String"
     group_item_label: "Effective"
     description: "The window density actually applied to the window, one of \"standard\", \"compact\" or \"touch\". This can differ from `current` when the chosen setting resolves automatically."
+  }
+
+  dimension: extras__string__effort {
+    sql: ${TABLE}.extras.string.effort ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: String"
+    group_item_label: "Effort"
+    description: "reasoning_effort from the widget-generation Remote Settings record. Empty if unset."
   }
 
   dimension: extras__string__element {
@@ -8093,8 +8141,8 @@ view: events_stream {
     group_item_label: "Method"
     description: "Depending on the type of event:
 * The method used by the source to install the add-on (included when the source can use more than one, e.g. install events with source \"about:addons\" may have \"install-from-file\" or \"url\" as method).
-* The method used by the source to install the add-on (included when the source can use more than one, e.g. install events with source \"about:addons\" may have \"install-from-file\" or \"url\" as method), one of \"amWebAPI\", \"drag-and-drop\", \"installTrigger\", \"install-from-file\", \"link\", \"management-webext-api\", \"sideload\", \"onboarding\", \"synthetic-install\", \"url\", \"product-updates\". e.g. install events with source \"about:addons\" may have \"install-from-file\" or \"drag-and-drop\" as method), one of \"amWebAPI\", \"drag-and-drop\", \"installTrigger\", \"install-from-file\", \"link\", \"management-webext-api\", \"sideload\", \"synthetic-install\", \"url\", \"product-updates\", \"manager\".
-* The method used by the source to install the add-on (included when the source can use more than one, e.g. install events ..."
+* The method used by the source to install the add-on (included when the source can use more than one, e.g. install events with source \"about:addons\" may have \"install-from-file\" or \"url\" as method), one of \"amWebAPI\", \"drag-and-drop\", \"installTrigger\", \"install-from-file\", \"link\", \"management-webext-api\", \"sideload\", \"onboarding\", \"rtamo\", \"synthetic-install\", \"url\", \"product-updates\". e.g. install events with source \"about:addons\" may have \"install-from-file\" or \"drag-and-drop\" as method), one of \"amWebAPI\", \"drag-and-drop\", \"installTrigger\", \"install-from-file\", \"link\", \"management-webext-api\", \"sideload\", \"synthetic-install\", \"url\", \"product-updates\", \"manager\".
+* The method used by the source to install the add-on (included when the source can use more than one, e.g. instal..."
   }
 
   dimension: extras__string__metric_version {
@@ -8358,6 +8406,7 @@ view: events_stream {
 * name
 * passport full name field result
 * Name of the shadowed HTML property that was accessed.
+* Name of the error that ended the request, such as WidgetGeneratorError, AbortError, or TypeError.
 * The `name` of the system (chrome privileged) alert that Firefox was launched to complete.
 * Error name (e.g. TypeError, SyntaxError, or a custom Error name)
 * name result
@@ -9217,7 +9266,8 @@ view: events_stream {
 * Remote Settings prompt configuration version, or empty if unavailable
 * Version of the generation prompt config.
 * Version of the relevant tabs prompt config.
-* Version of the classification prompt config."
+* Version of the classification prompt config.
+* Version of the Remote Settings record that supplied the prompt. Empty for the prompt bundled with Firefox."
   }
 
   dimension: extras__string__property {
@@ -9558,7 +9608,8 @@ view: events_stream {
     group_label: "Extras: String"
     group_item_label: "Results"
     description: "Depending on the type of event:
-* Comma separated list of result types in the order they were shown to the user. The `unknown` type should not occur and indicates a bug. The possible types are: `action`, `addon`, `ai_chat`, `ai_search_fallback`, `autofill_about`, `autofill_adaptive_origin`, `autofill_adaptive_url`, `autofill_origin`, `autofill_unknown`, `autofill_url`, `bookmark`, `bookmark_adaptive`, `bookmark_adaptive_serp`, `bookmark_serp`, `calc`, `clipboard`, `fxsuggest_data_sharing_opt_in`, `history`, `history_adaptive`, `history_adaptive_serp`, `history_autofill_fallback_origin`, `history_semantic`, `history_semantic_serp`, `history_serp`, `intervention_clear`, `intervention_refresh`, `intervention_unknown`, `intervention_update`, `keyword`, `merino_adm_sponsored`, `merino_amo`, `merino_market`, `merino_top_picks`, `merino_wikipedia`, `ml_yelp`, `recent_search`, `remote_tab`, `restrict_keyword_actions`, `restrict_keyword_bookmarks`, `restrict_keyword_history`, `restrict_keyword_tabs`, `rust_adm_nons..."
+* Comma separated list of result types in the order they were shown to the user. The `unknown` type should not occur and indicates a bug. The types are one of the values defined for the engagement event results property.
+* Comma separated list of result types in the order they were shown to the user. The `unknown` type should not occur and indicates a bug. The possible types are: `action`, `addon`, `ai_chat`, `ai_search_fallback`, `autofill_about`, `autofill_adaptive_origin`, `autofill_adaptive_url`, `autofill_origin`, `autofill_unknown`, `autofill_url`, `bookmark`, `bookmark_adaptive`, `bookmark_adaptive_serp`, `bookmark_serp`, `calc`, `clipboard`, `fxsuggest_data_sharing_opt_in`, `history`, `history_adaptive`, `history_adaptive_serp`, `history_autofill_fallback_origin`, `history_semantic`, `history_semantic_serp`, `history_serp`, `intervention_clear`, `intervention_refresh`, `intervention_unknown`, `intervention_update`, `keyword`, `merino_adm_sponsored`, `merino_amo`, `me..."
   }
 
   dimension: extras__string__resume_reason {
@@ -9697,8 +9748,8 @@ view: events_stream {
 * `sap` is the meaning of `search access point`. It records where the user started the search action from. The possible values are: `urlbar` , `handoff`, `urlbar_newtab`, `urlbar_addonpage`, `newtab_searchbar`, and `searchbar`.
 * `sap` is the meaning of `search access point`. It records where the user started the search action from. The possible values are: `urlbar` , `handoff`, `urlbar_newtab`, `urlbar_addonpage`, and `searchbar`.
 * `sap` is the meaning of `search access point`. It records where the user started the search action from. The possible values are: `urlbar` , `handoff`, `urlbar_newtab`, `urlbar_addonpage`, `newtab_searchbar`, `searchbar`, and `smartbar`.
-* The search access point. It records where the exposure happened. The possible values are: `urlbar`, `handoff`, `urlbar_newtab`, `urlbar_addonpage`, `newtab_searchbar`, and `searchbar`.
-* The search access point. It records where the exposure happened. The possible values are: `urlbar`, `handoff`, `urlbar_newta..."
+* `sap` is the meaning of `search access point`. It records where the user started the search action from. The possible values are: `urlbar` , `handoff`, `urlbar_newtab`, `urlbar_addonpage`, `newtab_searchbar`, `private_newtab_searchbar`, `searchbar`, and `smartbar`.
+* The search access point. It records where t..."
   }
 
   dimension: extras__string__scan {
@@ -9811,7 +9862,9 @@ view: events_stream {
     group_label: "Extras: String"
     group_item_label: "Selected Result"
     description: "Depending on the type of event:
-* The type of the result the user selected. The `unknown` type should not occur and indicates a bug. The possible types are: `action`, `addon`, `ai_chat`, `ai_search_fallback`, `autofill_about`, `autofill_adaptive_origin`, `autofill_adaptive_url`, `autofill_origin`, `autofill_unknown`, `autofill_url`, `bookmark`, `bookmark_adaptive`, `bookmark_adaptive_serp`, `bookmark_serp`, `calc`, `clipboard`, `experimental_addon`, `fxsuggest_data_sharing_opt_in`, `history`, `history_adaptive`, `history_adaptive_serp`, `history_autofill_fallback_origin`, `history_semantic`, `history_semantic_serp`, `history_serp`, `input_field`, `intervention_clear`, `intervention_refresh`, `intervention_unknown`, `intervention_update`, `keyword`, `merino_adm_sponsored`, `merino_amo`, `merino_market`, `merino_top_picks`, `merino_wikipedia`, `ml_yelp`, `recent_search`, `remote_tab`, `restrict_keyword_actions`, `restrict_keyword_bookmarks`, `restrict_keyword_history`, `restrict_keyword_tabs`, `rust_adm_nons..."
+* The type of the result the user selected. This is to be set as the selected_result value of the last engagement event.
+* The type of the result the user selected. If the last search was an engagement, it will be set to the selected_result value of the engagement event, otherwise in the case of the abandonment event, it will be set to `none`.
+* The type of the result the user selected. The `unknown` type should not occur and indicates a bug. The possible types are: `action`, `addon`, `ai_chat`, `ai_search_fallback`, `autofill_about`, `autofill_adaptive_origin`, `autofill_adaptive_url`, `autofill_origin`, `autofill_unknown`, `autofill_url`, `bookmark`, `bookmark_adaptive`, `bookmark_adaptive_serp`, `bookmark_serp`, `calc`, `clipboard`, `experimental_addon`, `fxsuggest_data_sharing_opt_in`, `history`, `history_adaptive`, `history_adaptive_serp`, `history_autofill_fallback_origin`, `history_semantic`, `history_semantic_serp`, `history_serp`, `input_field`, `intervention_clear`..."
   }
 
   dimension: extras__string__selection {
@@ -10118,9 +10171,9 @@ view: events_stream {
     group_label: "Extras: String"
     group_item_label: "Source Method"
     description: "Depending on the type of event:
-* The method used by the source to install the add-on (included when the source can use more than one, e.g. install events with source \"about:addons\" may have \"install-from-file\" or \"url\" as method), one of: \"amWebAPI\", \"drag-and-drop\", \"installTrigger\", \"install-from-file\", \"link\", \"management-webext-api\", \"sideload\", \"onboarding\", \"synthetic-install\", \"url\", \"product-updates\".
 * The method used by the source to install the add-on (included when the source can use more than one, e.g. install events with source \"about:addons\" may have \"install-from-file\" or \"url\" as method), one of: \"amWebAPI\", \"drag-and-drop\", \"installTrigger\", \"install-from-file\", \"link\", \"management-webext-api\", \"sideload\", \"onboarding\", \"rtamo\", \"synthetic-install\", \"url\", \"product-updates\".
-* The method used by the source to install the add-on (included when the source can use more than one, e.g. install events with source \"about:addons\" may have \"install-from-file\" or \"url\" as method), one of: \"amWebAP..."
+* The method used by the source to install the add-on (included when the source can use more than one, e.g. install events with source \"about:addons\" may have \"install-from-file\" or \"url\" as method), one of: \"amWebAPI\", \"drag-and-drop\", \"installTrigger\", \"install-from-file\", \"link\", \"management-webext-api\", \"sideload\", \"onboarding\", \"rtamo\", \"synthetic-install\", \"url\", \"product-updates\", \"FirefoxThemesList\".
+* The method used by the source to install the add-on (included when the source can use more than one, e.g. install events with source \"about:addons\" may have \"install-from-file\" or \"url..."
   }
 
   dimension: extras__string__sourcedetails {

@@ -3087,8 +3087,8 @@ view: events_stream {
     description: "Depending on the type of event:
 * HTTP status from the inference back-end, or 0 if no response
 * HTTP status from the search back-end, or 0 if no response arrived.
-* The HTTP status of the error response a service refused the run with, e.g. 401, 429, 500. Set only for a run that got one.
-* HTTP status code from the failed request. Omitted when no response was received."
+* HTTP status code from the failed request. Omitted when no response was received.
+* The HTTP status of the error response a service refused the run with, e.g. 401, 429, 500. Set only for a run that got one."
   }
 
   dimension: extras__quantity__identification_time {
@@ -4158,8 +4158,8 @@ view: events_stream {
     group_item_label: "Position"
     description: "Depending on the type of event:
 * Position of the entry that was clicked
-* The position of the tab in the recently closed tab list (starting at 1)
 * The position (0-index) of the card acted on.
+* The position of the tab in the recently closed tab list (starting at 1)
 * The position (0-index) of the card when it became visible.
 * The position (0-index) of the Top Sites tile. For example: 2 means the third tile in the row."
   }
@@ -6504,8 +6504,8 @@ view: events_stream {
     group_label: "Extras: String"
     group_item_label: "Code"
     description: "Depending on the type of event:
-* The nsresult or HRESULT as an unsigned hexadecimal string, e.g. 0x800705b4. Absent for the other code types, whose payload is a free-form message.
-* Code of the error that ended the request. Possible values are blocked, auth, service, budget, rate_limit, capacity, network, generation, policy, unsupported, unclear, and install. Omitted when the error has no code."
+* Code of the error that ended the request. Possible values are blocked, auth, service, budget, rate_limit, capacity, network, generation, policy, unsupported, unclear, and install. Omitted when the error has no code.
+* The nsresult or HRESULT as an unsigned hexadecimal string, e.g. 0x800705b4. Absent for the other code types, whose payload is a free-form message."
   }
 
   dimension: extras__string__code_type {
@@ -9016,9 +9016,9 @@ view: events_stream {
 * name
 * passport full name field result
 * Name of the shadowed HTML property that was accessed.
+* Name of the error that ended the request, such as WidgetGeneratorError, AbortError, or TypeError.
 * The `name` of the system (chrome privileged) alert that Firefox was launched to complete.
 * Error name (e.g. TypeError, SyntaxError, or a custom Error name)
-* Name of the error that ended the request, such as WidgetGeneratorError, AbortError, or TypeError.
 * name result
 * Name of the shadowed property that was accessed."
   }

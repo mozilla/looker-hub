@@ -1367,6 +1367,15 @@ view: events_stream {
     description: "If is running or not (true / false)"
   }
 
+  dimension: extras__string__language {
+    sql: ${TABLE}.extras.string.language ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: String"
+    group_item_label: "Language"
+    description: "The client language that was missing from the available translations if the client was disqualified for a localization reason."
+  }
+
   dimension: extras__string__last_provided_date {
     sql: ${TABLE}.extras.string.last_provided_date ;;
     type: string
