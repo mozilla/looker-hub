@@ -22077,6 +22077,18 @@ default: \"never\"
 "
   }
 
+  dimension: metrics__string__preferences_open_links_in_video_sharing {
+    sql: ${TABLE}.metrics.string.preferences_open_links_in_video_sharing ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: String"
+    group_item_label: "Preferences Open Links In Video Sharing"
+    description: "The user's preference for opening links to video sharing sites in their app.
+\"ask_before_opening\", \"always\" or \"never\".
+default: \"never\"
+"
+  }
+
   dimension: metrics__string__preferences_prefs_file_first_parse_error {
     sql: ${TABLE}.metrics.string.preferences_prefs_file_first_parse_error ;;
     type: string
@@ -22197,7 +22209,7 @@ Possible values are: share, bookmark, translate, homepage, back, summarize or no
     group_item_label: "Region Home Region"
     description: "Records the detected home region of the user. This is the general region of the user's machine.
 If a machine moves location, there is a minimum 2-week delay before this will be updated.
-See the [Region documentation](https://firefox-source-docs.mozilla.org/toolkit/modules/toolkit_modules/Region.html) for more information about updates.
+See the [Region documentation](https://source.firefox.dev/docs/toolkit/modules/toolkit_modules/Region.html) for more information about updates.
 "
   }
 

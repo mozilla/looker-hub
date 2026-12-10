@@ -344,7 +344,7 @@ If the version detection fails, this metric gets set to 0.
     group_item_label: "Newtab Content Country"
     description: "Records the detected home region of the user. This is the general region of the user's machine.
 If a machine moves location, there is a minimum 2-week delay before this will be updated.
-See the [Region documentation](https://firefox-source-docs.mozilla.org/toolkit/modules/toolkit_modules/Region.html) for more information about updates.
+See the [Region documentation](https://source.firefox.dev/docs/toolkit/modules/toolkit_modules/Region.html) for more information about updates.
 "
   }
 

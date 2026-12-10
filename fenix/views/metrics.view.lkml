@@ -3471,6 +3471,26 @@ default: \"never\"
 "
   }
 
+  dimension: metrics__string__preferences_open_links_in_video_sharing {
+    label: "Preferences: Open Links In Video Sharing"
+    hidden: no
+    sql: ${TABLE}.metrics.string.preferences_open_links_in_video_sharing ;;
+    type: string
+    group_label: "Preferences"
+    group_item_label: "Open Links In Video Sharing"
+
+    link: {
+      label: "Glean Dictionary reference for Preferences: Open Links In Video Sharing"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/preferences_open_links_in_video_sharing"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "The user's preference for opening links to video sharing sites in their app.
+\"ask_before_opening\", \"always\" or \"never\".
+default: \"never\"
+"
+  }
+
   dimension: metrics__boolean__preferences_private_search_suggestions {
     label: "Preferences: Private Search Suggestions"
     hidden: yes
