@@ -121,7 +121,7 @@ Resolution is about 5 seconds, so expect a cluster just under that from tabs tha
       icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
     }
 
-    description: "The application's locale as of when newtab's TelemetryFeed was init. Comes from `Services.local.appLocaleAsBCP47`. Looks like `en-US`.
+    description: "The application's locale as of when newtab's TelemetryFeed was init. Comes from `Services.local.appLocale`. Looks like `en-US`.
 "
   }
 

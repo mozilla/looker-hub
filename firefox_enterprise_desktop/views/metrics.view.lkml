@@ -1116,6 +1116,24 @@ bar, broken down by the originating action.
 "
   }
 
+  dimension: metrics__labeled_counter__browser_engagement_navigation_private_newtab_searchbar {
+    label: "Browser Engagement Navigation: Private Newtab Searchbar"
+    hidden: yes
+    sql: ${TABLE}.metrics.labeled_counter.browser_engagement_navigation_private_newtab_searchbar ;;
+    group_label: "Browser Engagement Navigation"
+    group_item_label: "Private Newtab Searchbar"
+
+    link: {
+      label: "Glean Dictionary reference for Browser Engagement Navigation: Private Newtab Searchbar"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_enterprise_desktop/metrics/browser_engagement_navigation_private_newtab_searchbar"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "The count of URI loads triggered from the about:privatebrowsing
+search bar, broken down by the originating action.
+"
+  }
+
   dimension: metrics__labeled_counter__browser_engagement_navigation_searchbar {
     label: "Browser Engagement Navigation: Searchbar"
     hidden: yes
@@ -12977,7 +12995,7 @@ This metric was generated to correspond to the Legacy Telemetry exponential hist
       icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
     }
 
-    description: "A count of the granted storage access. ('StorageGranted' = There was a storage access granted, 'StorageAccessAPI' = the storage access was granted by the storage access API, 'OpenerAfterUserInteraction' = the storage access was granted due to the heuristic 'OpenerAfterUserInteraction', 'Opener' = the storage access was granted due to the heuristic 'Opener', 'Redirect' = the storage access was granted due to the heuristic 'Redirect', 'RedirectTracker' = the storage access was granted due to the heuristic 'RedirectTracker'.) Note, StorageGranted is used as a baseline measurement, which should be the sum of all other measurements. We also duplicate all data reported into a corresponding *_CT label where the grant is given to a known classified tracker.
+    description: "A count of the granted storage access. ('StorageGranted' = There was a storage access granted, 'StorageAccessAPI' = the storage access was granted by the storage access API, 'OpenerAfterUserInteraction' = the storage access was granted due to the heuristic 'OpenerAfterUserInteraction', 'Opener' = retired with the window.open heuristic, no longer recorded, 'Redirect' = the storage access was granted due to the heuristic 'Redirect', 'RedirectTracker' = retired with the tracker redirect heuristic, no longer recorded.) Note, StorageGranted is used as a baseline measurement, which should be the sum of all other measurements. We also duplicate all data reported into a corresponding *_CT label where the grant is given to a known classified tracker.
 This metric was generated to correspond to the Legacy Telemetry categorical histogram STORAGE_ACCESS_GRANTED_COUNT.
 "
   }
@@ -31674,7 +31692,7 @@ Other codes are reserved for finer-grained error codes later.
 
     description: "Records the detected home region of the user. This is the general region of the user's machine.
 If a machine moves location, there is a minimum 2-week delay before this will be updated.
-See the [Region documentation](https://firefox-source-docs.mozilla.org/toolkit/modules/toolkit_modules/Region.html) for more information about updates.
+See the [Region documentation](https://source.firefox.dev/docs/toolkit/modules/toolkit_modules/Region.html) for more information about updates.
 "
   }
 
@@ -32421,6 +32439,23 @@ This metric was generated to correspond to the Legacy Telemetry enumerated histo
 "
   }
 
+  dimension: metrics__labeled_counter__security_clickfix_clipboard_write {
+    label: "Security: Clickfix Clipboard Write"
+    hidden: yes
+    sql: ${TABLE}.metrics.labeled_counter.security_clickfix_clipboard_write ;;
+    group_label: "Security"
+    group_item_label: "Clickfix Clipboard Write"
+
+    link: {
+      label: "Glean Dictionary reference for Security: Clickfix Clipboard Write"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_enterprise_desktop/metrics/security_clickfix_clipboard_write"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "Counts web content writing text to the system clipboard that starts with a command commonly used in ClickFix attacks, labeled by the matching command. Leading whitespace is ignored, matching is ASCII case-insensitive, and the command must be followed by the end of the text or a character other than an ASCII letter, digit or underscore (so \"echoes\" does not count as echo). Writes are counted from navigator.clipboard.write(), navigator.clipboard.writeText(), document.execCommand(\"copy\"/\"cut\") called by content, and copy/cut events whose clipboardData was replaced by the page.
+"
+  }
+
   dimension: metrics__labeled_counter__security_client_auth_cert_usage {
     label: "Security: Client Auth Cert Usage"
     hidden: yes
@@ -32965,6 +33000,24 @@ This metric was generated to correspond to the Legacy Telemetry exponential hist
 
     description: "SPDY: SYN Frame Header Size
 This metric was generated to correspond to the Legacy Telemetry exponential histogram SPDY_SYN_SIZE.
+"
+  }
+
+  dimension: metrics__labeled_counter__speculation_rules_prefetch_limited {
+    label: "Speculation Rules: Prefetch Limited"
+    hidden: yes
+    sql: ${TABLE}.metrics.labeled_counter.speculation_rules_prefetch_limited ;;
+    group_label: "Speculation Rules"
+    group_item_label: "Prefetch Limited"
+
+    link: {
+      label: "Glean Dictionary reference for Speculation Rules: Prefetch Limited"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_enterprise_desktop/metrics/speculation_rules_prefetch_limited"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "Speculation Rules prefetch records affected by a per-document prefetch limit, counted once per record and limit. A record can be counted under more than one label, for instance when it is queued and later rejected.
+immediate_budget_full: an immediate record was not fetched, because the document already had as many immediate prefetches, in flight or completed and not expired, as allowed. non_immediate_evicted: a completed non-immediate record was discarded to make room for a newer one. inflight_queued: a record had to wait, because the document already had as many prefetches in flight as allowed. total_bytes_exceeded: a record was not fetched, or its fetch was cancelled, because the document's prefetches had received as much data as allowed.
 "
   }
 
@@ -49016,6 +49069,47 @@ view: metrics__metrics__labeled_counter__browser_engagement_navigation_newtab_se
 
 view: metrics__metrics__labeled_counter__browser_engagement_navigation_newtab_searchbar {
   label: "Browser Engagement Navigation: Newtab Searchbar"
+
+  dimension: document_id {
+    type: string
+    sql: ${metrics.document_id} ;;
+    hidden: yes
+  }
+
+  dimension: document_label_id {
+    type: string
+    sql: ${metrics.document_id}-${label} ;;
+    primary_key: yes
+    hidden: yes
+  }
+
+  dimension: value {
+    type: number
+    sql: ${TABLE}.value ;;
+    hidden: yes
+  }
+
+  dimension: label {
+    type: string
+    sql: ${TABLE}.key ;;
+    hidden: no
+  }
+
+  measure: count {
+    type: sum
+    sql: ${value} ;;
+    hidden: no
+  }
+
+  measure: client_count {
+    type: count_distinct
+    sql: case when ${value} > 0 then ${metrics.client_info__client_id} end ;;
+    hidden: no
+  }
+}
+
+view: metrics__metrics__labeled_counter__browser_engagement_navigation_private_newtab_searchbar {
+  label: "Browser Engagement Navigation: Private Newtab Searchbar"
 
   dimension: document_id {
     type: string
@@ -66767,6 +66861,47 @@ view: metrics__metrics__labeled_counter__searchbar_selected_result_method {
   }
 }
 
+view: metrics__metrics__labeled_counter__security_clickfix_clipboard_write {
+  label: "Security: Clickfix Clipboard Write"
+
+  dimension: document_id {
+    type: string
+    sql: ${metrics.document_id} ;;
+    hidden: yes
+  }
+
+  dimension: document_label_id {
+    type: string
+    sql: ${metrics.document_id}-${label} ;;
+    primary_key: yes
+    hidden: yes
+  }
+
+  dimension: value {
+    type: number
+    sql: ${TABLE}.value ;;
+    hidden: yes
+  }
+
+  dimension: label {
+    type: string
+    sql: ${TABLE}.key ;;
+    hidden: no
+  }
+
+  measure: count {
+    type: sum
+    sql: ${value} ;;
+    hidden: no
+  }
+
+  measure: client_count {
+    type: count_distinct
+    sql: case when ${value} > 0 then ${metrics.client_info__client_id} end ;;
+    hidden: no
+  }
+}
+
 view: metrics__metrics__labeled_counter__security_client_auth_cert_usage {
   label: "Security: Client Auth Cert Usage"
 
@@ -67384,6 +67519,47 @@ view: metrics__metrics__labeled_counter__sidebar_search {
 
 view: metrics__metrics__labeled_counter__smart_window_bookmarkbar {
   label: "Smart Window: Bookmarkbar"
+
+  dimension: document_id {
+    type: string
+    sql: ${metrics.document_id} ;;
+    hidden: yes
+  }
+
+  dimension: document_label_id {
+    type: string
+    sql: ${metrics.document_id}-${label} ;;
+    primary_key: yes
+    hidden: yes
+  }
+
+  dimension: value {
+    type: number
+    sql: ${TABLE}.value ;;
+    hidden: yes
+  }
+
+  dimension: label {
+    type: string
+    sql: ${TABLE}.key ;;
+    hidden: no
+  }
+
+  measure: count {
+    type: sum
+    sql: ${value} ;;
+    hidden: no
+  }
+
+  measure: client_count {
+    type: count_distinct
+    sql: case when ${value} > 0 then ${metrics.client_info__client_id} end ;;
+    hidden: no
+  }
+}
+
+view: metrics__metrics__labeled_counter__speculation_rules_prefetch_limited {
+  label: "Speculation Rules: Prefetch Limited"
 
   dimension: document_id {
     type: string

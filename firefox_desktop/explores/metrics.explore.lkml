@@ -2658,6 +2658,11 @@ explore: metrics {
     sql: LEFT JOIN UNNEST(${metrics.metrics__labeled_counter__searchbar_selected_result_method}) AS metrics__metrics__labeled_counter__searchbar_selected_result_method ON ${metrics.document_id} = ${metrics__metrics__labeled_counter__searchbar_selected_result_method.document_id} ;;
   }
 
+  join: metrics__metrics__labeled_counter__security_clickfix_clipboard_write {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${metrics.metrics__labeled_counter__security_clickfix_clipboard_write}) AS metrics__metrics__labeled_counter__security_clickfix_clipboard_write ON ${metrics.document_id} = ${metrics__metrics__labeled_counter__security_clickfix_clipboard_write.document_id} ;;
+  }
+
   join: metrics__metrics__labeled_counter__security_client_auth_cert_usage {
     relationship: one_to_many
     sql: LEFT JOIN UNNEST(${metrics.metrics__labeled_counter__security_client_auth_cert_usage}) AS metrics__metrics__labeled_counter__security_client_auth_cert_usage ON ${metrics.document_id} = ${metrics__metrics__labeled_counter__security_client_auth_cert_usage.document_id} ;;
@@ -2736,6 +2741,11 @@ explore: metrics {
   join: metrics__metrics__labeled_counter__smart_window_bookmarkbar {
     relationship: one_to_many
     sql: LEFT JOIN UNNEST(${metrics.metrics__labeled_counter__smart_window_bookmarkbar}) AS metrics__metrics__labeled_counter__smart_window_bookmarkbar ON ${metrics.document_id} = ${metrics__metrics__labeled_counter__smart_window_bookmarkbar.document_id} ;;
+  }
+
+  join: metrics__metrics__labeled_counter__speculation_rules_prefetch_limited {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${metrics.metrics__labeled_counter__speculation_rules_prefetch_limited}) AS metrics__metrics__labeled_counter__speculation_rules_prefetch_limited ON ${metrics.document_id} = ${metrics__metrics__labeled_counter__speculation_rules_prefetch_limited.document_id} ;;
   }
 
   join: metrics__metrics__labeled_counter__splitview_uri_count {

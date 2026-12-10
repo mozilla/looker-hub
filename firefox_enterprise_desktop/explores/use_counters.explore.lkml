@@ -10,7 +10,7 @@ include: "/looker-hub/firefox_enterprise_desktop/datagroups/use_counters_last_up
 explore: use_counters {
   sql_always_where: ${use_counters.submission_date} >= '2010-01-01' ;;
   view_label: " Use_Counters"
-  description: "Explore for the use_counters ping. Collects counts of uses of web platform features. See [Use Counters Documentation](https://firefox-source-docs.mozilla.org/dom/use-counters.html) for more information."
+  description: "Explore for the use_counters ping. Collects counts of uses of web platform features. See [Use Counters Documentation](https://source.firefox.dev/docs/dom/use-counters.html) for more information."
   view_name: use_counters
 
   join: use_counters__metrics__labeled_counter__glean_error_invalid_label {

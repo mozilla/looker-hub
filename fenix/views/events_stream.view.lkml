@@ -3277,8 +3277,8 @@ view: events_stream {
     description: "Depending on the type of event:
 * Authentication provider in the store when the event was recorded. One of \"unknown\", \"fxa\", \"gpi\".
 * Authentication provider in the store when the failure was recorded. One of \"unknown\", \"fxa\", \"gpi\".
-* Authentication provider in the store when the action was recorded. One of \"unknown\", \"fxa\", \"gpi\".
-* Authentication provider in the store when the error happened. One of \"unknown\", \"fxa\", \"gpi\"."
+* Authentication provider in the store when the error happened. One of \"unknown\", \"fxa\", \"gpi\".
+* Authentication provider in the store when the action was recorded. One of \"unknown\", \"fxa\", \"gpi\"."
   }
 
   dimension: extras__string__auth_type {
@@ -4238,11 +4238,12 @@ view: events_stream {
     description: "Depending on the type of event:
 * The surface from which the user started the flow. Possible values: Homepage, Browser.
 * How was the toolbox opened? CommandLine, ContextMenu, HamburgerMenu, KeyShortcut, SessionRestore, SystemMenu or SlowScript
+* Where the pairing link was opened from: `intent` when it was opened from outside the app (for example, from the system camera), or `url_bar_qr_scanner` when it was scanned with the QR code scanner in the URL bar.
 * The `FenixFxAEntryPoint` the scanner was opened from: `onboarding-pairing` from the onboarding pairing sync card, otherwise the entrypoint of the sign in screen (for example `settings-menu` or `newuser-onboarding`).
 * The surface from which the user started the flow. Possible values: \"onboarding\", \"settings\".
 * The surface from which the user started the flow. Possible values: Homepage, Browser, Settings.
 * The surface from which the user entered the VPN settings page. Possible values: Settings, Menu, Trust Panel.
-* How was the toolbox opened? CommandLine, ContextMenu, HamburgerMenu, KeyShortcut, SessionRestore or SystemMenu"
+* How was the toolbox opened? CommandLi..."
   }
 
   dimension: extras__string__error {
@@ -5259,7 +5260,8 @@ view: events_stream {
 * The BCP 47 language tag of the page.
 * The BCP 47 language the page is read in.
 * The BCP 47 language the page was read in, as in content_ready.
-* The BCP 47 language of the page."
+* The BCP 47 language of the page.
+* The client language that was missing from the available translations if the client was disqualified for a localization reason."
   }
 
   dimension: extras__string__language_source {

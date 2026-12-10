@@ -10,8 +10,8 @@
   preferred_viewer: dashboards-next
 
   elements:
-  - title: Search Count
-    name: Search Count_mean
+  - title: Qualified Cumulative Days Of Use
+    name: Qualified Cumulative Days Of Use_mean
     note_state: expanded
     note_display: above
     note_text: Mean
@@ -26,7 +26,7 @@
       scout_chatbot_rollout.branch
     ]
     filters:
-      scout_chatbot_rollout.metric: 'search_count'
+      scout_chatbot_rollout.metric: 'qualified_cumulative_days_of_use'
       scout_chatbot_rollout.statistic: mean
     row: 0
     col: 0
@@ -44,45 +44,8 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: Memory Total
-    name: Memory Total_percentile
-    note_state: expanded
-    note_display: above
-    note_text: Percentile
-    explore: scout_chatbot_rollout
-    type: "ci-line-chart"
-    fields: [
-      scout_chatbot_rollout.submission_date,
-      scout_chatbot_rollout.branch,
-      scout_chatbot_rollout.upper,
-      scout_chatbot_rollout.lower,
-      scout_chatbot_rollout.point
-    ]
-    pivots: [
-      scout_chatbot_rollout.branch
-    ]
-    filters:
-      scout_chatbot_rollout.metric: 'memory_total'
-      scout_chatbot_rollout.statistic: percentile
-    row: 0
-    col: 12
-    width: 12
-    height: 8
-    field_x: scout_chatbot_rollout.submission_date
-    field_y: scout_chatbot_rollout.point
-    log_scale: false
-    ci_lower: scout_chatbot_rollout.lower
-    ci_upper: scout_chatbot_rollout.upper
-    show_grid: true
-    listen:
-      Date: scout_chatbot_rollout.submission_date
-      Percentile: scout_chatbot_rollout.parameter
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Ad Clicks
-    name: Ad Clicks_mean
+  - title: Retained
+    name: Retained_mean
     note_state: expanded
     note_display: above
     note_text: Mean
@@ -97,7 +60,41 @@
       scout_chatbot_rollout.branch
     ]
     filters:
-      scout_chatbot_rollout.metric: 'ad_clicks'
+      scout_chatbot_rollout.metric: 'retained'
+      scout_chatbot_rollout.statistic: mean
+    row: 0
+    col: 12
+    width: 12
+    height: 8
+    field_x: scout_chatbot_rollout.submission_date
+    field_y: scout_chatbot_rollout.point
+    log_scale: false
+    ci_lower: scout_chatbot_rollout.lower
+    ci_upper: scout_chatbot_rollout.upper
+    show_grid: true
+    listen:
+      Date: scout_chatbot_rollout.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Days Of Use
+    name: Days Of Use_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: scout_chatbot_rollout
+    type: looker_line
+    fields: [
+      scout_chatbot_rollout.submission_date,
+      scout_chatbot_rollout.branch,
+      scout_chatbot_rollout.point
+    ]
+    pivots: [
+      scout_chatbot_rollout.branch
+    ]
+    filters:
+      scout_chatbot_rollout.metric: 'days_of_use'
       scout_chatbot_rollout.statistic: mean
     row: 10
     col: 0
@@ -149,8 +146,8 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: Active Hours
-    name: Active Hours_mean
+  - title: Search Count
+    name: Search Count_mean
     note_state: expanded
     note_display: above
     note_text: Mean
@@ -165,7 +162,7 @@
       scout_chatbot_rollout.branch
     ]
     filters:
-      scout_chatbot_rollout.metric: 'active_hours'
+      scout_chatbot_rollout.metric: 'search_count'
       scout_chatbot_rollout.statistic: mean
     row: 20
     col: 0
@@ -183,8 +180,8 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: Retained
-    name: Retained_mean
+  - title: Ad Clicks
+    name: Ad Clicks_mean
     note_state: expanded
     note_display: above
     note_text: Mean
@@ -199,7 +196,7 @@
       scout_chatbot_rollout.branch
     ]
     filters:
-      scout_chatbot_rollout.metric: 'retained'
+      scout_chatbot_rollout.metric: 'ad_clicks'
       scout_chatbot_rollout.statistic: mean
     row: 20
     col: 12
@@ -217,24 +214,26 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: Qualified Cumulative Days Of Use
-    name: Qualified Cumulative Days Of Use_mean
+  - title: Memory Total
+    name: Memory Total_percentile
     note_state: expanded
     note_display: above
-    note_text: Mean
+    note_text: Percentile
     explore: scout_chatbot_rollout
-    type: looker_line
+    type: "ci-line-chart"
     fields: [
       scout_chatbot_rollout.submission_date,
       scout_chatbot_rollout.branch,
+      scout_chatbot_rollout.upper,
+      scout_chatbot_rollout.lower,
       scout_chatbot_rollout.point
     ]
     pivots: [
       scout_chatbot_rollout.branch
     ]
     filters:
-      scout_chatbot_rollout.metric: 'qualified_cumulative_days_of_use'
-      scout_chatbot_rollout.statistic: mean
+      scout_chatbot_rollout.metric: 'memory_total'
+      scout_chatbot_rollout.statistic: percentile
     row: 30
     col: 0
     width: 12
@@ -247,12 +246,13 @@
     show_grid: true
     listen:
       Date: scout_chatbot_rollout.submission_date
+      Percentile: scout_chatbot_rollout.parameter
       
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: Days Of Use
-    name: Days Of Use_mean
+  - title: Active Hours
+    name: Active Hours_mean
     note_state: expanded
     note_display: above
     note_text: Mean
@@ -267,7 +267,7 @@
       scout_chatbot_rollout.branch
     ]
     filters:
-      scout_chatbot_rollout.metric: 'days_of_use'
+      scout_chatbot_rollout.metric: 'active_hours'
       scout_chatbot_rollout.statistic: mean
     row: 30
     col: 12
