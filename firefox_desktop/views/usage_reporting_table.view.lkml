@@ -484,6 +484,14 @@ If the version detection fails, this metric gets set to `Unknown`.
 "
   }
 
+  dimension: metrics__string__usage_windows_backup_error {
+    sql: ${TABLE}.metrics.string.usage_windows_backup_error ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: String"
+    group_item_label: "Usage Windows Backup Error"
+  }
+
   dimension: metrics__string_list__glean_ping_uploader_capabilities {
     sql: ${TABLE}.metrics.string_list.glean_ping_uploader_capabilities ;;
     hidden: yes

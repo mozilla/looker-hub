@@ -3042,6 +3042,15 @@ view: events_stream_table {
 * \"save\" when the card is saved or updated, \"save_new\" when an existing card is saved as a new payment method, \"not_now\" (new_card) or \"no_thanks\" (existing_card) when the Dismiss button is ..."
   }
 
+  dimension: extras__string__action_name {
+    sql: ${TABLE}.extras.string.action_name ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: String"
+    group_item_label: "Action Name"
+    description: "The name of the action of the message that was performed, as determined by the app, e.g. `primary_button`."
+  }
+
   dimension: extras__string__action_source {
     sql: ${TABLE}.extras.string.action_source ;;
     type: string
@@ -5667,8 +5676,8 @@ view: events_stream_table {
     group_label: "Extras: String"
     group_item_label: "Module"
     description: "Depending on the type of event:
-* The URI of the module the failing consumer is registered from, e.g. \"moz-src:///browser/components/downloads/DownloadsCommon.sys.mjs\". \"other\" for a URI outside moz-src://, resource:// and chrome://, which an entry registered at runtime can pick freely.
-* The URI of the module the failing consumer is registered from, e.g. \"moz-src:///browser/components/downloads/DownloadsCommon.sys.mjs\". \"other\" for a URI outside moz-src://, resource:// and chrome://, or one containing whitespace, which an entry registered at runtime can pick freely."
+* The URI of the module the failing consumer is registered from, e.g. \"moz-src:///browser/components/downloads/DownloadsCommon.sys.mjs\". \"other\" for a URI outside moz-src://, resource:// and chrome://, or one containing whitespace, which an entry registered at runtime can pick freely.
+* The URI of the module the failing consumer is registered from, e.g. \"moz-src:///browser/components/downloads/DownloadsCommon.sys.mjs\". \"other\" for a URI outside moz-src://, resource:// and chrome://, which an entry registered at runtime can pick freely."
   }
 
   dimension: extras__string__more_items {
