@@ -764,7 +764,7 @@ name.
     suggest_persist_for: "24 hours"
     group_label: "Metrics: String"
     group_item_label: "Messaging System Locale"
-    description: "The locale as supplied to the messaging system by `Services.locale.appLocaleAsBCP47`.
+    description: "The locale as supplied to the messaging system by `Services.locale.appLocale`.
 "
   }
 

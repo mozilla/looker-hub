@@ -234,6 +234,7 @@ view: usage_reporting_table {
     group_label: "Metrics: Boolean"
     group_item_label: "Usage Windows Backup Enabled"
     description: "Tracks if Windows Backup is enabled and configured to back up applications.
+False when the state cannot be detected, see `usage.windows_backup_error`.
 "
   }
 
@@ -490,6 +491,12 @@ If the version detection fails, this metric gets set to `Unknown`.
     suggest_persist_for: "24 hours"
     group_label: "Metrics: String"
     group_item_label: "Usage Windows Backup Error"
+    description: "Why the Windows Backup state could not be detected. Only set when
+detection fails. One of `key-missing` (the AppListBackup registry key
+does not exist), `value-missing` (the IsBackupEnabledAndMSAAttached
+value does not exist) or `read-failed` (reading the registry failed
+or the value is not a number).
+"
   }
 
   dimension: metrics__string_list__glean_ping_uploader_capabilities {
