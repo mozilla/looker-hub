@@ -5788,7 +5788,9 @@ view: events_stream_table {
     suggest_persist_for: "24 hours"
     group_label: "Extras: String"
     group_item_label: "Card State"
-    description: "The card the open came from: \"choose\" for the first open, \"complete\" for a later open from the finished card."
+    description: "Depending on the type of event:
+* The card the open came from: \"choose\" for the first open, \"complete\" for a later open from the finished card.
+* The card the open came from: \"choose\" for the first open, \"complete\" for a later open from the finished card, or \"notification\" for the infobar, which has no chat_id."
   }
 
   dimension: extras__string__category {
@@ -6325,8 +6327,8 @@ view: events_stream_table {
     group_label: "Extras: String"
     group_item_label: "Current"
     description: "Depending on the type of event:
-* Current provider id.
-* The window density the user has chosen, one of \"automatic\", \"standard\", \"standard_and_touch_for_tablet_mode\", \"compact\" or \"touch\". \"automatic\" is only possible when the Nova redesign is enabled."
+* The window density the user has chosen, one of \"automatic\", \"standard\", \"standard_and_touch_for_tablet_mode\", \"compact\" or \"touch\". \"automatic\" is only possible when the Nova redesign is enabled.
+* Current provider id."
   }
 
   dimension: extras__string__current_intent {
@@ -7838,7 +7840,9 @@ view: events_stream_table {
     suggest_persist_for: "24 hours"
     group_label: "Extras: String"
     group_item_label: "Item"
-    description: "Which entry was clicked, e.g., settings."
+    description: "Depending on the type of event:
+* The menu item picked. One of share_feedback or about.
+* Which entry was clicked, e.g., settings."
   }
 
   dimension: extras__string__judge_model {
@@ -9116,8 +9120,8 @@ view: events_stream_table {
     group_label: "Extras: String"
     group_item_label: "Previous"
     description: "Depending on the type of event:
-* Previous provider id.
-* The value `current` had before this event. Only recorded when the event was caused by the user changing the setting, so it is absent on the startup event and when only `effective` changed."
+* The value `current` had before this event. Only recorded when the event was caused by the user changing the setting, so it is absent on the startup event and when only `effective` changed.
+* Previous provider id."
   }
 
   dimension: extras__string__previousState {
