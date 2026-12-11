@@ -78368,6 +78368,33 @@ view: metrics__metrics__dual_labeled_counter__tls_key_exchange_algorithm__value 
   }
 }
 
+view: metrics__metrics__dual_labeled_counter__tls_signature_scheme {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    hidden: yes
+  }
+}
+
+view: metrics__metrics__dual_labeled_counter__tls_signature_scheme__value {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    type: number
+    suggest_persist_for: "24 hours"
+  }
+}
+
 view: metrics__metrics__dual_labeled_counter__urlclassifier_complete_timeout {
   dimension: key {
     sql: ${TABLE}.key ;;

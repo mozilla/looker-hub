@@ -586,9 +586,9 @@ view: events_stream {
 * Whether the monitor is enabled.
 * Whether the monitor is enabled (the spec's status).
 * New/current state is enabled.
-* Chatbot was already enabled.
 * New/current state is enabled
 * True if IP Protection was turned on.
+* Chatbot was already enabled.
 * Whether the tracker count was enabled by this toggle.
 * Whether the action was turned on or off.
 * Boolean indicating if that type of memory was enabled or disabled
@@ -10716,9 +10716,7 @@ view: events_stream {
     suggest_persist_for: "24 hours"
     group_label: "Extras: String"
     group_item_label: "Sidebar"
-    description: "Depending on the type of event:
-* Sidebar is currently open.
-* Sidebar id currently open."
+    description: "Sidebar is currently open."
   }
 
   dimension: extras__string__signature {
