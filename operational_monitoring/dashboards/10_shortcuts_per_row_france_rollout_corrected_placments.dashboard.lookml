@@ -10,40 +10,6 @@
   preferred_viewer: dashboards-next
 
   elements:
-  - title: Qualified Cumulative Days Of Use
-    name: Qualified Cumulative Days Of Use_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: 10_shortcuts_per_row_france_rollout_corrected_placments
-    type: looker_line
-    fields: [
-      10_shortcuts_per_row_france_rollout_corrected_placments.submission_date,
-      10_shortcuts_per_row_france_rollout_corrected_placments.branch,
-      10_shortcuts_per_row_france_rollout_corrected_placments.point
-    ]
-    pivots: [
-      10_shortcuts_per_row_france_rollout_corrected_placments.branch
-    ]
-    filters:
-      10_shortcuts_per_row_france_rollout_corrected_placments.metric: 'qualified_cumulative_days_of_use'
-      10_shortcuts_per_row_france_rollout_corrected_placments.statistic: mean
-    row: 0
-    col: 0
-    width: 12
-    height: 8
-    field_x: 10_shortcuts_per_row_france_rollout_corrected_placments.submission_date
-    field_y: 10_shortcuts_per_row_france_rollout_corrected_placments.point
-    log_scale: false
-    ci_lower: 10_shortcuts_per_row_france_rollout_corrected_placments.lower
-    ci_upper: 10_shortcuts_per_row_france_rollout_corrected_placments.upper
-    show_grid: true
-    listen:
-      Date: 10_shortcuts_per_row_france_rollout_corrected_placments.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
   - title: Retained
     name: Retained_mean
     note_state: expanded
@@ -63,6 +29,40 @@
       10_shortcuts_per_row_france_rollout_corrected_placments.metric: 'retained'
       10_shortcuts_per_row_france_rollout_corrected_placments.statistic: mean
     row: 0
+    col: 0
+    width: 12
+    height: 8
+    field_x: 10_shortcuts_per_row_france_rollout_corrected_placments.submission_date
+    field_y: 10_shortcuts_per_row_france_rollout_corrected_placments.point
+    log_scale: false
+    ci_lower: 10_shortcuts_per_row_france_rollout_corrected_placments.lower
+    ci_upper: 10_shortcuts_per_row_france_rollout_corrected_placments.upper
+    show_grid: true
+    listen:
+      Date: 10_shortcuts_per_row_france_rollout_corrected_placments.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Ad Clicks
+    name: Ad Clicks_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: 10_shortcuts_per_row_france_rollout_corrected_placments
+    type: looker_line
+    fields: [
+      10_shortcuts_per_row_france_rollout_corrected_placments.submission_date,
+      10_shortcuts_per_row_france_rollout_corrected_placments.branch,
+      10_shortcuts_per_row_france_rollout_corrected_placments.point
+    ]
+    pivots: [
+      10_shortcuts_per_row_france_rollout_corrected_placments.branch
+    ]
+    filters:
+      10_shortcuts_per_row_france_rollout_corrected_placments.metric: 'ad_clicks'
+      10_shortcuts_per_row_france_rollout_corrected_placments.statistic: mean
+    row: 0
     col: 12
     width: 12
     height: 8
@@ -78,8 +78,8 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: Days Of Use
-    name: Days Of Use_mean
+  - title: Search Count
+    name: Search Count_mean
     note_state: expanded
     note_display: above
     note_text: Mean
@@ -94,7 +94,7 @@
       10_shortcuts_per_row_france_rollout_corrected_placments.branch
     ]
     filters:
-      10_shortcuts_per_row_france_rollout_corrected_placments.metric: 'days_of_use'
+      10_shortcuts_per_row_france_rollout_corrected_placments.metric: 'search_count'
       10_shortcuts_per_row_france_rollout_corrected_placments.statistic: mean
     row: 10
     col: 0
@@ -146,8 +146,8 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: Search Count
-    name: Search Count_mean
+  - title: Qualified Cumulative Days Of Use
+    name: Qualified Cumulative Days Of Use_mean
     note_state: expanded
     note_display: above
     note_text: Mean
@@ -162,7 +162,7 @@
       10_shortcuts_per_row_france_rollout_corrected_placments.branch
     ]
     filters:
-      10_shortcuts_per_row_france_rollout_corrected_placments.metric: 'search_count'
+      10_shortcuts_per_row_france_rollout_corrected_placments.metric: 'qualified_cumulative_days_of_use'
       10_shortcuts_per_row_france_rollout_corrected_placments.statistic: mean
     row: 20
     col: 0
@@ -180,8 +180,8 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: Ad Clicks
-    name: Ad Clicks_mean
+  - title: Days Of Use
+    name: Days Of Use_mean
     note_state: expanded
     note_display: above
     note_text: Mean
@@ -196,10 +196,44 @@
       10_shortcuts_per_row_france_rollout_corrected_placments.branch
     ]
     filters:
-      10_shortcuts_per_row_france_rollout_corrected_placments.metric: 'ad_clicks'
+      10_shortcuts_per_row_france_rollout_corrected_placments.metric: 'days_of_use'
       10_shortcuts_per_row_france_rollout_corrected_placments.statistic: mean
     row: 20
     col: 12
+    width: 12
+    height: 8
+    field_x: 10_shortcuts_per_row_france_rollout_corrected_placments.submission_date
+    field_y: 10_shortcuts_per_row_france_rollout_corrected_placments.point
+    log_scale: false
+    ci_lower: 10_shortcuts_per_row_france_rollout_corrected_placments.lower
+    ci_upper: 10_shortcuts_per_row_france_rollout_corrected_placments.upper
+    show_grid: true
+    listen:
+      Date: 10_shortcuts_per_row_france_rollout_corrected_placments.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Active Hours
+    name: Active Hours_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: 10_shortcuts_per_row_france_rollout_corrected_placments
+    type: looker_line
+    fields: [
+      10_shortcuts_per_row_france_rollout_corrected_placments.submission_date,
+      10_shortcuts_per_row_france_rollout_corrected_placments.branch,
+      10_shortcuts_per_row_france_rollout_corrected_placments.point
+    ]
+    pivots: [
+      10_shortcuts_per_row_france_rollout_corrected_placments.branch
+    ]
+    filters:
+      10_shortcuts_per_row_france_rollout_corrected_placments.metric: 'active_hours'
+      10_shortcuts_per_row_france_rollout_corrected_placments.statistic: mean
+    row: 30
+    col: 0
     width: 12
     height: 8
     field_x: 10_shortcuts_per_row_france_rollout_corrected_placments.submission_date
@@ -235,41 +269,6 @@
       10_shortcuts_per_row_france_rollout_corrected_placments.metric: 'memory_total'
       10_shortcuts_per_row_france_rollout_corrected_placments.statistic: percentile
     row: 30
-    col: 0
-    width: 12
-    height: 8
-    field_x: 10_shortcuts_per_row_france_rollout_corrected_placments.submission_date
-    field_y: 10_shortcuts_per_row_france_rollout_corrected_placments.point
-    log_scale: false
-    ci_lower: 10_shortcuts_per_row_france_rollout_corrected_placments.lower
-    ci_upper: 10_shortcuts_per_row_france_rollout_corrected_placments.upper
-    show_grid: true
-    listen:
-      Date: 10_shortcuts_per_row_france_rollout_corrected_placments.submission_date
-      Percentile: 10_shortcuts_per_row_france_rollout_corrected_placments.parameter
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Active Hours
-    name: Active Hours_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: 10_shortcuts_per_row_france_rollout_corrected_placments
-    type: looker_line
-    fields: [
-      10_shortcuts_per_row_france_rollout_corrected_placments.submission_date,
-      10_shortcuts_per_row_france_rollout_corrected_placments.branch,
-      10_shortcuts_per_row_france_rollout_corrected_placments.point
-    ]
-    pivots: [
-      10_shortcuts_per_row_france_rollout_corrected_placments.branch
-    ]
-    filters:
-      10_shortcuts_per_row_france_rollout_corrected_placments.metric: 'active_hours'
-      10_shortcuts_per_row_france_rollout_corrected_placments.statistic: mean
-    row: 30
     col: 12
     width: 12
     height: 8
@@ -281,6 +280,7 @@
     show_grid: true
     listen:
       Date: 10_shortcuts_per_row_france_rollout_corrected_placments.submission_date
+      Percentile: 10_shortcuts_per_row_france_rollout_corrected_placments.parameter
       
     enabled: "#3FE1B0"
     disabled: "#0060E0"

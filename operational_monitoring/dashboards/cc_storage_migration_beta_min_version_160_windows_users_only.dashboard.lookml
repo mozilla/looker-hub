@@ -10,40 +10,6 @@
   preferred_viewer: dashboards-next
 
   elements:
-  - title: Qualified Cumulative Days Of Use
-    name: Qualified Cumulative Days Of Use_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: cc_storage_migration_beta_min_version_160_windows_users_only
-    type: looker_line
-    fields: [
-      cc_storage_migration_beta_min_version_160_windows_users_only.submission_date,
-      cc_storage_migration_beta_min_version_160_windows_users_only.branch,
-      cc_storage_migration_beta_min_version_160_windows_users_only.point
-    ]
-    pivots: [
-      cc_storage_migration_beta_min_version_160_windows_users_only.branch
-    ]
-    filters:
-      cc_storage_migration_beta_min_version_160_windows_users_only.metric: 'qualified_cumulative_days_of_use'
-      cc_storage_migration_beta_min_version_160_windows_users_only.statistic: mean
-    row: 0
-    col: 0
-    width: 12
-    height: 8
-    field_x: cc_storage_migration_beta_min_version_160_windows_users_only.submission_date
-    field_y: cc_storage_migration_beta_min_version_160_windows_users_only.point
-    log_scale: false
-    ci_lower: cc_storage_migration_beta_min_version_160_windows_users_only.lower
-    ci_upper: cc_storage_migration_beta_min_version_160_windows_users_only.upper
-    show_grid: true
-    listen:
-      Date: cc_storage_migration_beta_min_version_160_windows_users_only.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
   - title: Retained
     name: Retained_mean
     note_state: expanded
@@ -63,6 +29,40 @@
       cc_storage_migration_beta_min_version_160_windows_users_only.metric: 'retained'
       cc_storage_migration_beta_min_version_160_windows_users_only.statistic: mean
     row: 0
+    col: 0
+    width: 12
+    height: 8
+    field_x: cc_storage_migration_beta_min_version_160_windows_users_only.submission_date
+    field_y: cc_storage_migration_beta_min_version_160_windows_users_only.point
+    log_scale: false
+    ci_lower: cc_storage_migration_beta_min_version_160_windows_users_only.lower
+    ci_upper: cc_storage_migration_beta_min_version_160_windows_users_only.upper
+    show_grid: true
+    listen:
+      Date: cc_storage_migration_beta_min_version_160_windows_users_only.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Ad Clicks
+    name: Ad Clicks_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: cc_storage_migration_beta_min_version_160_windows_users_only
+    type: looker_line
+    fields: [
+      cc_storage_migration_beta_min_version_160_windows_users_only.submission_date,
+      cc_storage_migration_beta_min_version_160_windows_users_only.branch,
+      cc_storage_migration_beta_min_version_160_windows_users_only.point
+    ]
+    pivots: [
+      cc_storage_migration_beta_min_version_160_windows_users_only.branch
+    ]
+    filters:
+      cc_storage_migration_beta_min_version_160_windows_users_only.metric: 'ad_clicks'
+      cc_storage_migration_beta_min_version_160_windows_users_only.statistic: mean
+    row: 0
     col: 12
     width: 12
     height: 8
@@ -78,8 +78,8 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: Days Of Use
-    name: Days Of Use_mean
+  - title: Search Count
+    name: Search Count_mean
     note_state: expanded
     note_display: above
     note_text: Mean
@@ -94,7 +94,7 @@
       cc_storage_migration_beta_min_version_160_windows_users_only.branch
     ]
     filters:
-      cc_storage_migration_beta_min_version_160_windows_users_only.metric: 'days_of_use'
+      cc_storage_migration_beta_min_version_160_windows_users_only.metric: 'search_count'
       cc_storage_migration_beta_min_version_160_windows_users_only.statistic: mean
     row: 10
     col: 0
@@ -146,8 +146,8 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: Search Count
-    name: Search Count_mean
+  - title: Qualified Cumulative Days Of Use
+    name: Qualified Cumulative Days Of Use_mean
     note_state: expanded
     note_display: above
     note_text: Mean
@@ -162,7 +162,7 @@
       cc_storage_migration_beta_min_version_160_windows_users_only.branch
     ]
     filters:
-      cc_storage_migration_beta_min_version_160_windows_users_only.metric: 'search_count'
+      cc_storage_migration_beta_min_version_160_windows_users_only.metric: 'qualified_cumulative_days_of_use'
       cc_storage_migration_beta_min_version_160_windows_users_only.statistic: mean
     row: 20
     col: 0
@@ -180,8 +180,8 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: Ad Clicks
-    name: Ad Clicks_mean
+  - title: Days Of Use
+    name: Days Of Use_mean
     note_state: expanded
     note_display: above
     note_text: Mean
@@ -196,10 +196,44 @@
       cc_storage_migration_beta_min_version_160_windows_users_only.branch
     ]
     filters:
-      cc_storage_migration_beta_min_version_160_windows_users_only.metric: 'ad_clicks'
+      cc_storage_migration_beta_min_version_160_windows_users_only.metric: 'days_of_use'
       cc_storage_migration_beta_min_version_160_windows_users_only.statistic: mean
     row: 20
     col: 12
+    width: 12
+    height: 8
+    field_x: cc_storage_migration_beta_min_version_160_windows_users_only.submission_date
+    field_y: cc_storage_migration_beta_min_version_160_windows_users_only.point
+    log_scale: false
+    ci_lower: cc_storage_migration_beta_min_version_160_windows_users_only.lower
+    ci_upper: cc_storage_migration_beta_min_version_160_windows_users_only.upper
+    show_grid: true
+    listen:
+      Date: cc_storage_migration_beta_min_version_160_windows_users_only.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Active Hours
+    name: Active Hours_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: cc_storage_migration_beta_min_version_160_windows_users_only
+    type: looker_line
+    fields: [
+      cc_storage_migration_beta_min_version_160_windows_users_only.submission_date,
+      cc_storage_migration_beta_min_version_160_windows_users_only.branch,
+      cc_storage_migration_beta_min_version_160_windows_users_only.point
+    ]
+    pivots: [
+      cc_storage_migration_beta_min_version_160_windows_users_only.branch
+    ]
+    filters:
+      cc_storage_migration_beta_min_version_160_windows_users_only.metric: 'active_hours'
+      cc_storage_migration_beta_min_version_160_windows_users_only.statistic: mean
+    row: 30
+    col: 0
     width: 12
     height: 8
     field_x: cc_storage_migration_beta_min_version_160_windows_users_only.submission_date
@@ -235,41 +269,6 @@
       cc_storage_migration_beta_min_version_160_windows_users_only.metric: 'memory_total'
       cc_storage_migration_beta_min_version_160_windows_users_only.statistic: percentile
     row: 30
-    col: 0
-    width: 12
-    height: 8
-    field_x: cc_storage_migration_beta_min_version_160_windows_users_only.submission_date
-    field_y: cc_storage_migration_beta_min_version_160_windows_users_only.point
-    log_scale: false
-    ci_lower: cc_storage_migration_beta_min_version_160_windows_users_only.lower
-    ci_upper: cc_storage_migration_beta_min_version_160_windows_users_only.upper
-    show_grid: true
-    listen:
-      Date: cc_storage_migration_beta_min_version_160_windows_users_only.submission_date
-      Percentile: cc_storage_migration_beta_min_version_160_windows_users_only.parameter
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Active Hours
-    name: Active Hours_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: cc_storage_migration_beta_min_version_160_windows_users_only
-    type: looker_line
-    fields: [
-      cc_storage_migration_beta_min_version_160_windows_users_only.submission_date,
-      cc_storage_migration_beta_min_version_160_windows_users_only.branch,
-      cc_storage_migration_beta_min_version_160_windows_users_only.point
-    ]
-    pivots: [
-      cc_storage_migration_beta_min_version_160_windows_users_only.branch
-    ]
-    filters:
-      cc_storage_migration_beta_min_version_160_windows_users_only.metric: 'active_hours'
-      cc_storage_migration_beta_min_version_160_windows_users_only.statistic: mean
-    row: 30
     col: 12
     width: 12
     height: 8
@@ -281,6 +280,7 @@
     show_grid: true
     listen:
       Date: cc_storage_migration_beta_min_version_160_windows_users_only.submission_date
+      Percentile: cc_storage_migration_beta_min_version_160_windows_users_only.parameter
       
     enabled: "#3FE1B0"
     disabled: "#0060E0"

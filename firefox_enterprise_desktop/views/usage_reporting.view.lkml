@@ -302,6 +302,29 @@ not shared with other telemetry data.
     }
 
     description: "Tracks if Windows Backup is enabled and configured to back up applications.
+False when the state cannot be detected, see `usage.windows_backup_error`.
+"
+  }
+
+  dimension: metrics__string__usage_windows_backup_error {
+    label: "Usage: Windows Backup Error"
+    hidden: no
+    sql: ${TABLE}.metrics.string.usage_windows_backup_error ;;
+    type: string
+    group_label: "Usage"
+    group_item_label: "Windows Backup Error"
+
+    link: {
+      label: "Glean Dictionary reference for Usage: Windows Backup Error"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_enterprise_desktop/metrics/usage_windows_backup_error"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "Why the Windows Backup state could not be detected. Only set when
+detection fails. One of `key-missing` (the AppListBackup registry key
+does not exist), `value-missing` (the IsBackupEnabledAndMSAAttached
+value does not exist) or `read-failed` (reading the registry failed
+or the value is not a number).
 "
   }
 

@@ -897,7 +897,7 @@ This metric is only attached to a ping if it already contains other data.
     suggest_persist_for: "24 hours"
     group_label: "Metrics: UUID"
     group_item_label: "Messaging System Browser Session ID"
-    description: "The Legacy Telemetry browser \"session id\". Identifies a specific period from application start to shutdown. See [the \"main\" ping docs](https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/data/main-ping.html) for details.
+    description: "The Legacy Telemetry browser \"session id\". Identifies a specific period from application start to shutdown. See [the \"main\" ping docs](https://source.firefox.dev/docs/toolkit/components/telemetry/data/main-ping.html) for details.
 "
   }
 
