@@ -1,0 +1,19 @@
+
+# *Do not manually modify this file*
+#
+# This file has been generated via https://github.com/mozilla/lookml-generator
+# You can extend this view in the looker-spoke-default project (https://github.com/mozilla/looker-spoke-default)
+
+include: "/looker-hub/operational_monitoring/views/form_autofill_market_expansion.view.lkml"
+include: "/looker-hub/operational_monitoring/datagroups/form_autofill_market_expansion_last_updated.datagroup.lkml"
+
+explore: form_autofill_market_expansion {
+  always_filter: {
+    filters: [
+      branch: "enabled, disabled",
+    ]
+  }
+
+  hidden: yes
+  persist_with: form_autofill_market_expansion_last_updated
+}

@@ -13249,6 +13249,13 @@ Initially this metric also recorded the \"success\" category, but due to the hig
     description: "Key Exchange Algorithm for TLS handshake"
   }
 
+  dimension: metrics__dual_labeled_counter__tls_signature_scheme {
+    sql: ${TABLE}.metrics.dual_labeled_counter.tls_signature_scheme ;;
+    hidden: yes
+    description: "Signature scheme used to authenticate full TLS handshakes over TCP and full QUIC handshakes.
+"
+  }
+
   dimension: metrics__dual_labeled_counter__urlclassifier_complete_timeout {
     sql: ${TABLE}.metrics.dual_labeled_counter.urlclassifier_complete_timeout ;;
     hidden: yes
@@ -60613,6 +60620,33 @@ view: metrics_table__metrics__dual_labeled_counter__tls_key_exchange_algorithm {
 }
 
 view: metrics_table__metrics__dual_labeled_counter__tls_key_exchange_algorithm__value {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    type: number
+    suggest_persist_for: "24 hours"
+  }
+}
+
+view: metrics_table__metrics__dual_labeled_counter__tls_signature_scheme {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    hidden: yes
+  }
+}
+
+view: metrics_table__metrics__dual_labeled_counter__tls_signature_scheme__value {
   dimension: key {
     sql: ${TABLE}.key ;;
     type: string

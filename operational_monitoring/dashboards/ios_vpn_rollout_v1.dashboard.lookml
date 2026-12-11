@@ -10,40 +10,6 @@
   preferred_viewer: dashboards-next
 
   elements:
-  - title: Days Of Use
-    name: Days Of Use_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: ios_vpn_rollout_v1
-    type: looker_line
-    fields: [
-      ios_vpn_rollout_v1.submission_date,
-      ios_vpn_rollout_v1.branch,
-      ios_vpn_rollout_v1.point
-    ]
-    pivots: [
-      ios_vpn_rollout_v1.branch
-    ]
-    filters:
-      ios_vpn_rollout_v1.metric: 'days_of_use'
-      ios_vpn_rollout_v1.statistic: mean
-    row: 0
-    col: 0
-    width: 12
-    height: 8
-    field_x: ios_vpn_rollout_v1.submission_date
-    field_y: ios_vpn_rollout_v1.point
-    log_scale: false
-    ci_lower: ios_vpn_rollout_v1.lower
-    ci_upper: ios_vpn_rollout_v1.upper
-    show_grid: true
-    listen:
-      Date: ios_vpn_rollout_v1.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
   - title: Retained
     name: Retained_mean
     note_state: expanded
@@ -61,6 +27,40 @@
     ]
     filters:
       ios_vpn_rollout_v1.metric: 'retained'
+      ios_vpn_rollout_v1.statistic: mean
+    row: 0
+    col: 0
+    width: 12
+    height: 8
+    field_x: ios_vpn_rollout_v1.submission_date
+    field_y: ios_vpn_rollout_v1.point
+    log_scale: false
+    ci_lower: ios_vpn_rollout_v1.lower
+    ci_upper: ios_vpn_rollout_v1.upper
+    show_grid: true
+    listen:
+      Date: ios_vpn_rollout_v1.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Ad Clicks
+    name: Ad Clicks_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: ios_vpn_rollout_v1
+    type: looker_line
+    fields: [
+      ios_vpn_rollout_v1.submission_date,
+      ios_vpn_rollout_v1.branch,
+      ios_vpn_rollout_v1.point
+    ]
+    pivots: [
+      ios_vpn_rollout_v1.branch
+    ]
+    filters:
+      ios_vpn_rollout_v1.metric: 'ad_clicks'
       ios_vpn_rollout_v1.statistic: mean
     row: 0
     col: 12
@@ -112,8 +112,8 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: Ad Clicks
-    name: Ad Clicks_mean
+  - title: Days Of Use
+    name: Days Of Use_mean
     note_state: expanded
     note_display: above
     note_text: Mean
@@ -128,7 +128,7 @@
       ios_vpn_rollout_v1.branch
     ]
     filters:
-      ios_vpn_rollout_v1.metric: 'ad_clicks'
+      ios_vpn_rollout_v1.metric: 'days_of_use'
       ios_vpn_rollout_v1.statistic: mean
     row: 10
     col: 12

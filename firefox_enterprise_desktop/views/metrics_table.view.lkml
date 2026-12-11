@@ -9946,6 +9946,8 @@ This metric was generated to correspond to the Legacy Telemetry categorical hist
   dimension: metrics__dual_labeled_counter__tls_signature_scheme {
     sql: ${TABLE}.metrics.dual_labeled_counter.tls_signature_scheme ;;
     hidden: yes
+    description: "Signature scheme used to authenticate full TLS handshakes over TCP and full QUIC handshakes.
+"
   }
 
   dimension: metrics__dual_labeled_counter__urlclassifier_complete_timeout {
@@ -9987,7 +9989,7 @@ When true, the feature enhancement is blocked.
   dimension: metrics__labeled_boolean__browser_ui_mirror_for_toolbar_widgets {
     sql: ${TABLE}.metrics.labeled_boolean.browser_ui_mirror_for_toolbar_widgets ;;
     hidden: yes
-    description: "The widgets in the toolbars. See https://firefox-source-docs.mozilla.org/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.toolbar_widgets.
+    description: "The widgets in the toolbars. See https://source.firefox.dev/docs/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.toolbar_widgets.
 "
   }
 
@@ -10602,7 +10604,7 @@ This metric was generated to correspond to the Legacy Telemetry categorical hist
     hidden: yes
     description: "Records clicks of adverts on SERP pages where the search was started
 from about:home. The key format is ‘<provider>:<tagged|organic>’. See
-https://firefox-source-docs.mozilla.org/browser/search/telemetry.html#browser-search-content
+https://source.firefox.dev/docs/browser/search/telemetry.html#browser-search-content
 This metric was generated to correspond to the Legacy Telemetry
 scalar browser.search.adclicks.about_home.
 "
@@ -10613,7 +10615,7 @@ scalar browser.search.adclicks.about_home.
     hidden: yes
     description: "Records clicks of adverts on SERP pages where the search was started
 from about:newtab. The key format is ‘<provider>:<tagged|organic>’
-See https://firefox-source-docs.mozilla.org/browser/search/telemetry.html#browser-search-content
+See https://source.firefox.dev/docs/browser/search/telemetry.html#browser-search-content
 This metric was generated to correspond to the Legacy Telemetry
 scalar browser.search.adclicks.about_newtab.
 "
@@ -10625,7 +10627,7 @@ scalar browser.search.adclicks.about_newtab.
     description: "Records clicks of adverts on SERP pages where the search was started
 from the context menu. The key format is
 ‘<provider>:<tagged|organic>’. See
-https://firefox-source-docs.mozilla.org/browser/search/telemetry.html#browser-search-content
+https://source.firefox.dev/docs/browser/search/telemetry.html#browser-search-content
 This metric was generated to correspond to the Legacy Telemetry
 scalar browser.search.adclicks.contextmenu.
 "
@@ -10646,7 +10648,7 @@ started from the context menu. The key format is the same as for the
     description: "Records clicks of adverts on SERP pages where the search was loaded
 by reloading the page. The key format is
 ‘<provider>:<tagged|organic>’
-See https://firefox-source-docs.mozilla.org/browser/search/telemetry.html#browser-search-content
+See https://source.firefox.dev/docs/browser/search/telemetry.html#browser-search-content
 This metric was generated to correspond to the Legacy Telemetry
 scalar browser.search.adclicks.reload.
 "
@@ -10657,7 +10659,7 @@ scalar browser.search.adclicks.reload.
     hidden: yes
     description: "Records clicks of adverts on SERP pages where the search was started
 from the search bar. The key format is ‘<provider>:<tagged|organic>’
-See https://firefox-source-docs.mozilla.org/browser/search/telemetry.html#browser-search-content
+See https://source.firefox.dev/docs/browser/search/telemetry.html#browser-search-content
 This metric was generated to correspond to the Legacy Telemetry
 scalar browser.search.adclicks.searchbar.
 "
@@ -10683,7 +10685,7 @@ scalar browser.search.adclicks.searchbar.
     description: "Records clicks of adverts on SERP pages where the search was started
 from the system, e.g. command line. The key format is
 ‘<provider>:<tagged|organic>’
-See https://firefox-source-docs.mozilla.org/browser/search/telemetry.html#browser-search-content
+See https://source.firefox.dev/docs/browser/search/telemetry.html#browser-search-content
 This metric was generated to correspond to the Legacy Telemetry
 scalar browser.search.adclicks.system.
 "
@@ -10695,7 +10697,7 @@ scalar browser.search.adclicks.system.
     description: "Records clicks of adverts on SERP pages where the search was loaded
 from the tab history. The key format is
 ‘<provider>:<tagged|organic>’
-See https://firefox-source-docs.mozilla.org/browser/search/telemetry.html#browser-search-content
+See https://source.firefox.dev/docs/browser/search/telemetry.html#browser-search-content
 This metric was generated to correspond to the Legacy Telemetry
 scalar browser.search.adclicks.tabhistory.
 "
@@ -10707,7 +10709,7 @@ scalar browser.search.adclicks.tabhistory.
     description: "Records clicks of adverts on SERP pages where the search was started
 from a place not categorized by the other scalars. The key format is
 ‘<provider>:<tagged|organic>’
-See https://firefox-source-docs.mozilla.org/browser/search/telemetry.html#browser-search-content
+See https://source.firefox.dev/docs/browser/search/telemetry.html#browser-search-content
 This metric was generated to correspond to the Legacy Telemetry
 scalar browser.search.adclicks.unknown.
 "
@@ -10718,7 +10720,7 @@ scalar browser.search.adclicks.unknown.
     hidden: yes
     description: "Records clicks of adverts on SERP pages where the search was started
 from the urlbar. The key format is ‘<provider>:<tagged|organic>’. See
-https://firefox-source-docs.mozilla.org/browser/search/telemetry.html#browser-search-content
+https://source.firefox.dev/docs/browser/search/telemetry.html#browser-search-content
 This metric was generated to correspond to the Legacy Telemetry
 scalar browser.search.adclicks.urlbar.
 "
@@ -10740,7 +10742,7 @@ scalar browser.search.adclicks.urlbar_handoff.
     description: "Records clicks of adverts on SERP pages where the search was started
 from the urlbar after the search term was shown in the urlbar. The
 key format is ‘<provider>:<tagged|organic>’
-See https://firefox-source-docs.mozilla.org/browser/search/telemetry.html#browser-search-content
+See https://source.firefox.dev/docs/browser/search/telemetry.html#browser-search-content
 This metric was generated to correspond to the Legacy Telemetry
 scalar browser.search.adclicks.urlbar_persisted.
 "
@@ -10752,7 +10754,7 @@ scalar browser.search.adclicks.urlbar_persisted.
     description: "Records clicks of adverts on SERP pages where the search was started
 from the urlbar in search mode. The key format is
 ‘<provider>:<tagged|organic>’
-See https://firefox-source-docs.mozilla.org/browser/search/telemetry.html#browser-search-content
+See https://source.firefox.dev/docs/browser/search/telemetry.html#browser-search-content
 This metric was generated to correspond to the Legacy Telemetry
 scalar browser.search.adclicks.urlbar_searchmode.
 "
@@ -10763,7 +10765,7 @@ scalar browser.search.adclicks.urlbar_searchmode.
     hidden: yes
     description: "Records clicks of adverts on SERP pages where the search was started
 from a webextension. The key format is ‘<provider>:<tagged|organic>’
-See https://firefox-source-docs.mozilla.org/browser/search/telemetry.html#browser-search-content
+See https://source.firefox.dev/docs/browser/search/telemetry.html#browser-search-content
 This metric was generated to correspond to the Legacy Telemetry
 scalar browser.search.adclicks.webextension.
 "
@@ -10775,7 +10777,7 @@ scalar browser.search.adclicks.webextension.
     description: "Records counts for in-content searches where the search was most
 likely started from the about:home. The key format is
 <provider>:[tagged|tagged-follow-on|organic]:[code|other|none]
-See https://firefox-source-docs.mozilla.org/browser/search/telemetry.html#browser-search-content
+See https://source.firefox.dev/docs/browser/search/telemetry.html#browser-search-content
 This metric was generated to correspond to the Legacy Telemetry
 scalar browser.search.content.about_home.
 "
@@ -10787,7 +10789,7 @@ scalar browser.search.content.about_home.
     description: "Records counts for in-content searches where the search was most
 likely started from the about:newtab. The key format is
 <provider>:[tagged|tagged-follow-on|organic]:[code|other|none]
-See https://firefox-source-docs.mozilla.org/browser/search/telemetry.html#browser-search-content
+See https://source.firefox.dev/docs/browser/search/telemetry.html#browser-search-content
 This metric was generated to correspond to the Legacy Telemetry
 scalar browser.search.content.about_newtab.
 "
@@ -10799,7 +10801,7 @@ scalar browser.search.content.about_newtab.
     description: "Records counts for in-content searches where the search was most
 likely started from the context menu. The key format is
 <provider>:[tagged|tagged-follow-on|organic]:[code|other|none]
-See https://firefox-source-docs.mozilla.org/browser/search/telemetry.html#browser-search-content
+See https://source.firefox.dev/docs/browser/search/telemetry.html#browser-search-content
 This metric was generated to correspond to the Legacy Telemetry
 scalar browser.search.content.contextmenu.
 "
@@ -10820,7 +10822,7 @@ the `contextmenu` labeled counter.
     description: "Records counts for in-content searches where the search was loaded
 by reloading the page. The key format is
 <provider>:[tagged|tagged-follow-on|organic]:[code|other|none]
-See https://firefox-source-docs.mozilla.org/browser/search/telemetry.html#browser-search-content
+See https://source.firefox.dev/docs/browser/search/telemetry.html#browser-search-content
 This metric was generated to correspond to the Legacy Telemetry
 scalar browser.search.content.reload.
 "
@@ -10832,7 +10834,7 @@ scalar browser.search.content.reload.
     description: "Records counts for in-content searches where the search was most
 likely started from the search bar. The key format is
 <provider>:[tagged|tagged-follow-on|organic]:[code|other|none]
-See https://firefox-source-docs.mozilla.org/browser/search/telemetry.html#browser-search-content
+See https://source.firefox.dev/docs/browser/search/telemetry.html#browser-search-content
 This metric was generated to correspond to the Legacy Telemetry
 scalar browser.search.content.searchbar.
 "
@@ -10858,7 +10860,7 @@ scalar browser.search.content.searchbar.
     description: "Records counts for in-content searches where the search was most
 likely started from the system, e.g. command line. The key format is
 <provider>:[tagged|tagged-follow-on|organic]:[code|other|none]
-See https://firefox-source-docs.mozilla.org/browser/search/telemetry.html#browser-search-content
+See https://source.firefox.dev/docs/browser/search/telemetry.html#browser-search-content
 This metric was generated to correspond to the Legacy Telemetry
 scalar browser.search.content.system.
 "
@@ -10870,7 +10872,7 @@ scalar browser.search.content.system.
     description: "Records counts for in-content searches where the search was loaded
 from the tab history. The key format is
 <provider>:[tagged|tagged-follow-on|organic]:[code|other|none]
-See https://firefox-source-docs.mozilla.org/browser/search/telemetry.html#browser-search-content
+See https://source.firefox.dev/docs/browser/search/telemetry.html#browser-search-content
 This metric was generated to correspond to the Legacy Telemetry
 scalar browser.search.content.tabhistory.
 "
@@ -10883,7 +10885,7 @@ scalar browser.search.content.tabhistory.
 from a place that could not be determined or not categorized by the
 other scalars. The key format is
 <provider>:[tagged|tagged-follow-on|organic]:[code|other|none]
-See https://firefox-source-docs.mozilla.org/browser/search/telemetry.html#browser-search-content
+See https://source.firefox.dev/docs/browser/search/telemetry.html#browser-search-content
 This metric was generated to correspond to the Legacy Telemetry
 scalar browser.search.content.unknown.
 "
@@ -10895,7 +10897,7 @@ scalar browser.search.content.unknown.
     description: "Records counts for in-content searches where the search was most
 likely started from the urlbar. The key format is
 <provider>:[tagged|tagged-follow-on|organic]:[code|other|none]
-See https://firefox-source-docs.mozilla.org/browser/search/telemetry.html#browser-search-content
+See https://source.firefox.dev/docs/browser/search/telemetry.html#browser-search-content
 This metric was generated to correspond to the Legacy Telemetry
 scalar browser.search.content.urlbar.
 "
@@ -10918,7 +10920,7 @@ scalar browser.search.content.urlbar_handoff.
 likely started from the urlbar after the search term was shown in
 the urlbar. The key format is
 <provider>:[tagged|tagged-follow-on|organic]:[code|other|none]
-See https://firefox-source-docs.mozilla.org/browser/search/telemetry.html#browser-search-content
+See https://source.firefox.dev/docs/browser/search/telemetry.html#browser-search-content
 This metric was generated to correspond to the Legacy Telemetry
 scalar browser.search.content.urlbar_persisted.
 "
@@ -10930,7 +10932,7 @@ scalar browser.search.content.urlbar_persisted.
     description: "Records counts for in-content searches where the search was most
 likely started from the urlbar in search mode. The key format is
 <provider>:[tagged|tagged-follow-on|organic]:[code|other|none]
-See https://firefox-source-docs.mozilla.org/browser/search/telemetry.html#browser-search-content
+See https://source.firefox.dev/docs/browser/search/telemetry.html#browser-search-content
 This metric was generated to correspond to the Legacy Telemetry
 scalar browser.search.content.urlbar_searchmode.
 "
@@ -10942,7 +10944,7 @@ scalar browser.search.content.urlbar_searchmode.
     description: "Records counts for in-content searches where the search was most
 likely started from a webextension. The key format is
 <provider>:[tagged|tagged-follow-on|organic]:[code|other|none]
-See https://firefox-source-docs.mozilla.org/browser/search/telemetry.html#browser-search-content
+See https://source.firefox.dev/docs/browser/search/telemetry.html#browser-search-content
 This metric was generated to correspond to the Legacy Telemetry
 scalar browser.search.content.webextension.
 "
@@ -10954,7 +10956,7 @@ scalar browser.search.content.webextension.
     description: "Records counts of SERP pages with adverts displayed where the search
 was started from about:home. The key format is
 ‘<provider>:<tagged|organic>’
-See https://firefox-source-docs.mozilla.org/browser/search/telemetry.html#browser-search-content
+See https://source.firefox.dev/docs/browser/search/telemetry.html#browser-search-content
 This metric was generated to correspond to the Legacy Telemetry
 scalar browser.search.withads.about_home.
 "
@@ -10966,7 +10968,7 @@ scalar browser.search.withads.about_home.
     description: "Records counts of SERP pages with adverts displayed where the search
 was started from about:newtab. The key format is
 ‘<provider>:<tagged|organic>’
-See https://firefox-source-docs.mozilla.org/browser/search/telemetry.html#browser-search-content
+See https://source.firefox.dev/docs/browser/search/telemetry.html#browser-search-content
 This metric was generated to correspond to the Legacy Telemetry
 scalar browser.search.withads.about_newtab.
 "
@@ -10978,7 +10980,7 @@ scalar browser.search.withads.about_newtab.
     description: "Records counts of SERP pages with adverts displayed where the search
 was started from the context menu. The key format is
 ‘<provider>:<tagged|organic>’
-See https://firefox-source-docs.mozilla.org/browser/search/telemetry.html#browser-search-content
+See https://source.firefox.dev/docs/browser/search/telemetry.html#browser-search-content
 This metric was generated to correspond to the Legacy Telemetry
 scalar browser.search.withads.contextmenu.
 "
@@ -10999,7 +11001,7 @@ as for the `contextmenu` labeled counter.
     description: "Records counts of SERP pages with adverts displayed where the search
 was loaded by reloading the page. The key format is
 ‘<provider>:<tagged|organic>’
-See https://firefox-source-docs.mozilla.org/browser/search/telemetry.html#browser-search-content
+See https://source.firefox.dev/docs/browser/search/telemetry.html#browser-search-content
 This metric was generated to correspond to the Legacy Telemetry
 scalar browser.search.withads.reload.
 "
@@ -11011,7 +11013,7 @@ scalar browser.search.withads.reload.
     description: "Records counts of SERP pages with adverts displayed where the search
 was started from the search bar. The key format is
 ‘<provider>:<tagged|organic>’
-See https://firefox-source-docs.mozilla.org/browser/search/telemetry.html#browser-search-content
+See https://source.firefox.dev/docs/browser/search/telemetry.html#browser-search-content
 This metric was generated to correspond to the Legacy Telemetry
 scalar browser.search.withads.searchbar.
 "
@@ -11037,7 +11039,7 @@ scalar browser.search.withads.searchbar.
     description: "Records counts of SERP pages with adverts displayed where the search
 was started from the system, e.g. command line. The key format is
 ‘<provider>:<tagged|organic>’.
-See https://firefox-source-docs.mozilla.org/browser/search/telemetry.html#browser-search-content
+See https://source.firefox.dev/docs/browser/search/telemetry.html#browser-search-content
 This metric was generated to correspond to the Legacy Telemetry
 scalar browser.search.withads.system.
 "
@@ -11049,7 +11051,7 @@ scalar browser.search.withads.system.
     description: "Records counts of SERP pages with adverts displayed where the search
 was loaded from the tab history. The key format is
 ‘<provider>:<tagged|organic>’
-See https://firefox-source-docs.mozilla.org/browser/search/telemetry.html#browser-search-content
+See https://source.firefox.dev/docs/browser/search/telemetry.html#browser-search-content
 This metric was generated to correspond to the Legacy Telemetry
 scalar browser.search.withads.tabhistory.
 "
@@ -11061,7 +11063,7 @@ scalar browser.search.withads.tabhistory.
     description: "Records counts of SERP pages with adverts displayed where the search
 was started from a place not categorized by the other scalars. The
 key format is ‘<provider>:<tagged|organic>’. See
-https://firefox-source-docs.mozilla.org/browser/search/telemetry.html#browser-search-content
+https://source.firefox.dev/docs/browser/search/telemetry.html#browser-search-content
 This metric was generated to correspond to the Legacy Telemetry
 scalar browser.search.withads.unknown.
 "
@@ -11073,7 +11075,7 @@ scalar browser.search.withads.unknown.
     description: "Records counts of SERP pages with adverts displayed where the search
 was started from the urlbar. The key format is
 ‘<provider>:<tagged|organic>’
-See https://firefox-source-docs.mozilla.org/browser/search/telemetry.html#browser-search-content
+See https://source.firefox.dev/docs/browser/search/telemetry.html#browser-search-content
 This metric was generated to correspond to the Legacy Telemetry
 scalar browser.search.withads.urlbar.
 "
@@ -11095,7 +11097,7 @@ scalar browser.search.withads.urlbar_handoff.
     description: "Records counts of SERP pages with adverts displayed where the search
 was started from the urlbar after the search term was shown in the
 urlbar. The key format is ‘<provider>:<tagged|organic>’
-See https://firefox-source-docs.mozilla.org/browser/search/telemetry.html#browser-search-content
+See https://source.firefox.dev/docs/browser/search/telemetry.html#browser-search-content
 This metric was generated to correspond to the Legacy Telemetry
 scalar browser.search.withads.urlbar_persisted.
 "
@@ -11107,7 +11109,7 @@ scalar browser.search.withads.urlbar_persisted.
     description: "Records counts of SERP pages with adverts displayed where the search
 was started from the urlbar in search mode. The key format is
 ‘<provider>:<tagged|organic>’
-See https://firefox-source-docs.mozilla.org/browser/search/telemetry.html#browser-search-content
+See https://source.firefox.dev/docs/browser/search/telemetry.html#browser-search-content
 This metric was generated to correspond to the Legacy Telemetry
 scalar browser.search.withads.urlbar_searchmode.
 "
@@ -11119,7 +11121,7 @@ scalar browser.search.withads.urlbar_searchmode.
     description: "Records counts of SERP pages with adverts displayed where the search
 was started from a webextension. The key format is
 ‘<provider>:<tagged|organic>’. See
-https://firefox-source-docs.mozilla.org/browser/search/telemetry.html#browser-search-content
+https://source.firefox.dev/docs/browser/search/telemetry.html#browser-search-content
 This metric was generated to correspond to the Legacy Telemetry
 scalar browser.search.withads.webextension.
 "
@@ -11182,7 +11184,7 @@ This metric was generated to correspond to the Legacy Telemetry categorical hist
   dimension: metrics__labeled_counter__browser_ui_customized_widgets {
     sql: ${TABLE}.metrics.labeled_counter.browser_ui_customized_widgets ;;
     hidden: yes
-    description: "Records when widgets are added, removed or moved in the UI. See https://firefox-source-docs.mozilla.org/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.customized_widgets.
+    description: "Records when widgets are added, removed or moved in the UI. See https://source.firefox.dev/docs/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.customized_widgets.
 "
   }
 
@@ -11196,21 +11198,21 @@ This metric was generated to correspond to the Legacy Telemetry categorical hist
   dimension: metrics__labeled_counter__browser_ui_interaction_app_menu {
     sql: ${TABLE}.metrics.labeled_counter.browser_ui_interaction_app_menu ;;
     hidden: yes
-    description: "Records a count of interactions with items in the app menu. See https://firefox-source-docs.mozilla.org/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.interaction.app_menu.
+    description: "Records a count of interactions with items in the app menu. See https://source.firefox.dev/docs/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.interaction.app_menu.
 "
   }
 
   dimension: metrics__labeled_counter__browser_ui_interaction_bookmarks_bar {
     sql: ${TABLE}.metrics.labeled_counter.browser_ui_interaction_bookmarks_bar ;;
     hidden: yes
-    description: "Records a count of interactions with items in the bookmarks bar. See https://firefox-source-docs.mozilla.org/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.interaction.bookmarks_bar.
+    description: "Records a count of interactions with items in the bookmarks bar. See https://source.firefox.dev/docs/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.interaction.bookmarks_bar.
 "
   }
 
   dimension: metrics__labeled_counter__browser_ui_interaction_content_context {
     sql: ${TABLE}.metrics.labeled_counter.browser_ui_interaction_content_context ;;
     hidden: yes
-    description: "Records a count of interactions with items in the content context menu. See https://firefox-source-docs.mozilla.org/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.interaction.content_context.
+    description: "Records a count of interactions with items in the content context menu. See https://source.firefox.dev/docs/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.interaction.content_context.
 "
   }
 
@@ -11231,175 +11233,175 @@ This metric was generated to correspond to the Legacy Telemetry categorical hist
   dimension: metrics__labeled_counter__browser_ui_interaction_menu_bar {
     sql: ${TABLE}.metrics.labeled_counter.browser_ui_interaction_menu_bar ;;
     hidden: yes
-    description: "Records a count of interactions with items in the menu bar. See https://firefox-source-docs.mozilla.org/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.interaction.menu_bar.
+    description: "Records a count of interactions with items in the menu bar. See https://source.firefox.dev/docs/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.interaction.menu_bar.
 "
   }
 
   dimension: metrics__labeled_counter__browser_ui_interaction_nav_bar {
     sql: ${TABLE}.metrics.labeled_counter.browser_ui_interaction_nav_bar ;;
     hidden: yes
-    description: "Records a count of interactions with items in the nav bar. See https://firefox-source-docs.mozilla.org/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.interaction.nav_bar.
+    description: "Records a count of interactions with items in the nav bar. See https://source.firefox.dev/docs/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.interaction.nav_bar.
 "
   }
 
   dimension: metrics__labeled_counter__browser_ui_interaction_overflow_menu {
     sql: ${TABLE}.metrics.labeled_counter.browser_ui_interaction_overflow_menu ;;
     hidden: yes
-    description: "Records a count of interactions with items in the overflow menu. See https://firefox-source-docs.mozilla.org/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.interaction.overflow_menu.
+    description: "Records a count of interactions with items in the overflow menu. See https://source.firefox.dev/docs/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.interaction.overflow_menu.
 "
   }
 
   dimension: metrics__labeled_counter__browser_ui_interaction_pageaction_panel {
     sql: ${TABLE}.metrics.labeled_counter.browser_ui_interaction_pageaction_panel ;;
     hidden: yes
-    description: "Records a count of interactions with page action items in the panel. See https://firefox-source-docs.mozilla.org/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.interaction.pageaction_panel.
+    description: "Records a count of interactions with page action items in the panel. See https://source.firefox.dev/docs/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.interaction.pageaction_panel.
 "
   }
 
   dimension: metrics__labeled_counter__browser_ui_interaction_pageaction_urlbar {
     sql: ${TABLE}.metrics.labeled_counter.browser_ui_interaction_pageaction_urlbar ;;
     hidden: yes
-    description: "Records a count of interactions with page action items in the url bar. See https://firefox-source-docs.mozilla.org/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.interaction.pageaction_urlbar.
+    description: "Records a count of interactions with page action items in the url bar. See https://source.firefox.dev/docs/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.interaction.pageaction_urlbar.
 "
   }
 
   dimension: metrics__labeled_counter__browser_ui_interaction_pinned_overflow_menu {
     sql: ${TABLE}.metrics.labeled_counter.browser_ui_interaction_pinned_overflow_menu ;;
     hidden: yes
-    description: "Records a count of interactions with items in the pinned area of the overflow menu. See https://firefox-source-docs.mozilla.org/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.interaction.pinned_overflow_menu.
+    description: "Records a count of interactions with items in the pinned area of the overflow menu. See https://source.firefox.dev/docs/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.interaction.pinned_overflow_menu.
 "
   }
 
   dimension: metrics__labeled_counter__browser_ui_interaction_preferences_pane_about {
     sql: ${TABLE}.metrics.labeled_counter.browser_ui_interaction_preferences_pane_about ;;
     hidden: yes
-    description: "Records the items interacted with in the About Firefox section of preferences. See https://firefox-source-docs.mozilla.org/browser/BrowserUsageTelemetry.html
+    description: "Records the items interacted with in the About Firefox section of preferences. See https://source.firefox.dev/docs/browser/BrowserUsageTelemetry.html
 "
   }
 
   dimension: metrics__labeled_counter__browser_ui_interaction_preferences_pane_accessibility {
     sql: ${TABLE}.metrics.labeled_counter.browser_ui_interaction_preferences_pane_accessibility ;;
     hidden: yes
-    description: "Records the items interacted with in the Accessibility section of preferences. See https://firefox-source-docs.mozilla.org/browser/BrowserUsageTelemetry.html
+    description: "Records the items interacted with in the Accessibility section of preferences. See https://source.firefox.dev/docs/browser/BrowserUsageTelemetry.html
 "
   }
 
   dimension: metrics__labeled_counter__browser_ui_interaction_preferences_pane_ai {
     sql: ${TABLE}.metrics.labeled_counter.browser_ui_interaction_preferences_pane_ai ;;
     hidden: yes
-    description: "Records the items interacted with in the AI Controls section of preferences. See https://firefox-source-docs.mozilla.org/browser/BrowserUsageTelemetry.html
+    description: "Records the items interacted with in the AI Controls section of preferences. See https://source.firefox.dev/docs/browser/BrowserUsageTelemetry.html
 "
   }
 
   dimension: metrics__labeled_counter__browser_ui_interaction_preferences_pane_appearance {
     sql: ${TABLE}.metrics.labeled_counter.browser_ui_interaction_preferences_pane_appearance ;;
     hidden: yes
-    description: "Records the items interacted with in the Appearance section of preferences. See https://firefox-source-docs.mozilla.org/browser/BrowserUsageTelemetry.html
+    description: "Records the items interacted with in the Appearance section of preferences. See https://source.firefox.dev/docs/browser/BrowserUsageTelemetry.html
 "
   }
 
   dimension: metrics__labeled_counter__browser_ui_interaction_preferences_pane_containers {
     sql: ${TABLE}.metrics.labeled_counter.browser_ui_interaction_preferences_pane_containers ;;
     hidden: yes
-    description: "Records the items interacted with in the Containers section of preferences. See https://firefox-source-docs.mozilla.org/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.interaction.preferences_paneContainers.
+    description: "Records the items interacted with in the Containers section of preferences. See https://source.firefox.dev/docs/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.interaction.preferences_paneContainers.
 "
   }
 
   dimension: metrics__labeled_counter__browser_ui_interaction_preferences_pane_downloads {
     sql: ${TABLE}.metrics.labeled_counter.browser_ui_interaction_preferences_pane_downloads ;;
     hidden: yes
-    description: "Records the items interacted with in the Downloads section of preferences. See https://firefox-source-docs.mozilla.org/browser/BrowserUsageTelemetry.html
+    description: "Records the items interacted with in the Downloads section of preferences. See https://source.firefox.dev/docs/browser/BrowserUsageTelemetry.html
 "
   }
 
   dimension: metrics__labeled_counter__browser_ui_interaction_preferences_pane_experimental {
     sql: ${TABLE}.metrics.labeled_counter.browser_ui_interaction_preferences_pane_experimental ;;
     hidden: yes
-    description: "Records the items interacted with in the Experimental section of preferences. See https://firefox-source-docs.mozilla.org/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.interaction.preferences_paneExperimental.
+    description: "Records the items interacted with in the Experimental section of preferences. See https://source.firefox.dev/docs/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.interaction.preferences_paneExperimental.
 "
   }
 
   dimension: metrics__labeled_counter__browser_ui_interaction_preferences_pane_general {
     sql: ${TABLE}.metrics.labeled_counter.browser_ui_interaction_preferences_pane_general ;;
     hidden: yes
-    description: "Records the items interacted with in the General section of preferences. See https://firefox-source-docs.mozilla.org/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.interaction.preferences_paneGeneral.
+    description: "Records the items interacted with in the General section of preferences. See https://source.firefox.dev/docs/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.interaction.preferences_paneGeneral.
 "
   }
 
   dimension: metrics__labeled_counter__browser_ui_interaction_preferences_pane_home {
     sql: ${TABLE}.metrics.labeled_counter.browser_ui_interaction_preferences_pane_home ;;
     hidden: yes
-    description: "Records the items interacted with in the Home section of preferences. See https://firefox-source-docs.mozilla.org/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.interaction.preferences_paneHome.
+    description: "Records the items interacted with in the Home section of preferences. See https://source.firefox.dev/docs/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.interaction.preferences_paneHome.
 "
   }
 
   dimension: metrics__labeled_counter__browser_ui_interaction_preferences_pane_languages {
     sql: ${TABLE}.metrics.labeled_counter.browser_ui_interaction_preferences_pane_languages ;;
     hidden: yes
-    description: "Records the items interacted with in the Languages section of preferences. See https://firefox-source-docs.mozilla.org/browser/BrowserUsageTelemetry.html
+    description: "Records the items interacted with in the Languages section of preferences. See https://source.firefox.dev/docs/browser/BrowserUsageTelemetry.html
 "
   }
 
   dimension: metrics__labeled_counter__browser_ui_interaction_preferences_pane_more_from_mozilla {
     sql: ${TABLE}.metrics.labeled_counter.browser_ui_interaction_preferences_pane_more_from_mozilla ;;
     hidden: yes
-    description: "Records the items interacted with in the More From Mozilla section of preferences. See https://firefox-source-docs.mozilla.org/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.interaction.preferences_paneMoreFromMozilla.
+    description: "Records the items interacted with in the More From Mozilla section of preferences. See https://source.firefox.dev/docs/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.interaction.preferences_paneMoreFromMozilla.
 "
   }
 
   dimension: metrics__labeled_counter__browser_ui_interaction_preferences_pane_passwords_autofill {
     sql: ${TABLE}.metrics.labeled_counter.browser_ui_interaction_preferences_pane_passwords_autofill ;;
     hidden: yes
-    description: "Records the items interacted with in the Passwords and autofill section of preferences. See https://firefox-source-docs.mozilla.org/browser/BrowserUsageTelemetry.html
+    description: "Records the items interacted with in the Passwords and autofill section of preferences. See https://source.firefox.dev/docs/browser/BrowserUsageTelemetry.html
 "
   }
 
   dimension: metrics__labeled_counter__browser_ui_interaction_preferences_pane_permissions_data {
     sql: ${TABLE}.metrics.labeled_counter.browser_ui_interaction_preferences_pane_permissions_data ;;
     hidden: yes
-    description: "Records the items interacted with in the Permissions and data section of preferences. See https://firefox-source-docs.mozilla.org/browser/BrowserUsageTelemetry.html
+    description: "Records the items interacted with in the Permissions and data section of preferences. See https://source.firefox.dev/docs/browser/BrowserUsageTelemetry.html
 "
   }
 
   dimension: metrics__labeled_counter__browser_ui_interaction_preferences_pane_privacy {
     sql: ${TABLE}.metrics.labeled_counter.browser_ui_interaction_preferences_pane_privacy ;;
     hidden: yes
-    description: "Records the items interacted with in the Privacy section of preferences. See https://firefox-source-docs.mozilla.org/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.interaction.preferences_panePrivacy.
+    description: "Records the items interacted with in the Privacy section of preferences. See https://source.firefox.dev/docs/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.interaction.preferences_panePrivacy.
 "
   }
 
   dimension: metrics__labeled_counter__browser_ui_interaction_preferences_pane_search {
     sql: ${TABLE}.metrics.labeled_counter.browser_ui_interaction_preferences_pane_search ;;
     hidden: yes
-    description: "Records the items interacted with in the Search section of preferences. See https://firefox-source-docs.mozilla.org/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.interaction.preferences_paneSearch.
+    description: "Records the items interacted with in the Search section of preferences. See https://source.firefox.dev/docs/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.interaction.preferences_paneSearch.
 "
   }
 
   dimension: metrics__labeled_counter__browser_ui_interaction_preferences_pane_search_results {
     sql: ${TABLE}.metrics.labeled_counter.browser_ui_interaction_preferences_pane_search_results ;;
     hidden: yes
-    description: "Records the items interacted with in the Search results section of preferences. See https://firefox-source-docs.mozilla.org/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.interaction.preferences_paneSearchResults.
+    description: "Records the items interacted with in the Search results section of preferences. See https://source.firefox.dev/docs/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.interaction.preferences_paneSearchResults.
 "
   }
 
   dimension: metrics__labeled_counter__browser_ui_interaction_preferences_pane_sync {
     sql: ${TABLE}.metrics.labeled_counter.browser_ui_interaction_preferences_pane_sync ;;
     hidden: yes
-    description: "Records the items interacted with in the Sync section of preferences. See https://firefox-source-docs.mozilla.org/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.interaction.preferences_paneSync.
+    description: "Records the items interacted with in the Sync section of preferences. See https://source.firefox.dev/docs/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.interaction.preferences_paneSync.
 "
   }
 
   dimension: metrics__labeled_counter__browser_ui_interaction_preferences_pane_tabs_browsing {
     sql: ${TABLE}.metrics.labeled_counter.browser_ui_interaction_preferences_pane_tabs_browsing ;;
     hidden: yes
-    description: "Records the items interacted with in the Tabs and browsing section of preferences. See https://firefox-source-docs.mozilla.org/browser/BrowserUsageTelemetry.html
+    description: "Records the items interacted with in the Tabs and browsing section of preferences. See https://source.firefox.dev/docs/browser/BrowserUsageTelemetry.html
 "
   }
 
   dimension: metrics__labeled_counter__browser_ui_interaction_preferences_pane_unknown {
     sql: ${TABLE}.metrics.labeled_counter.browser_ui_interaction_preferences_pane_unknown ;;
     hidden: yes
-    description: "Records the items interacted with in any other section of preferences. See https://firefox-source-docs.mozilla.org/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.interaction.preferences_paneUnknown.
+    description: "Records the items interacted with in any other section of preferences. See https://source.firefox.dev/docs/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.interaction.preferences_paneUnknown.
 "
   }
 
@@ -11434,35 +11436,35 @@ This metric was generated to correspond to the Legacy Telemetry categorical hist
   dimension: metrics__labeled_counter__browser_ui_interaction_tabs_bar {
     sql: ${TABLE}.metrics.labeled_counter.browser_ui_interaction_tabs_bar ;;
     hidden: yes
-    description: "Records a count of interactions with items in the tab bar. See https://firefox-source-docs.mozilla.org/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.interaction.tabs_bar.
+    description: "Records a count of interactions with items in the tab bar. See https://source.firefox.dev/docs/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.interaction.tabs_bar.
 "
   }
 
   dimension: metrics__labeled_counter__browser_ui_interaction_tabs_context {
     sql: ${TABLE}.metrics.labeled_counter.browser_ui_interaction_tabs_context ;;
     hidden: yes
-    description: "Records a count of interactions with items in the tab context menu. See https://firefox-source-docs.mozilla.org/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.interaction.tabs_context.
+    description: "Records a count of interactions with items in the tab context menu. See https://source.firefox.dev/docs/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.interaction.tabs_context.
 "
   }
 
   dimension: metrics__labeled_counter__browser_ui_interaction_tabs_context_entrypoint {
     sql: ${TABLE}.metrics.labeled_counter.browser_ui_interaction_tabs_context_entrypoint ;;
     hidden: yes
-    description: "Records a count for each entrypoint (the container of the trigger node) when an item from the tabs context menu is selected. See https://firefox-source-docs.mozilla.org/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.interaction.tabs_context_entrypoint.
+    description: "Records a count for each entrypoint (the container of the trigger node) when an item from the tabs context menu is selected. See https://source.firefox.dev/docs/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.interaction.tabs_context_entrypoint.
 "
   }
 
   dimension: metrics__labeled_counter__browser_ui_interaction_unified_extensions_area {
     sql: ${TABLE}.metrics.labeled_counter.browser_ui_interaction_unified_extensions_area ;;
     hidden: yes
-    description: "Records a count of interactions with items in the Unified Extensions area. See https://firefox-source-docs.mozilla.org/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.interaction.unified_extensions_area.
+    description: "Records a count of interactions with items in the Unified Extensions area. See https://source.firefox.dev/docs/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.interaction.unified_extensions_area.
 "
   }
 
   dimension: metrics__labeled_counter__browser_ui_interaction_vertical_tabs_container {
     sql: ${TABLE}.metrics.labeled_counter.browser_ui_interaction_vertical_tabs_container ;;
     hidden: yes
-    description: "Records a count of interactions with items in the vertical tab bar. See https://firefox-source-docs.mozilla.org/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.interaction.vertical_tabs_container.
+    description: "Records a count of interactions with items in the vertical tab bar. See https://source.firefox.dev/docs/browser/BrowserUsageTelemetry.html This metric was generated to correspond to the Legacy Telemetry scalar browser.ui.interaction.vertical_tabs_container.
 "
   }
 
@@ -17503,7 +17505,7 @@ metrics with the add-ons listed in the `theme` metric.
   dimension: metrics__object__browser_ui_toolbar_widgets {
     sql: ${TABLE}.metrics.object.browser_ui_toolbar_widgets ;;
     hidden: yes
-    description: "What widgets are in which toolbars. Not dissimilar from Telemetry's `browser.ui.toolbar_widgets`, but in a friendlier format. See https://firefox-source-docs.mozilla.org/browser/BrowserUsageTelemetry.html for how widget ids and positions are determined.
+    description: "What widgets are in which toolbars. Not dissimilar from Telemetry's `browser.ui.toolbar_widgets`, but in a friendlier format. See https://source.firefox.dev/docs/browser/BrowserUsageTelemetry.html for how widget ids and positions are determined.
 "
   }
 

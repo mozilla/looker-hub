@@ -14104,6 +14104,8 @@ This metric was generated to correspond to the Legacy Telemetry categorical hist
   dimension: metrics__dual_labeled_counter__tls_signature_scheme {
     sql: ${TABLE}.metrics.dual_labeled_counter.tls_signature_scheme ;;
     hidden: yes
+    description: "Signature scheme used to authenticate full TLS handshakes over TCP and full QUIC handshakes.
+"
   }
 
   dimension: metrics__dual_labeled_counter__urlclassifier_complete_timeout {
