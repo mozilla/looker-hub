@@ -434,6 +434,15 @@ view: events_stream_table {
     description: "Whether this load has been cancelled."
   }
 
+  dimension: extras__boolean__card_has_cvv {
+    sql: ${TABLE}.extras.boolean.card_has_cvv ;;
+    type: yesno
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Boolean"
+    group_item_label: "Card Has Cvv"
+    description: "True if the selected credit card has a saved security code (CVV). This does not tell if the payment form had a security code field."
+  }
+
   dimension: extras__boolean__checked {
     sql: ${TABLE}.extras.boolean.checked ;;
     type: yesno
@@ -1264,6 +1273,15 @@ view: events_stream_table {
     description: "Whether this session is sampled in (true) or sampled out (false). Events from sampled-out sessions are suppressed; this field lets analysts validate that the observed sampling rate matches the configured rate."
   }
 
+  dimension: extras__boolean__save_security_code {
+    sql: ${TABLE}.extras.boolean.save_security_code ;;
+    type: yesno
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Boolean"
+    group_item_label: "Save Security Code"
+    description: "The state of the \"Save security codes\" toggle in the prompt when the user tapped the button. Not set when the prompt did not show the toggle."
+  }
+
   dimension: extras__boolean__saved {
     sql: ${TABLE}.extras.boolean.saved ;;
     type: yesno
@@ -1672,6 +1690,7 @@ view: events_stream_table {
 * The number of trending search suggestions displayed.
 * The number of available Labs fetched from Nimbus.
 * Number of items flipped from on to off. Zero if the user cancelled the dialog.
+* The number of inactive normal tabs removed by the action.
 * How many times the dropdown was withheld on the form's fields, counted at most once per field focus."
   }
 
@@ -3066,7 +3085,9 @@ view: events_stream_table {
     suggest_persist_for: "24 hours"
     group_label: "Extras: String"
     group_item_label: "Action Type"
-    description: "Which action the user chose. \"unload\": The user chose to unload the tab(s). \"navigate\": The user chose to switch to the tab from this view. \"close\": The user chose to close the tab(s). \"reload\": The user chose to reload the tab(s)."
+    description: "Depending on the type of event:
+* The browser state action that removed the tabs. Currently `remove_all_normal`, dispatched when all normal tabs are removed.
+* Which action the user chose. \"unload\": The user chose to unload the tab(s). \"navigate\": The user chose to switch to the tab from this view. \"close\": The user chose to close the tab(s). \"reload\": The user chose to reload the tab(s)."
   }
 
   dimension: extras__string__action_uuid {
@@ -3487,6 +3508,17 @@ view: events_stream_table {
     group_label: "Extras: String"
     group_item_label: "Captive Portal State"
     description: "The captive portal service state at page load time: unknown, not_captive, unlocked_portal, or locked_portal. not_captive is the only value that confirms the user is actually online."
+  }
+
+  dimension: extras__string__card_status {
+    sql: ${TABLE}.extras.string.card_status ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: String"
+    group_item_label: "Card Status"
+    description: "Depending on the type of event:
+* The card in the prompt, with the same values as `card_status` in `credit_cards.save_prompt_shown`. `unknown` when the prompt could not check the card.
+* The card in the prompt. One of `new_card` (the card is not saved), `existing_card_without_cvv` (the card is saved without a security code), `existing_card_with_cvv` (the card is saved with a security code, for example when the user changed the security code after autofill) or `unknown` (the prompt could not check the card)."
   }
 
   dimension: extras__string__card_type {

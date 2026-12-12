@@ -14029,6 +14029,11 @@ This metric was generated to correspond to the Legacy Telemetry categorical hist
 "
   }
 
+  dimension: metrics__dual_labeled_counter__places_connection_open {
+    sql: ${TABLE}.metrics.dual_labeled_counter.places_connection_open ;;
+    hidden: yes
+  }
+
   dimension: metrics__dual_labeled_counter__quotamanager_storage_init_corruption_error {
     sql: ${TABLE}.metrics.dual_labeled_counter.quotamanager_storage_init_corruption_error ;;
     hidden: yes
@@ -64524,6 +64529,33 @@ view: metrics_table__metrics__dual_labeled_counter__page_load_error {
 }
 
 view: metrics_table__metrics__dual_labeled_counter__page_load_error__value {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    type: number
+    suggest_persist_for: "24 hours"
+  }
+}
+
+view: metrics_table__metrics__dual_labeled_counter__places_connection_open {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    hidden: yes
+  }
+}
+
+view: metrics_table__metrics__dual_labeled_counter__places_connection_open__value {
   dimension: key {
     sql: ${TABLE}.key ;;
     type: string
