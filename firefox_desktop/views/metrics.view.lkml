@@ -87836,6 +87836,33 @@ view: metrics__metrics__dual_labeled_counter__page_load_error__value {
   }
 }
 
+view: metrics__metrics__dual_labeled_counter__places_connection_open {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    hidden: yes
+  }
+}
+
+view: metrics__metrics__dual_labeled_counter__places_connection_open__value {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    type: number
+    suggest_persist_for: "24 hours"
+  }
+}
+
 view: metrics__metrics__dual_labeled_counter__quotamanager_storage_init_corruption_error {
   dimension: key {
     sql: ${TABLE}.key ;;

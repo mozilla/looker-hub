@@ -14216,10 +14216,10 @@ operational_monitoring:
             - release
             - esr
           windows_version:
-            default: Windows 10
+            default: Windows 7
             options:
-            - Windows 10
             - Windows 7
+            - Windows 10
             - Windows 8.1
             - Windows 8
             - Windows 11
@@ -14258,10 +14258,10 @@ operational_monitoring:
             default: release
             options:
             - release
+            - nightly
+            - esr
             - beta
             - aurora
-            - esr
-            - nightly
             - default
             - nightly-pine
             - nightly-larch
@@ -14822,9 +14822,9 @@ operational_monitoring:
             default: release
             options:
             - release
-            - aurora
-            - nightly
             - beta
+            - nightly
+            - aurora
             - esr
             - Other
           normalized_os:
@@ -15500,8 +15500,8 @@ operational_monitoring:
             default: Windows
             options:
             - Windows
-            - Mac
             - Linux
+            - Mac
             - Other
         explore: garbage_collection
         group_by_dimension: null
@@ -19275,15 +19275,15 @@ operational_monitoring:
         compact_visualization: false
         dimensions: &id938
           app:
-            default: iOS - daemon_session
+            default: Android - vpn_session
             options:
-            - iOS - daemon_session
-            - iOS - vpn_session
             - Android - vpn_session
-            - Windows - vpn_session
-            - Android - daemon_session
             - Linux - vpn_session
             - Darwin - vpn_session
+            - iOS - vpn_session
+            - iOS - daemon_session
+            - Windows - vpn_session
+            - Android - daemon_session
         explore: mozilla_vpn
         group_by_dimension: app
         summaries: &id939
@@ -21186,11 +21186,11 @@ operational_monitoring:
         compact_visualization: false
         dimensions: &id1079
           channel:
-            default: beta
+            default: nightly
             options:
-            - beta
             - nightly
             - release
+            - beta
           os:
             default: Linux
             options:
