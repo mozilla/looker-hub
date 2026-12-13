@@ -10,40 +10,6 @@
   preferred_viewer: dashboards-next
 
   elements:
-  - title: Retained
-    name: Retained_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: autofill_cvv_desktop_support_release
-    type: looker_line
-    fields: [
-      autofill_cvv_desktop_support_release.submission_date,
-      autofill_cvv_desktop_support_release.branch,
-      autofill_cvv_desktop_support_release.point
-    ]
-    pivots: [
-      autofill_cvv_desktop_support_release.branch
-    ]
-    filters:
-      autofill_cvv_desktop_support_release.metric: 'retained'
-      autofill_cvv_desktop_support_release.statistic: mean
-    row: 0
-    col: 0
-    width: 12
-    height: 8
-    field_x: autofill_cvv_desktop_support_release.submission_date
-    field_y: autofill_cvv_desktop_support_release.point
-    log_scale: false
-    ci_lower: autofill_cvv_desktop_support_release.lower
-    ci_upper: autofill_cvv_desktop_support_release.upper
-    show_grid: true
-    listen:
-      Date: autofill_cvv_desktop_support_release.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
   - title: Ad Clicks
     name: Ad Clicks_mean
     note_state: expanded
@@ -61,6 +27,40 @@
     ]
     filters:
       autofill_cvv_desktop_support_release.metric: 'ad_clicks'
+      autofill_cvv_desktop_support_release.statistic: mean
+    row: 0
+    col: 0
+    width: 12
+    height: 8
+    field_x: autofill_cvv_desktop_support_release.submission_date
+    field_y: autofill_cvv_desktop_support_release.point
+    log_scale: false
+    ci_lower: autofill_cvv_desktop_support_release.lower
+    ci_upper: autofill_cvv_desktop_support_release.upper
+    show_grid: true
+    listen:
+      Date: autofill_cvv_desktop_support_release.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: URI Count
+    name: URI Count_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: autofill_cvv_desktop_support_release
+    type: looker_line
+    fields: [
+      autofill_cvv_desktop_support_release.submission_date,
+      autofill_cvv_desktop_support_release.branch,
+      autofill_cvv_desktop_support_release.point
+    ]
+    pivots: [
+      autofill_cvv_desktop_support_release.branch
+    ]
+    filters:
+      autofill_cvv_desktop_support_release.metric: 'uri_count'
       autofill_cvv_desktop_support_release.statistic: mean
     row: 0
     col: 12
@@ -112,24 +112,26 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: URI Count
-    name: URI Count_mean
+  - title: Memory Total
+    name: Memory Total_percentile
     note_state: expanded
     note_display: above
-    note_text: Mean
+    note_text: Percentile
     explore: autofill_cvv_desktop_support_release
-    type: looker_line
+    type: "ci-line-chart"
     fields: [
       autofill_cvv_desktop_support_release.submission_date,
       autofill_cvv_desktop_support_release.branch,
+      autofill_cvv_desktop_support_release.upper,
+      autofill_cvv_desktop_support_release.lower,
       autofill_cvv_desktop_support_release.point
     ]
     pivots: [
       autofill_cvv_desktop_support_release.branch
     ]
     filters:
-      autofill_cvv_desktop_support_release.metric: 'uri_count'
-      autofill_cvv_desktop_support_release.statistic: mean
+      autofill_cvv_desktop_support_release.metric: 'memory_total'
+      autofill_cvv_desktop_support_release.statistic: percentile
     row: 10
     col: 12
     width: 12
@@ -142,6 +144,7 @@
     show_grid: true
     listen:
       Date: autofill_cvv_desktop_support_release.submission_date
+      Percentile: autofill_cvv_desktop_support_release.parameter
       
     enabled: "#3FE1B0"
     disabled: "#0060E0"
@@ -214,6 +217,40 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
+  - title: Retained
+    name: Retained_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: autofill_cvv_desktop_support_release
+    type: looker_line
+    fields: [
+      autofill_cvv_desktop_support_release.submission_date,
+      autofill_cvv_desktop_support_release.branch,
+      autofill_cvv_desktop_support_release.point
+    ]
+    pivots: [
+      autofill_cvv_desktop_support_release.branch
+    ]
+    filters:
+      autofill_cvv_desktop_support_release.metric: 'retained'
+      autofill_cvv_desktop_support_release.statistic: mean
+    row: 30
+    col: 0
+    width: 12
+    height: 8
+    field_x: autofill_cvv_desktop_support_release.submission_date
+    field_y: autofill_cvv_desktop_support_release.point
+    log_scale: false
+    ci_lower: autofill_cvv_desktop_support_release.lower
+    ci_upper: autofill_cvv_desktop_support_release.upper
+    show_grid: true
+    listen:
+      Date: autofill_cvv_desktop_support_release.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
   - title: Active Hours
     name: Active Hours_mean
     note_state: expanded
@@ -233,42 +270,6 @@
       autofill_cvv_desktop_support_release.metric: 'active_hours'
       autofill_cvv_desktop_support_release.statistic: mean
     row: 30
-    col: 0
-    width: 12
-    height: 8
-    field_x: autofill_cvv_desktop_support_release.submission_date
-    field_y: autofill_cvv_desktop_support_release.point
-    log_scale: false
-    ci_lower: autofill_cvv_desktop_support_release.lower
-    ci_upper: autofill_cvv_desktop_support_release.upper
-    show_grid: true
-    listen:
-      Date: autofill_cvv_desktop_support_release.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Memory Total
-    name: Memory Total_percentile
-    note_state: expanded
-    note_display: above
-    note_text: Percentile
-    explore: autofill_cvv_desktop_support_release
-    type: "ci-line-chart"
-    fields: [
-      autofill_cvv_desktop_support_release.submission_date,
-      autofill_cvv_desktop_support_release.branch,
-      autofill_cvv_desktop_support_release.upper,
-      autofill_cvv_desktop_support_release.lower,
-      autofill_cvv_desktop_support_release.point
-    ]
-    pivots: [
-      autofill_cvv_desktop_support_release.branch
-    ]
-    filters:
-      autofill_cvv_desktop_support_release.metric: 'memory_total'
-      autofill_cvv_desktop_support_release.statistic: percentile
-    row: 30
     col: 12
     width: 12
     height: 8
@@ -280,7 +281,6 @@
     show_grid: true
     listen:
       Date: autofill_cvv_desktop_support_release.submission_date
-      Percentile: autofill_cvv_desktop_support_release.parameter
       
     enabled: "#3FE1B0"
     disabled: "#0060E0"

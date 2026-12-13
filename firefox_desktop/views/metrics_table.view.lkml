@@ -946,6 +946,14 @@ Child-process data will likely be absent, or incomplete.
 "
   }
 
+  dimension: metrics__boolean__fontlist_font_path_set_built {
+    sql: ${TABLE}.metrics.boolean.fontlist_font_path_set_built ;;
+    type: yesno
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Boolean"
+    group_item_label: "Fontlist Font Path Set Built"
+  }
+
   dimension: metrics__boolean__formautofill_availability {
     sql: ${TABLE}.metrics.boolean.formautofill_availability ;;
     type: yesno
@@ -1586,6 +1594,22 @@ Tracks the pref `signon.rememberSignons`.
     group_item_label: "Quotamanager Had Temporary Storage Usage Underflow"
     description: "Whether the in-memory total temporary storage usage tracked by the quota manager went negative at least once during this session. False means the quota manager was initialized and no underflow was seen.
 "
+  }
+
+  dimension: metrics__boolean__sandbox_font_file_allowed {
+    sql: ${TABLE}.metrics.boolean.sandbox_font_file_allowed ;;
+    type: yesno
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Boolean"
+    group_item_label: "Sandbox Font File Allowed"
+  }
+
+  dimension: metrics__boolean__sandbox_font_file_denied {
+    sql: ${TABLE}.metrics.boolean.sandbox_font_file_denied ;;
+    type: yesno
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Boolean"
+    group_item_label: "Sandbox Font File Denied"
   }
 
   dimension: metrics__boolean__search_engine_default_overridden_by_third_party {
@@ -34446,6 +34470,72 @@ Previously reported in \"main\" ping `simpleMeasurements`.
 
   dimension: metrics__timing_distribution__fontlist_dwritefont_delayedinit_total__values {
     sql: ${TABLE}.metrics.timing_distribution.fontlist_dwritefont_delayedinit_total.values ;;
+    hidden: yes
+  }
+
+  dimension: metrics__timing_distribution__fontlist_font_path_set_build_time__bucket_count {
+    sql: ${TABLE}.metrics.timing_distribution.fontlist_font_path_set_build_time.bucket_count ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Timing Distribution: Fontlist Font Path Set Build Time"
+    group_item_label: "Bucket Count"
+  }
+
+  dimension: metrics__timing_distribution__fontlist_font_path_set_build_time__count {
+    sql: ${TABLE}.metrics.timing_distribution.fontlist_font_path_set_build_time.count ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Timing Distribution: Fontlist Font Path Set Build Time"
+    group_item_label: "Count"
+  }
+
+  dimension: metrics__timing_distribution__fontlist_font_path_set_build_time__histogram_type {
+    sql: ${TABLE}.metrics.timing_distribution.fontlist_font_path_set_build_time.histogram_type ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Timing Distribution: Fontlist Font Path Set Build Time"
+    group_item_label: "Histogram Type"
+  }
+
+  dimension: metrics__timing_distribution__fontlist_font_path_set_build_time__overflow {
+    sql: ${TABLE}.metrics.timing_distribution.fontlist_font_path_set_build_time.overflow ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Timing Distribution: Fontlist Font Path Set Build Time"
+    group_item_label: "Overflow"
+  }
+
+  dimension: metrics__timing_distribution__fontlist_font_path_set_build_time__range {
+    sql: ${TABLE}.metrics.timing_distribution.fontlist_font_path_set_build_time.range ;;
+    hidden: yes
+  }
+
+  dimension: metrics__timing_distribution__fontlist_font_path_set_build_time__sum {
+    sql: ${TABLE}.metrics.timing_distribution.fontlist_font_path_set_build_time.sum ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Timing Distribution: Fontlist Font Path Set Build Time"
+    group_item_label: "Sum"
+  }
+
+  dimension: metrics__timing_distribution__fontlist_font_path_set_build_time__time_unit {
+    sql: ${TABLE}.metrics.timing_distribution.fontlist_font_path_set_build_time.time_unit ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Timing Distribution: Fontlist Font Path Set Build Time"
+    group_item_label: "Time Unit"
+  }
+
+  dimension: metrics__timing_distribution__fontlist_font_path_set_build_time__underflow {
+    sql: ${TABLE}.metrics.timing_distribution.fontlist_font_path_set_build_time.underflow ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Timing Distribution: Fontlist Font Path Set Build Time"
+    group_item_label: "Underflow"
+  }
+
+  dimension: metrics__timing_distribution__fontlist_font_path_set_build_time__values {
+    sql: ${TABLE}.metrics.timing_distribution.fontlist_font_path_set_build_time.values ;;
     hidden: yes
   }
 
@@ -82230,6 +82320,20 @@ view: metrics_table__metrics__timing_distribution__fontlist_dwritefont_delayedin
 }
 
 view: metrics_table__metrics__timing_distribution__fontlist_dwritefont_delayedinit_total__values {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    type: number
+    suggest_persist_for: "24 hours"
+  }
+}
+
+view: metrics_table__metrics__timing_distribution__fontlist_font_path_set_build_time__values {
   dimension: key {
     sql: ${TABLE}.key ;;
     type: string

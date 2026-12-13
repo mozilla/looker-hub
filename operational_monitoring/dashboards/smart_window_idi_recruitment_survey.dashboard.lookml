@@ -10,40 +10,6 @@
   preferred_viewer: dashboards-next
 
   elements:
-  - title: Retained
-    name: Retained_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: smart_window_idi_recruitment_survey
-    type: looker_line
-    fields: [
-      smart_window_idi_recruitment_survey.submission_date,
-      smart_window_idi_recruitment_survey.branch,
-      smart_window_idi_recruitment_survey.point
-    ]
-    pivots: [
-      smart_window_idi_recruitment_survey.branch
-    ]
-    filters:
-      smart_window_idi_recruitment_survey.metric: 'retained'
-      smart_window_idi_recruitment_survey.statistic: mean
-    row: 0
-    col: 0
-    width: 12
-    height: 8
-    field_x: smart_window_idi_recruitment_survey.submission_date
-    field_y: smart_window_idi_recruitment_survey.point
-    log_scale: false
-    ci_lower: smart_window_idi_recruitment_survey.lower
-    ci_upper: smart_window_idi_recruitment_survey.upper
-    show_grid: true
-    listen:
-      Date: smart_window_idi_recruitment_survey.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
   - title: Ad Clicks
     name: Ad Clicks_mean
     note_state: expanded
@@ -61,6 +27,40 @@
     ]
     filters:
       smart_window_idi_recruitment_survey.metric: 'ad_clicks'
+      smart_window_idi_recruitment_survey.statistic: mean
+    row: 0
+    col: 0
+    width: 12
+    height: 8
+    field_x: smart_window_idi_recruitment_survey.submission_date
+    field_y: smart_window_idi_recruitment_survey.point
+    log_scale: false
+    ci_lower: smart_window_idi_recruitment_survey.lower
+    ci_upper: smart_window_idi_recruitment_survey.upper
+    show_grid: true
+    listen:
+      Date: smart_window_idi_recruitment_survey.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: URI Count
+    name: URI Count_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: smart_window_idi_recruitment_survey
+    type: looker_line
+    fields: [
+      smart_window_idi_recruitment_survey.submission_date,
+      smart_window_idi_recruitment_survey.branch,
+      smart_window_idi_recruitment_survey.point
+    ]
+    pivots: [
+      smart_window_idi_recruitment_survey.branch
+    ]
+    filters:
+      smart_window_idi_recruitment_survey.metric: 'uri_count'
       smart_window_idi_recruitment_survey.statistic: mean
     row: 0
     col: 12
@@ -112,24 +112,26 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: URI Count
-    name: URI Count_mean
+  - title: Memory Total
+    name: Memory Total_percentile
     note_state: expanded
     note_display: above
-    note_text: Mean
+    note_text: Percentile
     explore: smart_window_idi_recruitment_survey
-    type: looker_line
+    type: "ci-line-chart"
     fields: [
       smart_window_idi_recruitment_survey.submission_date,
       smart_window_idi_recruitment_survey.branch,
+      smart_window_idi_recruitment_survey.upper,
+      smart_window_idi_recruitment_survey.lower,
       smart_window_idi_recruitment_survey.point
     ]
     pivots: [
       smart_window_idi_recruitment_survey.branch
     ]
     filters:
-      smart_window_idi_recruitment_survey.metric: 'uri_count'
-      smart_window_idi_recruitment_survey.statistic: mean
+      smart_window_idi_recruitment_survey.metric: 'memory_total'
+      smart_window_idi_recruitment_survey.statistic: percentile
     row: 10
     col: 12
     width: 12
@@ -142,6 +144,7 @@
     show_grid: true
     listen:
       Date: smart_window_idi_recruitment_survey.submission_date
+      Percentile: smart_window_idi_recruitment_survey.parameter
       
     enabled: "#3FE1B0"
     disabled: "#0060E0"
@@ -214,6 +217,40 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
+  - title: Retained
+    name: Retained_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: smart_window_idi_recruitment_survey
+    type: looker_line
+    fields: [
+      smart_window_idi_recruitment_survey.submission_date,
+      smart_window_idi_recruitment_survey.branch,
+      smart_window_idi_recruitment_survey.point
+    ]
+    pivots: [
+      smart_window_idi_recruitment_survey.branch
+    ]
+    filters:
+      smart_window_idi_recruitment_survey.metric: 'retained'
+      smart_window_idi_recruitment_survey.statistic: mean
+    row: 30
+    col: 0
+    width: 12
+    height: 8
+    field_x: smart_window_idi_recruitment_survey.submission_date
+    field_y: smart_window_idi_recruitment_survey.point
+    log_scale: false
+    ci_lower: smart_window_idi_recruitment_survey.lower
+    ci_upper: smart_window_idi_recruitment_survey.upper
+    show_grid: true
+    listen:
+      Date: smart_window_idi_recruitment_survey.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
   - title: Active Hours
     name: Active Hours_mean
     note_state: expanded
@@ -233,42 +270,6 @@
       smart_window_idi_recruitment_survey.metric: 'active_hours'
       smart_window_idi_recruitment_survey.statistic: mean
     row: 30
-    col: 0
-    width: 12
-    height: 8
-    field_x: smart_window_idi_recruitment_survey.submission_date
-    field_y: smart_window_idi_recruitment_survey.point
-    log_scale: false
-    ci_lower: smart_window_idi_recruitment_survey.lower
-    ci_upper: smart_window_idi_recruitment_survey.upper
-    show_grid: true
-    listen:
-      Date: smart_window_idi_recruitment_survey.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Memory Total
-    name: Memory Total_percentile
-    note_state: expanded
-    note_display: above
-    note_text: Percentile
-    explore: smart_window_idi_recruitment_survey
-    type: "ci-line-chart"
-    fields: [
-      smart_window_idi_recruitment_survey.submission_date,
-      smart_window_idi_recruitment_survey.branch,
-      smart_window_idi_recruitment_survey.upper,
-      smart_window_idi_recruitment_survey.lower,
-      smart_window_idi_recruitment_survey.point
-    ]
-    pivots: [
-      smart_window_idi_recruitment_survey.branch
-    ]
-    filters:
-      smart_window_idi_recruitment_survey.metric: 'memory_total'
-      smart_window_idi_recruitment_survey.statistic: percentile
-    row: 30
     col: 12
     width: 12
     height: 8
@@ -280,7 +281,6 @@
     show_grid: true
     listen:
       Date: smart_window_idi_recruitment_survey.submission_date
-      Percentile: smart_window_idi_recruitment_survey.parameter
       
     enabled: "#3FE1B0"
     disabled: "#0060E0"

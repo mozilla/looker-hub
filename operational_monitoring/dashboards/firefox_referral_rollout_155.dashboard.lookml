@@ -10,40 +10,6 @@
   preferred_viewer: dashboards-next
 
   elements:
-  - title: Retained
-    name: Retained_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: firefox_referral_rollout_155
-    type: looker_line
-    fields: [
-      firefox_referral_rollout_155.submission_date,
-      firefox_referral_rollout_155.branch,
-      firefox_referral_rollout_155.point
-    ]
-    pivots: [
-      firefox_referral_rollout_155.branch
-    ]
-    filters:
-      firefox_referral_rollout_155.metric: 'retained'
-      firefox_referral_rollout_155.statistic: mean
-    row: 0
-    col: 0
-    width: 12
-    height: 8
-    field_x: firefox_referral_rollout_155.submission_date
-    field_y: firefox_referral_rollout_155.point
-    log_scale: false
-    ci_lower: firefox_referral_rollout_155.lower
-    ci_upper: firefox_referral_rollout_155.upper
-    show_grid: true
-    listen:
-      Date: firefox_referral_rollout_155.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
   - title: Ad Clicks
     name: Ad Clicks_mean
     note_state: expanded
@@ -61,6 +27,40 @@
     ]
     filters:
       firefox_referral_rollout_155.metric: 'ad_clicks'
+      firefox_referral_rollout_155.statistic: mean
+    row: 0
+    col: 0
+    width: 12
+    height: 8
+    field_x: firefox_referral_rollout_155.submission_date
+    field_y: firefox_referral_rollout_155.point
+    log_scale: false
+    ci_lower: firefox_referral_rollout_155.lower
+    ci_upper: firefox_referral_rollout_155.upper
+    show_grid: true
+    listen:
+      Date: firefox_referral_rollout_155.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: URI Count
+    name: URI Count_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: firefox_referral_rollout_155
+    type: looker_line
+    fields: [
+      firefox_referral_rollout_155.submission_date,
+      firefox_referral_rollout_155.branch,
+      firefox_referral_rollout_155.point
+    ]
+    pivots: [
+      firefox_referral_rollout_155.branch
+    ]
+    filters:
+      firefox_referral_rollout_155.metric: 'uri_count'
       firefox_referral_rollout_155.statistic: mean
     row: 0
     col: 12
@@ -112,24 +112,26 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: URI Count
-    name: URI Count_mean
+  - title: Memory Total
+    name: Memory Total_percentile
     note_state: expanded
     note_display: above
-    note_text: Mean
+    note_text: Percentile
     explore: firefox_referral_rollout_155
-    type: looker_line
+    type: "ci-line-chart"
     fields: [
       firefox_referral_rollout_155.submission_date,
       firefox_referral_rollout_155.branch,
+      firefox_referral_rollout_155.upper,
+      firefox_referral_rollout_155.lower,
       firefox_referral_rollout_155.point
     ]
     pivots: [
       firefox_referral_rollout_155.branch
     ]
     filters:
-      firefox_referral_rollout_155.metric: 'uri_count'
-      firefox_referral_rollout_155.statistic: mean
+      firefox_referral_rollout_155.metric: 'memory_total'
+      firefox_referral_rollout_155.statistic: percentile
     row: 10
     col: 12
     width: 12
@@ -142,6 +144,7 @@
     show_grid: true
     listen:
       Date: firefox_referral_rollout_155.submission_date
+      Percentile: firefox_referral_rollout_155.parameter
       
     enabled: "#3FE1B0"
     disabled: "#0060E0"
@@ -214,6 +217,40 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
+  - title: Retained
+    name: Retained_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: firefox_referral_rollout_155
+    type: looker_line
+    fields: [
+      firefox_referral_rollout_155.submission_date,
+      firefox_referral_rollout_155.branch,
+      firefox_referral_rollout_155.point
+    ]
+    pivots: [
+      firefox_referral_rollout_155.branch
+    ]
+    filters:
+      firefox_referral_rollout_155.metric: 'retained'
+      firefox_referral_rollout_155.statistic: mean
+    row: 30
+    col: 0
+    width: 12
+    height: 8
+    field_x: firefox_referral_rollout_155.submission_date
+    field_y: firefox_referral_rollout_155.point
+    log_scale: false
+    ci_lower: firefox_referral_rollout_155.lower
+    ci_upper: firefox_referral_rollout_155.upper
+    show_grid: true
+    listen:
+      Date: firefox_referral_rollout_155.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
   - title: Active Hours
     name: Active Hours_mean
     note_state: expanded
@@ -233,42 +270,6 @@
       firefox_referral_rollout_155.metric: 'active_hours'
       firefox_referral_rollout_155.statistic: mean
     row: 30
-    col: 0
-    width: 12
-    height: 8
-    field_x: firefox_referral_rollout_155.submission_date
-    field_y: firefox_referral_rollout_155.point
-    log_scale: false
-    ci_lower: firefox_referral_rollout_155.lower
-    ci_upper: firefox_referral_rollout_155.upper
-    show_grid: true
-    listen:
-      Date: firefox_referral_rollout_155.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Memory Total
-    name: Memory Total_percentile
-    note_state: expanded
-    note_display: above
-    note_text: Percentile
-    explore: firefox_referral_rollout_155
-    type: "ci-line-chart"
-    fields: [
-      firefox_referral_rollout_155.submission_date,
-      firefox_referral_rollout_155.branch,
-      firefox_referral_rollout_155.upper,
-      firefox_referral_rollout_155.lower,
-      firefox_referral_rollout_155.point
-    ]
-    pivots: [
-      firefox_referral_rollout_155.branch
-    ]
-    filters:
-      firefox_referral_rollout_155.metric: 'memory_total'
-      firefox_referral_rollout_155.statistic: percentile
-    row: 30
     col: 12
     width: 12
     height: 8
@@ -280,7 +281,6 @@
     show_grid: true
     listen:
       Date: firefox_referral_rollout_155.submission_date
-      Percentile: firefox_referral_rollout_155.parameter
       
     enabled: "#3FE1B0"
     disabled: "#0060E0"

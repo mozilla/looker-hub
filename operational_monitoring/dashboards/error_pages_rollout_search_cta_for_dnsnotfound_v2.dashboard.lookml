@@ -10,40 +10,6 @@
   preferred_viewer: dashboards-next
 
   elements:
-  - title: Retained
-    name: Retained_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: error_pages_rollout_search_cta_for_dnsnotfound_v2
-    type: looker_line
-    fields: [
-      error_pages_rollout_search_cta_for_dnsnotfound_v2.submission_date,
-      error_pages_rollout_search_cta_for_dnsnotfound_v2.branch,
-      error_pages_rollout_search_cta_for_dnsnotfound_v2.point
-    ]
-    pivots: [
-      error_pages_rollout_search_cta_for_dnsnotfound_v2.branch
-    ]
-    filters:
-      error_pages_rollout_search_cta_for_dnsnotfound_v2.metric: 'retained'
-      error_pages_rollout_search_cta_for_dnsnotfound_v2.statistic: mean
-    row: 0
-    col: 0
-    width: 12
-    height: 8
-    field_x: error_pages_rollout_search_cta_for_dnsnotfound_v2.submission_date
-    field_y: error_pages_rollout_search_cta_for_dnsnotfound_v2.point
-    log_scale: false
-    ci_lower: error_pages_rollout_search_cta_for_dnsnotfound_v2.lower
-    ci_upper: error_pages_rollout_search_cta_for_dnsnotfound_v2.upper
-    show_grid: true
-    listen:
-      Date: error_pages_rollout_search_cta_for_dnsnotfound_v2.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
   - title: Ad Clicks
     name: Ad Clicks_mean
     note_state: expanded
@@ -61,6 +27,40 @@
     ]
     filters:
       error_pages_rollout_search_cta_for_dnsnotfound_v2.metric: 'ad_clicks'
+      error_pages_rollout_search_cta_for_dnsnotfound_v2.statistic: mean
+    row: 0
+    col: 0
+    width: 12
+    height: 8
+    field_x: error_pages_rollout_search_cta_for_dnsnotfound_v2.submission_date
+    field_y: error_pages_rollout_search_cta_for_dnsnotfound_v2.point
+    log_scale: false
+    ci_lower: error_pages_rollout_search_cta_for_dnsnotfound_v2.lower
+    ci_upper: error_pages_rollout_search_cta_for_dnsnotfound_v2.upper
+    show_grid: true
+    listen:
+      Date: error_pages_rollout_search_cta_for_dnsnotfound_v2.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: URI Count
+    name: URI Count_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: error_pages_rollout_search_cta_for_dnsnotfound_v2
+    type: looker_line
+    fields: [
+      error_pages_rollout_search_cta_for_dnsnotfound_v2.submission_date,
+      error_pages_rollout_search_cta_for_dnsnotfound_v2.branch,
+      error_pages_rollout_search_cta_for_dnsnotfound_v2.point
+    ]
+    pivots: [
+      error_pages_rollout_search_cta_for_dnsnotfound_v2.branch
+    ]
+    filters:
+      error_pages_rollout_search_cta_for_dnsnotfound_v2.metric: 'uri_count'
       error_pages_rollout_search_cta_for_dnsnotfound_v2.statistic: mean
     row: 0
     col: 12
@@ -112,24 +112,26 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: URI Count
-    name: URI Count_mean
+  - title: Memory Total
+    name: Memory Total_percentile
     note_state: expanded
     note_display: above
-    note_text: Mean
+    note_text: Percentile
     explore: error_pages_rollout_search_cta_for_dnsnotfound_v2
-    type: looker_line
+    type: "ci-line-chart"
     fields: [
       error_pages_rollout_search_cta_for_dnsnotfound_v2.submission_date,
       error_pages_rollout_search_cta_for_dnsnotfound_v2.branch,
+      error_pages_rollout_search_cta_for_dnsnotfound_v2.upper,
+      error_pages_rollout_search_cta_for_dnsnotfound_v2.lower,
       error_pages_rollout_search_cta_for_dnsnotfound_v2.point
     ]
     pivots: [
       error_pages_rollout_search_cta_for_dnsnotfound_v2.branch
     ]
     filters:
-      error_pages_rollout_search_cta_for_dnsnotfound_v2.metric: 'uri_count'
-      error_pages_rollout_search_cta_for_dnsnotfound_v2.statistic: mean
+      error_pages_rollout_search_cta_for_dnsnotfound_v2.metric: 'memory_total'
+      error_pages_rollout_search_cta_for_dnsnotfound_v2.statistic: percentile
     row: 10
     col: 12
     width: 12
@@ -142,6 +144,7 @@
     show_grid: true
     listen:
       Date: error_pages_rollout_search_cta_for_dnsnotfound_v2.submission_date
+      Percentile: error_pages_rollout_search_cta_for_dnsnotfound_v2.parameter
       
     enabled: "#3FE1B0"
     disabled: "#0060E0"
@@ -214,6 +217,40 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
+  - title: Retained
+    name: Retained_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: error_pages_rollout_search_cta_for_dnsnotfound_v2
+    type: looker_line
+    fields: [
+      error_pages_rollout_search_cta_for_dnsnotfound_v2.submission_date,
+      error_pages_rollout_search_cta_for_dnsnotfound_v2.branch,
+      error_pages_rollout_search_cta_for_dnsnotfound_v2.point
+    ]
+    pivots: [
+      error_pages_rollout_search_cta_for_dnsnotfound_v2.branch
+    ]
+    filters:
+      error_pages_rollout_search_cta_for_dnsnotfound_v2.metric: 'retained'
+      error_pages_rollout_search_cta_for_dnsnotfound_v2.statistic: mean
+    row: 30
+    col: 0
+    width: 12
+    height: 8
+    field_x: error_pages_rollout_search_cta_for_dnsnotfound_v2.submission_date
+    field_y: error_pages_rollout_search_cta_for_dnsnotfound_v2.point
+    log_scale: false
+    ci_lower: error_pages_rollout_search_cta_for_dnsnotfound_v2.lower
+    ci_upper: error_pages_rollout_search_cta_for_dnsnotfound_v2.upper
+    show_grid: true
+    listen:
+      Date: error_pages_rollout_search_cta_for_dnsnotfound_v2.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
   - title: Active Hours
     name: Active Hours_mean
     note_state: expanded
@@ -233,42 +270,6 @@
       error_pages_rollout_search_cta_for_dnsnotfound_v2.metric: 'active_hours'
       error_pages_rollout_search_cta_for_dnsnotfound_v2.statistic: mean
     row: 30
-    col: 0
-    width: 12
-    height: 8
-    field_x: error_pages_rollout_search_cta_for_dnsnotfound_v2.submission_date
-    field_y: error_pages_rollout_search_cta_for_dnsnotfound_v2.point
-    log_scale: false
-    ci_lower: error_pages_rollout_search_cta_for_dnsnotfound_v2.lower
-    ci_upper: error_pages_rollout_search_cta_for_dnsnotfound_v2.upper
-    show_grid: true
-    listen:
-      Date: error_pages_rollout_search_cta_for_dnsnotfound_v2.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Memory Total
-    name: Memory Total_percentile
-    note_state: expanded
-    note_display: above
-    note_text: Percentile
-    explore: error_pages_rollout_search_cta_for_dnsnotfound_v2
-    type: "ci-line-chart"
-    fields: [
-      error_pages_rollout_search_cta_for_dnsnotfound_v2.submission_date,
-      error_pages_rollout_search_cta_for_dnsnotfound_v2.branch,
-      error_pages_rollout_search_cta_for_dnsnotfound_v2.upper,
-      error_pages_rollout_search_cta_for_dnsnotfound_v2.lower,
-      error_pages_rollout_search_cta_for_dnsnotfound_v2.point
-    ]
-    pivots: [
-      error_pages_rollout_search_cta_for_dnsnotfound_v2.branch
-    ]
-    filters:
-      error_pages_rollout_search_cta_for_dnsnotfound_v2.metric: 'memory_total'
-      error_pages_rollout_search_cta_for_dnsnotfound_v2.statistic: percentile
-    row: 30
     col: 12
     width: 12
     height: 8
@@ -280,7 +281,6 @@
     show_grid: true
     listen:
       Date: error_pages_rollout_search_cta_for_dnsnotfound_v2.submission_date
-      Percentile: error_pages_rollout_search_cta_for_dnsnotfound_v2.parameter
       
     enabled: "#3FE1B0"
     disabled: "#0060E0"

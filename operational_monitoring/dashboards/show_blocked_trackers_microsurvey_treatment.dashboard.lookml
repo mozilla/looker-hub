@@ -10,40 +10,6 @@
   preferred_viewer: dashboards-next
 
   elements:
-  - title: Retained
-    name: Retained_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: show_blocked_trackers_microsurvey_treatment
-    type: looker_line
-    fields: [
-      show_blocked_trackers_microsurvey_treatment.submission_date,
-      show_blocked_trackers_microsurvey_treatment.branch,
-      show_blocked_trackers_microsurvey_treatment.point
-    ]
-    pivots: [
-      show_blocked_trackers_microsurvey_treatment.branch
-    ]
-    filters:
-      show_blocked_trackers_microsurvey_treatment.metric: 'retained'
-      show_blocked_trackers_microsurvey_treatment.statistic: mean
-    row: 0
-    col: 0
-    width: 12
-    height: 8
-    field_x: show_blocked_trackers_microsurvey_treatment.submission_date
-    field_y: show_blocked_trackers_microsurvey_treatment.point
-    log_scale: false
-    ci_lower: show_blocked_trackers_microsurvey_treatment.lower
-    ci_upper: show_blocked_trackers_microsurvey_treatment.upper
-    show_grid: true
-    listen:
-      Date: show_blocked_trackers_microsurvey_treatment.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
   - title: Ad Clicks
     name: Ad Clicks_mean
     note_state: expanded
@@ -61,6 +27,40 @@
     ]
     filters:
       show_blocked_trackers_microsurvey_treatment.metric: 'ad_clicks'
+      show_blocked_trackers_microsurvey_treatment.statistic: mean
+    row: 0
+    col: 0
+    width: 12
+    height: 8
+    field_x: show_blocked_trackers_microsurvey_treatment.submission_date
+    field_y: show_blocked_trackers_microsurvey_treatment.point
+    log_scale: false
+    ci_lower: show_blocked_trackers_microsurvey_treatment.lower
+    ci_upper: show_blocked_trackers_microsurvey_treatment.upper
+    show_grid: true
+    listen:
+      Date: show_blocked_trackers_microsurvey_treatment.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: URI Count
+    name: URI Count_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: show_blocked_trackers_microsurvey_treatment
+    type: looker_line
+    fields: [
+      show_blocked_trackers_microsurvey_treatment.submission_date,
+      show_blocked_trackers_microsurvey_treatment.branch,
+      show_blocked_trackers_microsurvey_treatment.point
+    ]
+    pivots: [
+      show_blocked_trackers_microsurvey_treatment.branch
+    ]
+    filters:
+      show_blocked_trackers_microsurvey_treatment.metric: 'uri_count'
       show_blocked_trackers_microsurvey_treatment.statistic: mean
     row: 0
     col: 12
@@ -112,24 +112,26 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: URI Count
-    name: URI Count_mean
+  - title: Memory Total
+    name: Memory Total_percentile
     note_state: expanded
     note_display: above
-    note_text: Mean
+    note_text: Percentile
     explore: show_blocked_trackers_microsurvey_treatment
-    type: looker_line
+    type: "ci-line-chart"
     fields: [
       show_blocked_trackers_microsurvey_treatment.submission_date,
       show_blocked_trackers_microsurvey_treatment.branch,
+      show_blocked_trackers_microsurvey_treatment.upper,
+      show_blocked_trackers_microsurvey_treatment.lower,
       show_blocked_trackers_microsurvey_treatment.point
     ]
     pivots: [
       show_blocked_trackers_microsurvey_treatment.branch
     ]
     filters:
-      show_blocked_trackers_microsurvey_treatment.metric: 'uri_count'
-      show_blocked_trackers_microsurvey_treatment.statistic: mean
+      show_blocked_trackers_microsurvey_treatment.metric: 'memory_total'
+      show_blocked_trackers_microsurvey_treatment.statistic: percentile
     row: 10
     col: 12
     width: 12
@@ -142,6 +144,7 @@
     show_grid: true
     listen:
       Date: show_blocked_trackers_microsurvey_treatment.submission_date
+      Percentile: show_blocked_trackers_microsurvey_treatment.parameter
       
     enabled: "#3FE1B0"
     disabled: "#0060E0"
@@ -214,6 +217,40 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
+  - title: Retained
+    name: Retained_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: show_blocked_trackers_microsurvey_treatment
+    type: looker_line
+    fields: [
+      show_blocked_trackers_microsurvey_treatment.submission_date,
+      show_blocked_trackers_microsurvey_treatment.branch,
+      show_blocked_trackers_microsurvey_treatment.point
+    ]
+    pivots: [
+      show_blocked_trackers_microsurvey_treatment.branch
+    ]
+    filters:
+      show_blocked_trackers_microsurvey_treatment.metric: 'retained'
+      show_blocked_trackers_microsurvey_treatment.statistic: mean
+    row: 30
+    col: 0
+    width: 12
+    height: 8
+    field_x: show_blocked_trackers_microsurvey_treatment.submission_date
+    field_y: show_blocked_trackers_microsurvey_treatment.point
+    log_scale: false
+    ci_lower: show_blocked_trackers_microsurvey_treatment.lower
+    ci_upper: show_blocked_trackers_microsurvey_treatment.upper
+    show_grid: true
+    listen:
+      Date: show_blocked_trackers_microsurvey_treatment.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
   - title: Active Hours
     name: Active Hours_mean
     note_state: expanded
@@ -233,42 +270,6 @@
       show_blocked_trackers_microsurvey_treatment.metric: 'active_hours'
       show_blocked_trackers_microsurvey_treatment.statistic: mean
     row: 30
-    col: 0
-    width: 12
-    height: 8
-    field_x: show_blocked_trackers_microsurvey_treatment.submission_date
-    field_y: show_blocked_trackers_microsurvey_treatment.point
-    log_scale: false
-    ci_lower: show_blocked_trackers_microsurvey_treatment.lower
-    ci_upper: show_blocked_trackers_microsurvey_treatment.upper
-    show_grid: true
-    listen:
-      Date: show_blocked_trackers_microsurvey_treatment.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Memory Total
-    name: Memory Total_percentile
-    note_state: expanded
-    note_display: above
-    note_text: Percentile
-    explore: show_blocked_trackers_microsurvey_treatment
-    type: "ci-line-chart"
-    fields: [
-      show_blocked_trackers_microsurvey_treatment.submission_date,
-      show_blocked_trackers_microsurvey_treatment.branch,
-      show_blocked_trackers_microsurvey_treatment.upper,
-      show_blocked_trackers_microsurvey_treatment.lower,
-      show_blocked_trackers_microsurvey_treatment.point
-    ]
-    pivots: [
-      show_blocked_trackers_microsurvey_treatment.branch
-    ]
-    filters:
-      show_blocked_trackers_microsurvey_treatment.metric: 'memory_total'
-      show_blocked_trackers_microsurvey_treatment.statistic: percentile
-    row: 30
     col: 12
     width: 12
     height: 8
@@ -280,7 +281,6 @@
     show_grid: true
     listen:
       Date: show_blocked_trackers_microsurvey_treatment.submission_date
-      Percentile: show_blocked_trackers_microsurvey_treatment.parameter
       
     enabled: "#3FE1B0"
     disabled: "#0060E0"

@@ -10,40 +10,6 @@
   preferred_viewer: dashboards-next
 
   elements:
-  - title: Retained
-    name: Retained_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140
-    type: looker_line
-    fields: [
-      dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.submission_date,
-      dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.branch,
-      dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.point
-    ]
-    pivots: [
-      dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.branch
-    ]
-    filters:
-      dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.metric: 'retained'
-      dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.statistic: mean
-    row: 0
-    col: 0
-    width: 12
-    height: 8
-    field_x: dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.submission_date
-    field_y: dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.point
-    log_scale: false
-    ci_lower: dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.lower
-    ci_upper: dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.upper
-    show_grid: true
-    listen:
-      Date: dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
   - title: Ad Clicks
     name: Ad Clicks_mean
     note_state: expanded
@@ -61,6 +27,40 @@
     ]
     filters:
       dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.metric: 'ad_clicks'
+      dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.statistic: mean
+    row: 0
+    col: 0
+    width: 12
+    height: 8
+    field_x: dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.submission_date
+    field_y: dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.point
+    log_scale: false
+    ci_lower: dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.lower
+    ci_upper: dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.upper
+    show_grid: true
+    listen:
+      Date: dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: URI Count
+    name: URI Count_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140
+    type: looker_line
+    fields: [
+      dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.submission_date,
+      dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.branch,
+      dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.point
+    ]
+    pivots: [
+      dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.branch
+    ]
+    filters:
+      dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.metric: 'uri_count'
       dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.statistic: mean
     row: 0
     col: 12
@@ -112,24 +112,26 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: URI Count
-    name: URI Count_mean
+  - title: Memory Total
+    name: Memory Total_percentile
     note_state: expanded
     note_display: above
-    note_text: Mean
+    note_text: Percentile
     explore: dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140
-    type: looker_line
+    type: "ci-line-chart"
     fields: [
       dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.submission_date,
       dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.branch,
+      dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.upper,
+      dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.lower,
       dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.point
     ]
     pivots: [
       dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.branch
     ]
     filters:
-      dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.metric: 'uri_count'
-      dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.statistic: mean
+      dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.metric: 'memory_total'
+      dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.statistic: percentile
     row: 10
     col: 12
     width: 12
@@ -142,6 +144,7 @@
     show_grid: true
     listen:
       Date: dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.submission_date
+      Percentile: dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.parameter
       
     enabled: "#3FE1B0"
     disabled: "#0060E0"
@@ -214,6 +217,40 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
+  - title: Retained
+    name: Retained_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140
+    type: looker_line
+    fields: [
+      dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.submission_date,
+      dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.branch,
+      dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.point
+    ]
+    pivots: [
+      dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.branch
+    ]
+    filters:
+      dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.metric: 'retained'
+      dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.statistic: mean
+    row: 30
+    col: 0
+    width: 12
+    height: 8
+    field_x: dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.submission_date
+    field_y: dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.point
+    log_scale: false
+    ci_lower: dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.lower
+    ci_upper: dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.upper
+    show_grid: true
+    listen:
+      Date: dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
   - title: Active Hours
     name: Active Hours_mean
     note_state: expanded
@@ -233,42 +270,6 @@
       dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.metric: 'active_hours'
       dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.statistic: mean
     row: 30
-    col: 0
-    width: 12
-    height: 8
-    field_x: dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.submission_date
-    field_y: dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.point
-    log_scale: false
-    ci_lower: dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.lower
-    ci_upper: dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.upper
-    show_grid: true
-    listen:
-      Date: dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Memory Total
-    name: Memory Total_percentile
-    note_state: expanded
-    note_display: above
-    note_text: Percentile
-    explore: dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140
-    type: "ci-line-chart"
-    fields: [
-      dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.submission_date,
-      dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.branch,
-      dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.upper,
-      dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.lower,
-      dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.point
-    ]
-    pivots: [
-      dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.branch
-    ]
-    filters:
-      dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.metric: 'memory_total'
-      dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.statistic: percentile
-    row: 30
     col: 12
     width: 12
     height: 8
@@ -280,7 +281,6 @@
     show_grid: true
     listen:
       Date: dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.submission_date
-      Percentile: dtls_12_rollout_rollback_for_webrtc_control_rollout_esr140.parameter
       
     enabled: "#3FE1B0"
     disabled: "#0060E0"

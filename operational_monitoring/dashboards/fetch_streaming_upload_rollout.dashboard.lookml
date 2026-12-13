@@ -10,40 +10,6 @@
   preferred_viewer: dashboards-next
 
   elements:
-  - title: Retained
-    name: Retained_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: fetch_streaming_upload_rollout
-    type: looker_line
-    fields: [
-      fetch_streaming_upload_rollout.submission_date,
-      fetch_streaming_upload_rollout.branch,
-      fetch_streaming_upload_rollout.point
-    ]
-    pivots: [
-      fetch_streaming_upload_rollout.branch
-    ]
-    filters:
-      fetch_streaming_upload_rollout.metric: 'retained'
-      fetch_streaming_upload_rollout.statistic: mean
-    row: 0
-    col: 0
-    width: 12
-    height: 8
-    field_x: fetch_streaming_upload_rollout.submission_date
-    field_y: fetch_streaming_upload_rollout.point
-    log_scale: false
-    ci_lower: fetch_streaming_upload_rollout.lower
-    ci_upper: fetch_streaming_upload_rollout.upper
-    show_grid: true
-    listen:
-      Date: fetch_streaming_upload_rollout.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
   - title: Ad Clicks
     name: Ad Clicks_mean
     note_state: expanded
@@ -61,6 +27,40 @@
     ]
     filters:
       fetch_streaming_upload_rollout.metric: 'ad_clicks'
+      fetch_streaming_upload_rollout.statistic: mean
+    row: 0
+    col: 0
+    width: 12
+    height: 8
+    field_x: fetch_streaming_upload_rollout.submission_date
+    field_y: fetch_streaming_upload_rollout.point
+    log_scale: false
+    ci_lower: fetch_streaming_upload_rollout.lower
+    ci_upper: fetch_streaming_upload_rollout.upper
+    show_grid: true
+    listen:
+      Date: fetch_streaming_upload_rollout.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: URI Count
+    name: URI Count_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: fetch_streaming_upload_rollout
+    type: looker_line
+    fields: [
+      fetch_streaming_upload_rollout.submission_date,
+      fetch_streaming_upload_rollout.branch,
+      fetch_streaming_upload_rollout.point
+    ]
+    pivots: [
+      fetch_streaming_upload_rollout.branch
+    ]
+    filters:
+      fetch_streaming_upload_rollout.metric: 'uri_count'
       fetch_streaming_upload_rollout.statistic: mean
     row: 0
     col: 12
@@ -112,24 +112,26 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: URI Count
-    name: URI Count_mean
+  - title: Memory Total
+    name: Memory Total_percentile
     note_state: expanded
     note_display: above
-    note_text: Mean
+    note_text: Percentile
     explore: fetch_streaming_upload_rollout
-    type: looker_line
+    type: "ci-line-chart"
     fields: [
       fetch_streaming_upload_rollout.submission_date,
       fetch_streaming_upload_rollout.branch,
+      fetch_streaming_upload_rollout.upper,
+      fetch_streaming_upload_rollout.lower,
       fetch_streaming_upload_rollout.point
     ]
     pivots: [
       fetch_streaming_upload_rollout.branch
     ]
     filters:
-      fetch_streaming_upload_rollout.metric: 'uri_count'
-      fetch_streaming_upload_rollout.statistic: mean
+      fetch_streaming_upload_rollout.metric: 'memory_total'
+      fetch_streaming_upload_rollout.statistic: percentile
     row: 10
     col: 12
     width: 12
@@ -142,6 +144,7 @@
     show_grid: true
     listen:
       Date: fetch_streaming_upload_rollout.submission_date
+      Percentile: fetch_streaming_upload_rollout.parameter
       
     enabled: "#3FE1B0"
     disabled: "#0060E0"
@@ -214,6 +217,40 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
+  - title: Retained
+    name: Retained_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: fetch_streaming_upload_rollout
+    type: looker_line
+    fields: [
+      fetch_streaming_upload_rollout.submission_date,
+      fetch_streaming_upload_rollout.branch,
+      fetch_streaming_upload_rollout.point
+    ]
+    pivots: [
+      fetch_streaming_upload_rollout.branch
+    ]
+    filters:
+      fetch_streaming_upload_rollout.metric: 'retained'
+      fetch_streaming_upload_rollout.statistic: mean
+    row: 30
+    col: 0
+    width: 12
+    height: 8
+    field_x: fetch_streaming_upload_rollout.submission_date
+    field_y: fetch_streaming_upload_rollout.point
+    log_scale: false
+    ci_lower: fetch_streaming_upload_rollout.lower
+    ci_upper: fetch_streaming_upload_rollout.upper
+    show_grid: true
+    listen:
+      Date: fetch_streaming_upload_rollout.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
   - title: Active Hours
     name: Active Hours_mean
     note_state: expanded
@@ -233,42 +270,6 @@
       fetch_streaming_upload_rollout.metric: 'active_hours'
       fetch_streaming_upload_rollout.statistic: mean
     row: 30
-    col: 0
-    width: 12
-    height: 8
-    field_x: fetch_streaming_upload_rollout.submission_date
-    field_y: fetch_streaming_upload_rollout.point
-    log_scale: false
-    ci_lower: fetch_streaming_upload_rollout.lower
-    ci_upper: fetch_streaming_upload_rollout.upper
-    show_grid: true
-    listen:
-      Date: fetch_streaming_upload_rollout.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Memory Total
-    name: Memory Total_percentile
-    note_state: expanded
-    note_display: above
-    note_text: Percentile
-    explore: fetch_streaming_upload_rollout
-    type: "ci-line-chart"
-    fields: [
-      fetch_streaming_upload_rollout.submission_date,
-      fetch_streaming_upload_rollout.branch,
-      fetch_streaming_upload_rollout.upper,
-      fetch_streaming_upload_rollout.lower,
-      fetch_streaming_upload_rollout.point
-    ]
-    pivots: [
-      fetch_streaming_upload_rollout.branch
-    ]
-    filters:
-      fetch_streaming_upload_rollout.metric: 'memory_total'
-      fetch_streaming_upload_rollout.statistic: percentile
-    row: 30
     col: 12
     width: 12
     height: 8
@@ -280,7 +281,6 @@
     show_grid: true
     listen:
       Date: fetch_streaming_upload_rollout.submission_date
-      Percentile: fetch_streaming_upload_rollout.parameter
       
     enabled: "#3FE1B0"
     disabled: "#0060E0"
