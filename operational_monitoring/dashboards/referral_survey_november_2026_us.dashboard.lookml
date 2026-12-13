@@ -10,40 +10,6 @@
   preferred_viewer: dashboards-next
 
   elements:
-  - title: Retained
-    name: Retained_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: referral_survey_november_2026_us
-    type: looker_line
-    fields: [
-      referral_survey_november_2026_us.submission_date,
-      referral_survey_november_2026_us.branch,
-      referral_survey_november_2026_us.point
-    ]
-    pivots: [
-      referral_survey_november_2026_us.branch
-    ]
-    filters:
-      referral_survey_november_2026_us.metric: 'retained'
-      referral_survey_november_2026_us.statistic: mean
-    row: 0
-    col: 0
-    width: 12
-    height: 8
-    field_x: referral_survey_november_2026_us.submission_date
-    field_y: referral_survey_november_2026_us.point
-    log_scale: false
-    ci_lower: referral_survey_november_2026_us.lower
-    ci_upper: referral_survey_november_2026_us.upper
-    show_grid: true
-    listen:
-      Date: referral_survey_november_2026_us.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
   - title: Ad Clicks
     name: Ad Clicks_mean
     note_state: expanded
@@ -61,6 +27,40 @@
     ]
     filters:
       referral_survey_november_2026_us.metric: 'ad_clicks'
+      referral_survey_november_2026_us.statistic: mean
+    row: 0
+    col: 0
+    width: 12
+    height: 8
+    field_x: referral_survey_november_2026_us.submission_date
+    field_y: referral_survey_november_2026_us.point
+    log_scale: false
+    ci_lower: referral_survey_november_2026_us.lower
+    ci_upper: referral_survey_november_2026_us.upper
+    show_grid: true
+    listen:
+      Date: referral_survey_november_2026_us.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: URI Count
+    name: URI Count_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: referral_survey_november_2026_us
+    type: looker_line
+    fields: [
+      referral_survey_november_2026_us.submission_date,
+      referral_survey_november_2026_us.branch,
+      referral_survey_november_2026_us.point
+    ]
+    pivots: [
+      referral_survey_november_2026_us.branch
+    ]
+    filters:
+      referral_survey_november_2026_us.metric: 'uri_count'
       referral_survey_november_2026_us.statistic: mean
     row: 0
     col: 12
@@ -112,24 +112,26 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: URI Count
-    name: URI Count_mean
+  - title: Memory Total
+    name: Memory Total_percentile
     note_state: expanded
     note_display: above
-    note_text: Mean
+    note_text: Percentile
     explore: referral_survey_november_2026_us
-    type: looker_line
+    type: "ci-line-chart"
     fields: [
       referral_survey_november_2026_us.submission_date,
       referral_survey_november_2026_us.branch,
+      referral_survey_november_2026_us.upper,
+      referral_survey_november_2026_us.lower,
       referral_survey_november_2026_us.point
     ]
     pivots: [
       referral_survey_november_2026_us.branch
     ]
     filters:
-      referral_survey_november_2026_us.metric: 'uri_count'
-      referral_survey_november_2026_us.statistic: mean
+      referral_survey_november_2026_us.metric: 'memory_total'
+      referral_survey_november_2026_us.statistic: percentile
     row: 10
     col: 12
     width: 12
@@ -142,6 +144,7 @@
     show_grid: true
     listen:
       Date: referral_survey_november_2026_us.submission_date
+      Percentile: referral_survey_november_2026_us.parameter
       
     enabled: "#3FE1B0"
     disabled: "#0060E0"
@@ -214,6 +217,40 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
+  - title: Retained
+    name: Retained_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: referral_survey_november_2026_us
+    type: looker_line
+    fields: [
+      referral_survey_november_2026_us.submission_date,
+      referral_survey_november_2026_us.branch,
+      referral_survey_november_2026_us.point
+    ]
+    pivots: [
+      referral_survey_november_2026_us.branch
+    ]
+    filters:
+      referral_survey_november_2026_us.metric: 'retained'
+      referral_survey_november_2026_us.statistic: mean
+    row: 30
+    col: 0
+    width: 12
+    height: 8
+    field_x: referral_survey_november_2026_us.submission_date
+    field_y: referral_survey_november_2026_us.point
+    log_scale: false
+    ci_lower: referral_survey_november_2026_us.lower
+    ci_upper: referral_survey_november_2026_us.upper
+    show_grid: true
+    listen:
+      Date: referral_survey_november_2026_us.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
   - title: Active Hours
     name: Active Hours_mean
     note_state: expanded
@@ -233,42 +270,6 @@
       referral_survey_november_2026_us.metric: 'active_hours'
       referral_survey_november_2026_us.statistic: mean
     row: 30
-    col: 0
-    width: 12
-    height: 8
-    field_x: referral_survey_november_2026_us.submission_date
-    field_y: referral_survey_november_2026_us.point
-    log_scale: false
-    ci_lower: referral_survey_november_2026_us.lower
-    ci_upper: referral_survey_november_2026_us.upper
-    show_grid: true
-    listen:
-      Date: referral_survey_november_2026_us.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Memory Total
-    name: Memory Total_percentile
-    note_state: expanded
-    note_display: above
-    note_text: Percentile
-    explore: referral_survey_november_2026_us
-    type: "ci-line-chart"
-    fields: [
-      referral_survey_november_2026_us.submission_date,
-      referral_survey_november_2026_us.branch,
-      referral_survey_november_2026_us.upper,
-      referral_survey_november_2026_us.lower,
-      referral_survey_november_2026_us.point
-    ]
-    pivots: [
-      referral_survey_november_2026_us.branch
-    ]
-    filters:
-      referral_survey_november_2026_us.metric: 'memory_total'
-      referral_survey_november_2026_us.statistic: percentile
-    row: 30
     col: 12
     width: 12
     height: 8
@@ -280,7 +281,6 @@
     show_grid: true
     listen:
       Date: referral_survey_november_2026_us.submission_date
-      Percentile: referral_survey_november_2026_us.parameter
       
     enabled: "#3FE1B0"
     disabled: "#0060E0"

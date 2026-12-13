@@ -10,40 +10,6 @@
   preferred_viewer: dashboards-next
 
   elements:
-  - title: Retained
-    name: Retained_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: hnt_content_market_widget_experiment_targeting_de_de_only
-    type: looker_line
-    fields: [
-      hnt_content_market_widget_experiment_targeting_de_de_only.submission_date,
-      hnt_content_market_widget_experiment_targeting_de_de_only.branch,
-      hnt_content_market_widget_experiment_targeting_de_de_only.point
-    ]
-    pivots: [
-      hnt_content_market_widget_experiment_targeting_de_de_only.branch
-    ]
-    filters:
-      hnt_content_market_widget_experiment_targeting_de_de_only.metric: 'retained'
-      hnt_content_market_widget_experiment_targeting_de_de_only.statistic: mean
-    row: 0
-    col: 0
-    width: 12
-    height: 8
-    field_x: hnt_content_market_widget_experiment_targeting_de_de_only.submission_date
-    field_y: hnt_content_market_widget_experiment_targeting_de_de_only.point
-    log_scale: false
-    ci_lower: hnt_content_market_widget_experiment_targeting_de_de_only.lower
-    ci_upper: hnt_content_market_widget_experiment_targeting_de_de_only.upper
-    show_grid: true
-    listen:
-      Date: hnt_content_market_widget_experiment_targeting_de_de_only.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
   - title: Ad Clicks
     name: Ad Clicks_mean
     note_state: expanded
@@ -61,6 +27,40 @@
     ]
     filters:
       hnt_content_market_widget_experiment_targeting_de_de_only.metric: 'ad_clicks'
+      hnt_content_market_widget_experiment_targeting_de_de_only.statistic: mean
+    row: 0
+    col: 0
+    width: 12
+    height: 8
+    field_x: hnt_content_market_widget_experiment_targeting_de_de_only.submission_date
+    field_y: hnt_content_market_widget_experiment_targeting_de_de_only.point
+    log_scale: false
+    ci_lower: hnt_content_market_widget_experiment_targeting_de_de_only.lower
+    ci_upper: hnt_content_market_widget_experiment_targeting_de_de_only.upper
+    show_grid: true
+    listen:
+      Date: hnt_content_market_widget_experiment_targeting_de_de_only.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: URI Count
+    name: URI Count_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: hnt_content_market_widget_experiment_targeting_de_de_only
+    type: looker_line
+    fields: [
+      hnt_content_market_widget_experiment_targeting_de_de_only.submission_date,
+      hnt_content_market_widget_experiment_targeting_de_de_only.branch,
+      hnt_content_market_widget_experiment_targeting_de_de_only.point
+    ]
+    pivots: [
+      hnt_content_market_widget_experiment_targeting_de_de_only.branch
+    ]
+    filters:
+      hnt_content_market_widget_experiment_targeting_de_de_only.metric: 'uri_count'
       hnt_content_market_widget_experiment_targeting_de_de_only.statistic: mean
     row: 0
     col: 12
@@ -112,24 +112,26 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: URI Count
-    name: URI Count_mean
+  - title: Memory Total
+    name: Memory Total_percentile
     note_state: expanded
     note_display: above
-    note_text: Mean
+    note_text: Percentile
     explore: hnt_content_market_widget_experiment_targeting_de_de_only
-    type: looker_line
+    type: "ci-line-chart"
     fields: [
       hnt_content_market_widget_experiment_targeting_de_de_only.submission_date,
       hnt_content_market_widget_experiment_targeting_de_de_only.branch,
+      hnt_content_market_widget_experiment_targeting_de_de_only.upper,
+      hnt_content_market_widget_experiment_targeting_de_de_only.lower,
       hnt_content_market_widget_experiment_targeting_de_de_only.point
     ]
     pivots: [
       hnt_content_market_widget_experiment_targeting_de_de_only.branch
     ]
     filters:
-      hnt_content_market_widget_experiment_targeting_de_de_only.metric: 'uri_count'
-      hnt_content_market_widget_experiment_targeting_de_de_only.statistic: mean
+      hnt_content_market_widget_experiment_targeting_de_de_only.metric: 'memory_total'
+      hnt_content_market_widget_experiment_targeting_de_de_only.statistic: percentile
     row: 10
     col: 12
     width: 12
@@ -142,6 +144,7 @@
     show_grid: true
     listen:
       Date: hnt_content_market_widget_experiment_targeting_de_de_only.submission_date
+      Percentile: hnt_content_market_widget_experiment_targeting_de_de_only.parameter
       
     enabled: "#3FE1B0"
     disabled: "#0060E0"
@@ -214,6 +217,40 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
+  - title: Retained
+    name: Retained_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: hnt_content_market_widget_experiment_targeting_de_de_only
+    type: looker_line
+    fields: [
+      hnt_content_market_widget_experiment_targeting_de_de_only.submission_date,
+      hnt_content_market_widget_experiment_targeting_de_de_only.branch,
+      hnt_content_market_widget_experiment_targeting_de_de_only.point
+    ]
+    pivots: [
+      hnt_content_market_widget_experiment_targeting_de_de_only.branch
+    ]
+    filters:
+      hnt_content_market_widget_experiment_targeting_de_de_only.metric: 'retained'
+      hnt_content_market_widget_experiment_targeting_de_de_only.statistic: mean
+    row: 30
+    col: 0
+    width: 12
+    height: 8
+    field_x: hnt_content_market_widget_experiment_targeting_de_de_only.submission_date
+    field_y: hnt_content_market_widget_experiment_targeting_de_de_only.point
+    log_scale: false
+    ci_lower: hnt_content_market_widget_experiment_targeting_de_de_only.lower
+    ci_upper: hnt_content_market_widget_experiment_targeting_de_de_only.upper
+    show_grid: true
+    listen:
+      Date: hnt_content_market_widget_experiment_targeting_de_de_only.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
   - title: Active Hours
     name: Active Hours_mean
     note_state: expanded
@@ -233,42 +270,6 @@
       hnt_content_market_widget_experiment_targeting_de_de_only.metric: 'active_hours'
       hnt_content_market_widget_experiment_targeting_de_de_only.statistic: mean
     row: 30
-    col: 0
-    width: 12
-    height: 8
-    field_x: hnt_content_market_widget_experiment_targeting_de_de_only.submission_date
-    field_y: hnt_content_market_widget_experiment_targeting_de_de_only.point
-    log_scale: false
-    ci_lower: hnt_content_market_widget_experiment_targeting_de_de_only.lower
-    ci_upper: hnt_content_market_widget_experiment_targeting_de_de_only.upper
-    show_grid: true
-    listen:
-      Date: hnt_content_market_widget_experiment_targeting_de_de_only.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Memory Total
-    name: Memory Total_percentile
-    note_state: expanded
-    note_display: above
-    note_text: Percentile
-    explore: hnt_content_market_widget_experiment_targeting_de_de_only
-    type: "ci-line-chart"
-    fields: [
-      hnt_content_market_widget_experiment_targeting_de_de_only.submission_date,
-      hnt_content_market_widget_experiment_targeting_de_de_only.branch,
-      hnt_content_market_widget_experiment_targeting_de_de_only.upper,
-      hnt_content_market_widget_experiment_targeting_de_de_only.lower,
-      hnt_content_market_widget_experiment_targeting_de_de_only.point
-    ]
-    pivots: [
-      hnt_content_market_widget_experiment_targeting_de_de_only.branch
-    ]
-    filters:
-      hnt_content_market_widget_experiment_targeting_de_de_only.metric: 'memory_total'
-      hnt_content_market_widget_experiment_targeting_de_de_only.statistic: percentile
-    row: 30
     col: 12
     width: 12
     height: 8
@@ -280,7 +281,6 @@
     show_grid: true
     listen:
       Date: hnt_content_market_widget_experiment_targeting_de_de_only.submission_date
-      Percentile: hnt_content_market_widget_experiment_targeting_de_de_only.parameter
       
     enabled: "#3FE1B0"
     disabled: "#0060E0"

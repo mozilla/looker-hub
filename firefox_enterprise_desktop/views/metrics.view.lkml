@@ -17364,6 +17364,42 @@ We expect this to be zero at all times.
 "
   }
 
+  dimension: metrics__timing_distribution__fontlist_font_path_set_build_time__sum {
+    label: "Fontlist: Font Path Set Build Time Sum"
+    hidden: no
+    sql: ${TABLE}.metrics.timing_distribution.fontlist_font_path_set_build_time.sum ;;
+    type: number
+    group_label: "Fontlist"
+    group_item_label: "Font Path Set Build Time Sum"
+
+    link: {
+      label: "Glean Dictionary reference for Fontlist: Font Path Set Build Time Sum"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_enterprise_desktop/metrics/fontlist_font_path_set_build_time"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "Time spent successfully building the set of installed font file paths, used to validate font file access by sandboxed processes on Windows.
+"
+  }
+
+  dimension: metrics__boolean__fontlist_font_path_set_built {
+    label: "Fontlist: Font Path Set Built"
+    hidden: no
+    sql: ${TABLE}.metrics.boolean.fontlist_font_path_set_built ;;
+    type: yesno
+    group_label: "Fontlist"
+    group_item_label: "Font Path Set Built"
+
+    link: {
+      label: "Glean Dictionary reference for Fontlist: Font Path Set Built"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_enterprise_desktop/metrics/fontlist_font_path_set_built"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "Whether the set of installed font file paths, used to validate font file access by sandboxed processes on Windows, has been successfully built. Set to false when the set is enabled and to true after the first successful build. Not set if the set is not enabled.
+"
+  }
+
   dimension: metrics__timing_distribution__fontlist_initfacenamelists__sum {
     label: "Fontlist: Initfacenamelists Sum"
     hidden: no
@@ -32200,6 +32236,49 @@ Reported even on non-Windows machines.
     description: "The current sandbox level.
 The \"security.sandbox.content.level\" preference rounded up to the current minimum allowed level.
 0 if `MOZ_DISABLE_CONTENT_SANDBOX` is set.
+"
+  }
+
+  dimension: metrics__boolean__sandbox_font_file_allowed {
+    label: "Sandbox: Font File Allowed"
+    hidden: no
+    sql: ${TABLE}.metrics.boolean.sandbox_font_file_allowed ;;
+    type: yesno
+    group_label: "Sandbox"
+    group_item_label: "Font File Allowed"
+
+    link: {
+      label: "Glean Dictionary reference for Sandbox: Font File Allowed"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_enterprise_desktop/metrics/sandbox_font_file_allowed"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "Set to true the first time the Windows sandbox broker allows access to a
+font file, because it is in the set of installed font file paths.
+Font files in the standard system and per-user Fonts directories are
+allowed by other rules and are not counted. Not set otherwise.
+"
+  }
+
+  dimension: metrics__boolean__sandbox_font_file_denied {
+    label: "Sandbox: Font File Denied"
+    hidden: no
+    sql: ${TABLE}.metrics.boolean.sandbox_font_file_denied ;;
+    type: yesno
+    group_label: "Sandbox"
+    group_item_label: "Font File Denied"
+
+    link: {
+      label: "Glean Dictionary reference for Sandbox: Font File Denied"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_enterprise_desktop/metrics/sandbox_font_file_denied"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "Set to true the first time the Windows sandbox broker denies access to a
+path with a font file extension, because it is not in the set of
+installed font file paths, including after waiting for the set to be
+rebuilt. Font files in the standard system and per-user Fonts directories
+are allowed by other rules and are not counted. Not set otherwise.
 "
   }
 
@@ -88347,6 +88426,20 @@ view: metrics__metrics__timing_distribution__fontlist_dwritefont_delayedinit_col
 }
 
 view: metrics__metrics__timing_distribution__fontlist_dwritefont_delayedinit_total__values {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    type: number
+    suggest_persist_for: "24 hours"
+  }
+}
+
+view: metrics__metrics__timing_distribution__fontlist_font_path_set_build_time__values {
   dimension: key {
     sql: ${TABLE}.key ;;
     type: string

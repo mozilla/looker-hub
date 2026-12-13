@@ -10,40 +10,6 @@
   preferred_viewer: dashboards-next
 
   elements:
-  - title: Retained
-    name: Retained_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: first_run_onboarding_refresh_rollout
-    type: looker_line
-    fields: [
-      first_run_onboarding_refresh_rollout.submission_date,
-      first_run_onboarding_refresh_rollout.branch,
-      first_run_onboarding_refresh_rollout.point
-    ]
-    pivots: [
-      first_run_onboarding_refresh_rollout.branch
-    ]
-    filters:
-      first_run_onboarding_refresh_rollout.metric: 'retained'
-      first_run_onboarding_refresh_rollout.statistic: mean
-    row: 0
-    col: 0
-    width: 12
-    height: 8
-    field_x: first_run_onboarding_refresh_rollout.submission_date
-    field_y: first_run_onboarding_refresh_rollout.point
-    log_scale: false
-    ci_lower: first_run_onboarding_refresh_rollout.lower
-    ci_upper: first_run_onboarding_refresh_rollout.upper
-    show_grid: true
-    listen:
-      Date: first_run_onboarding_refresh_rollout.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
   - title: Ad Clicks
     name: Ad Clicks_mean
     note_state: expanded
@@ -61,6 +27,40 @@
     ]
     filters:
       first_run_onboarding_refresh_rollout.metric: 'ad_clicks'
+      first_run_onboarding_refresh_rollout.statistic: mean
+    row: 0
+    col: 0
+    width: 12
+    height: 8
+    field_x: first_run_onboarding_refresh_rollout.submission_date
+    field_y: first_run_onboarding_refresh_rollout.point
+    log_scale: false
+    ci_lower: first_run_onboarding_refresh_rollout.lower
+    ci_upper: first_run_onboarding_refresh_rollout.upper
+    show_grid: true
+    listen:
+      Date: first_run_onboarding_refresh_rollout.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: URI Count
+    name: URI Count_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: first_run_onboarding_refresh_rollout
+    type: looker_line
+    fields: [
+      first_run_onboarding_refresh_rollout.submission_date,
+      first_run_onboarding_refresh_rollout.branch,
+      first_run_onboarding_refresh_rollout.point
+    ]
+    pivots: [
+      first_run_onboarding_refresh_rollout.branch
+    ]
+    filters:
+      first_run_onboarding_refresh_rollout.metric: 'uri_count'
       first_run_onboarding_refresh_rollout.statistic: mean
     row: 0
     col: 12
@@ -112,24 +112,26 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: URI Count
-    name: URI Count_mean
+  - title: Memory Total
+    name: Memory Total_percentile
     note_state: expanded
     note_display: above
-    note_text: Mean
+    note_text: Percentile
     explore: first_run_onboarding_refresh_rollout
-    type: looker_line
+    type: "ci-line-chart"
     fields: [
       first_run_onboarding_refresh_rollout.submission_date,
       first_run_onboarding_refresh_rollout.branch,
+      first_run_onboarding_refresh_rollout.upper,
+      first_run_onboarding_refresh_rollout.lower,
       first_run_onboarding_refresh_rollout.point
     ]
     pivots: [
       first_run_onboarding_refresh_rollout.branch
     ]
     filters:
-      first_run_onboarding_refresh_rollout.metric: 'uri_count'
-      first_run_onboarding_refresh_rollout.statistic: mean
+      first_run_onboarding_refresh_rollout.metric: 'memory_total'
+      first_run_onboarding_refresh_rollout.statistic: percentile
     row: 10
     col: 12
     width: 12
@@ -142,6 +144,7 @@
     show_grid: true
     listen:
       Date: first_run_onboarding_refresh_rollout.submission_date
+      Percentile: first_run_onboarding_refresh_rollout.parameter
       
     enabled: "#3FE1B0"
     disabled: "#0060E0"
@@ -214,6 +217,40 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
+  - title: Retained
+    name: Retained_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: first_run_onboarding_refresh_rollout
+    type: looker_line
+    fields: [
+      first_run_onboarding_refresh_rollout.submission_date,
+      first_run_onboarding_refresh_rollout.branch,
+      first_run_onboarding_refresh_rollout.point
+    ]
+    pivots: [
+      first_run_onboarding_refresh_rollout.branch
+    ]
+    filters:
+      first_run_onboarding_refresh_rollout.metric: 'retained'
+      first_run_onboarding_refresh_rollout.statistic: mean
+    row: 30
+    col: 0
+    width: 12
+    height: 8
+    field_x: first_run_onboarding_refresh_rollout.submission_date
+    field_y: first_run_onboarding_refresh_rollout.point
+    log_scale: false
+    ci_lower: first_run_onboarding_refresh_rollout.lower
+    ci_upper: first_run_onboarding_refresh_rollout.upper
+    show_grid: true
+    listen:
+      Date: first_run_onboarding_refresh_rollout.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
   - title: Active Hours
     name: Active Hours_mean
     note_state: expanded
@@ -233,42 +270,6 @@
       first_run_onboarding_refresh_rollout.metric: 'active_hours'
       first_run_onboarding_refresh_rollout.statistic: mean
     row: 30
-    col: 0
-    width: 12
-    height: 8
-    field_x: first_run_onboarding_refresh_rollout.submission_date
-    field_y: first_run_onboarding_refresh_rollout.point
-    log_scale: false
-    ci_lower: first_run_onboarding_refresh_rollout.lower
-    ci_upper: first_run_onboarding_refresh_rollout.upper
-    show_grid: true
-    listen:
-      Date: first_run_onboarding_refresh_rollout.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Memory Total
-    name: Memory Total_percentile
-    note_state: expanded
-    note_display: above
-    note_text: Percentile
-    explore: first_run_onboarding_refresh_rollout
-    type: "ci-line-chart"
-    fields: [
-      first_run_onboarding_refresh_rollout.submission_date,
-      first_run_onboarding_refresh_rollout.branch,
-      first_run_onboarding_refresh_rollout.upper,
-      first_run_onboarding_refresh_rollout.lower,
-      first_run_onboarding_refresh_rollout.point
-    ]
-    pivots: [
-      first_run_onboarding_refresh_rollout.branch
-    ]
-    filters:
-      first_run_onboarding_refresh_rollout.metric: 'memory_total'
-      first_run_onboarding_refresh_rollout.statistic: percentile
-    row: 30
     col: 12
     width: 12
     height: 8
@@ -280,7 +281,6 @@
     show_grid: true
     listen:
       Date: first_run_onboarding_refresh_rollout.submission_date
-      Percentile: first_run_onboarding_refresh_rollout.parameter
       
     enabled: "#3FE1B0"
     disabled: "#0060E0"

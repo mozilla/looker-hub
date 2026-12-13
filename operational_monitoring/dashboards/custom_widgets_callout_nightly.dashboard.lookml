@@ -10,40 +10,6 @@
   preferred_viewer: dashboards-next
 
   elements:
-  - title: Retained
-    name: Retained_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: custom_widgets_callout_nightly
-    type: looker_line
-    fields: [
-      custom_widgets_callout_nightly.submission_date,
-      custom_widgets_callout_nightly.branch,
-      custom_widgets_callout_nightly.point
-    ]
-    pivots: [
-      custom_widgets_callout_nightly.branch
-    ]
-    filters:
-      custom_widgets_callout_nightly.metric: 'retained'
-      custom_widgets_callout_nightly.statistic: mean
-    row: 0
-    col: 0
-    width: 12
-    height: 8
-    field_x: custom_widgets_callout_nightly.submission_date
-    field_y: custom_widgets_callout_nightly.point
-    log_scale: false
-    ci_lower: custom_widgets_callout_nightly.lower
-    ci_upper: custom_widgets_callout_nightly.upper
-    show_grid: true
-    listen:
-      Date: custom_widgets_callout_nightly.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
   - title: Ad Clicks
     name: Ad Clicks_mean
     note_state: expanded
@@ -61,6 +27,40 @@
     ]
     filters:
       custom_widgets_callout_nightly.metric: 'ad_clicks'
+      custom_widgets_callout_nightly.statistic: mean
+    row: 0
+    col: 0
+    width: 12
+    height: 8
+    field_x: custom_widgets_callout_nightly.submission_date
+    field_y: custom_widgets_callout_nightly.point
+    log_scale: false
+    ci_lower: custom_widgets_callout_nightly.lower
+    ci_upper: custom_widgets_callout_nightly.upper
+    show_grid: true
+    listen:
+      Date: custom_widgets_callout_nightly.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: URI Count
+    name: URI Count_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: custom_widgets_callout_nightly
+    type: looker_line
+    fields: [
+      custom_widgets_callout_nightly.submission_date,
+      custom_widgets_callout_nightly.branch,
+      custom_widgets_callout_nightly.point
+    ]
+    pivots: [
+      custom_widgets_callout_nightly.branch
+    ]
+    filters:
+      custom_widgets_callout_nightly.metric: 'uri_count'
       custom_widgets_callout_nightly.statistic: mean
     row: 0
     col: 12
@@ -112,24 +112,26 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: URI Count
-    name: URI Count_mean
+  - title: Memory Total
+    name: Memory Total_percentile
     note_state: expanded
     note_display: above
-    note_text: Mean
+    note_text: Percentile
     explore: custom_widgets_callout_nightly
-    type: looker_line
+    type: "ci-line-chart"
     fields: [
       custom_widgets_callout_nightly.submission_date,
       custom_widgets_callout_nightly.branch,
+      custom_widgets_callout_nightly.upper,
+      custom_widgets_callout_nightly.lower,
       custom_widgets_callout_nightly.point
     ]
     pivots: [
       custom_widgets_callout_nightly.branch
     ]
     filters:
-      custom_widgets_callout_nightly.metric: 'uri_count'
-      custom_widgets_callout_nightly.statistic: mean
+      custom_widgets_callout_nightly.metric: 'memory_total'
+      custom_widgets_callout_nightly.statistic: percentile
     row: 10
     col: 12
     width: 12
@@ -142,6 +144,7 @@
     show_grid: true
     listen:
       Date: custom_widgets_callout_nightly.submission_date
+      Percentile: custom_widgets_callout_nightly.parameter
       
     enabled: "#3FE1B0"
     disabled: "#0060E0"
@@ -214,6 +217,40 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
+  - title: Retained
+    name: Retained_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: custom_widgets_callout_nightly
+    type: looker_line
+    fields: [
+      custom_widgets_callout_nightly.submission_date,
+      custom_widgets_callout_nightly.branch,
+      custom_widgets_callout_nightly.point
+    ]
+    pivots: [
+      custom_widgets_callout_nightly.branch
+    ]
+    filters:
+      custom_widgets_callout_nightly.metric: 'retained'
+      custom_widgets_callout_nightly.statistic: mean
+    row: 30
+    col: 0
+    width: 12
+    height: 8
+    field_x: custom_widgets_callout_nightly.submission_date
+    field_y: custom_widgets_callout_nightly.point
+    log_scale: false
+    ci_lower: custom_widgets_callout_nightly.lower
+    ci_upper: custom_widgets_callout_nightly.upper
+    show_grid: true
+    listen:
+      Date: custom_widgets_callout_nightly.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
   - title: Active Hours
     name: Active Hours_mean
     note_state: expanded
@@ -233,42 +270,6 @@
       custom_widgets_callout_nightly.metric: 'active_hours'
       custom_widgets_callout_nightly.statistic: mean
     row: 30
-    col: 0
-    width: 12
-    height: 8
-    field_x: custom_widgets_callout_nightly.submission_date
-    field_y: custom_widgets_callout_nightly.point
-    log_scale: false
-    ci_lower: custom_widgets_callout_nightly.lower
-    ci_upper: custom_widgets_callout_nightly.upper
-    show_grid: true
-    listen:
-      Date: custom_widgets_callout_nightly.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Memory Total
-    name: Memory Total_percentile
-    note_state: expanded
-    note_display: above
-    note_text: Percentile
-    explore: custom_widgets_callout_nightly
-    type: "ci-line-chart"
-    fields: [
-      custom_widgets_callout_nightly.submission_date,
-      custom_widgets_callout_nightly.branch,
-      custom_widgets_callout_nightly.upper,
-      custom_widgets_callout_nightly.lower,
-      custom_widgets_callout_nightly.point
-    ]
-    pivots: [
-      custom_widgets_callout_nightly.branch
-    ]
-    filters:
-      custom_widgets_callout_nightly.metric: 'memory_total'
-      custom_widgets_callout_nightly.statistic: percentile
-    row: 30
     col: 12
     width: 12
     height: 8
@@ -280,7 +281,6 @@
     show_grid: true
     listen:
       Date: custom_widgets_callout_nightly.submission_date
-      Percentile: custom_widgets_callout_nightly.parameter
       
     enabled: "#3FE1B0"
     disabled: "#0060E0"
