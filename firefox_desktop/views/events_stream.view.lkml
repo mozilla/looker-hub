@@ -3122,9 +3122,9 @@ view: events_stream {
     group_label: "Extras: Quantity"
     group_item_label: "HTTP Status"
     description: "Depending on the type of event:
+* HTTP status code from the failed request. Omitted when no response was received.
 * HTTP status from the inference back-end, or 0 if no response
 * HTTP status from the search back-end, or 0 if no response arrived.
-* HTTP status code from the failed request. Omitted when no response was received.
 * The HTTP status of the error response a service refused the run with, e.g. 401, 429, 500. Set only for a run that got one."
   }
 
@@ -6553,7 +6553,9 @@ view: events_stream {
     group_item_label: "Code"
     description: "Depending on the type of event:
 * Code of the error that ended the request. Possible values are blocked, auth, service, budget, rate_limit, capacity, network, generation, policy, unsupported, unclear, and install. Omitted when the error has no code.
-* The nsresult or HRESULT as an unsigned hexadecimal string, e.g. 0x800705b4. Absent for the other code types, whose payload is a free-form message."
+* The nsresult or HRESULT as an unsigned hexadecimal string, e.g. 0x800705b4. Absent for the other code types, whose payload is a free-form message.
+* Code of the error that ended the request. Possible values are blocked, auth, service, budget, rate_limit, capacity, network, prompt_too_long, no_files, tool_error, turn_limit, invalid_manifest, missing_page, policy, unsupported, unclear, and install. Omitted when the error has no code.
+* Code of the error that ended the request. Possible values are blocked, auth, service, budget, rate_limit, capacity, network, offline, prompt_too_long, no_files, tool_error, turn_limit, invalid_manifest, missing_page, policy, unsupported, unclear, and install. Omitted when the error has no code."
   }
 
   dimension: extras__string__code_type {
@@ -9065,8 +9067,8 @@ view: events_stream {
     description: "Depending on the type of event:
 * name
 * passport full name field result
-* Name of the shadowed HTML property that was accessed.
 * Name of the error that ended the request, such as WidgetGeneratorError, AbortError, or TypeError.
+* Name of the shadowed HTML property that was accessed.
 * The `name` of the system (chrome privileged) alert that Firefox was launched to complete.
 * Error name (e.g. TypeError, SyntaxError, or a custom Error name)
 * name result

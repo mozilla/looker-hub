@@ -952,6 +952,8 @@ Child-process data will likely be absent, or incomplete.
     suggest_persist_for: "24 hours"
     group_label: "Metrics: Boolean"
     group_item_label: "Fontlist Font Path Set Built"
+    description: "Whether the set of installed font file paths, used to validate font file access by sandboxed processes on Windows, has been successfully built. Set to false when the set is enabled and to true after the first successful build. Not set if the set is not enabled.
+"
   }
 
   dimension: metrics__boolean__formautofill_availability {
@@ -1602,6 +1604,11 @@ Tracks the pref `signon.rememberSignons`.
     suggest_persist_for: "24 hours"
     group_label: "Metrics: Boolean"
     group_item_label: "Sandbox Font File Allowed"
+    description: "Set to true the first time the Windows sandbox broker allows access to a
+font file, because it is in the set of installed font file paths.
+Font files in the standard system and per-user Fonts directories are
+allowed by other rules and are not counted. Not set otherwise.
+"
   }
 
   dimension: metrics__boolean__sandbox_font_file_denied {
@@ -1610,6 +1617,12 @@ Tracks the pref `signon.rememberSignons`.
     suggest_persist_for: "24 hours"
     group_label: "Metrics: Boolean"
     group_item_label: "Sandbox Font File Denied"
+    description: "Set to true the first time the Windows sandbox broker denies access to a
+path with a font file extension, because it is not in the set of
+installed font file paths, including after waiting for the set to be
+rebuilt. Font files in the standard system and per-user Fonts directories
+are allowed by other rules and are not counted. Not set otherwise.
+"
   }
 
   dimension: metrics__boolean__search_engine_default_overridden_by_third_party {
@@ -14056,6 +14069,8 @@ This metric was generated to correspond to the Legacy Telemetry categorical hist
   dimension: metrics__dual_labeled_counter__places_connection_open {
     sql: ${TABLE}.metrics.dual_labeled_counter.places_connection_open ;;
     hidden: yes
+    description: "Outcome of opening the Sqlite.sys.mjs connections returned by PlacesUtils, that are retried a few times on failure. Recorded at most once per connection per session, not recorded during shutdown.
+"
   }
 
   dimension: metrics__dual_labeled_counter__quotamanager_storage_init_corruption_error {
@@ -34487,6 +34502,7 @@ Previously reported in \"main\" ping `simpleMeasurements`.
     suggest_persist_for: "24 hours"
     group_label: "Metrics: Timing Distribution: Fontlist Font Path Set Build Time"
     group_item_label: "Count"
+    description: "This was accidentally sent in the past and is now deprecated. See https://bugzilla.mozilla.org/show_bug.cgi?id=1799509#c5"
   }
 
   dimension: metrics__timing_distribution__fontlist_font_path_set_build_time__histogram_type {

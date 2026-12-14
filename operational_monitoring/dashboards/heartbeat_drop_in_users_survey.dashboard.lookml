@@ -10,40 +10,6 @@
   preferred_viewer: dashboards-next
 
   elements:
-  - title: Ad Clicks
-    name: Ad Clicks_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: heartbeat_drop_in_users_survey
-    type: looker_line
-    fields: [
-      heartbeat_drop_in_users_survey.submission_date,
-      heartbeat_drop_in_users_survey.branch,
-      heartbeat_drop_in_users_survey.point
-    ]
-    pivots: [
-      heartbeat_drop_in_users_survey.branch
-    ]
-    filters:
-      heartbeat_drop_in_users_survey.metric: 'ad_clicks'
-      heartbeat_drop_in_users_survey.statistic: mean
-    row: 0
-    col: 0
-    width: 12
-    height: 8
-    field_x: heartbeat_drop_in_users_survey.submission_date
-    field_y: heartbeat_drop_in_users_survey.point
-    log_scale: false
-    ci_lower: heartbeat_drop_in_users_survey.lower
-    ci_upper: heartbeat_drop_in_users_survey.upper
-    show_grid: true
-    listen:
-      Date: heartbeat_drop_in_users_survey.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
   - title: URI Count
     name: URI Count_mean
     note_state: expanded
@@ -63,40 +29,6 @@
       heartbeat_drop_in_users_survey.metric: 'uri_count'
       heartbeat_drop_in_users_survey.statistic: mean
     row: 0
-    col: 12
-    width: 12
-    height: 8
-    field_x: heartbeat_drop_in_users_survey.submission_date
-    field_y: heartbeat_drop_in_users_survey.point
-    log_scale: false
-    ci_lower: heartbeat_drop_in_users_survey.lower
-    ci_upper: heartbeat_drop_in_users_survey.upper
-    show_grid: true
-    listen:
-      Date: heartbeat_drop_in_users_survey.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Search Count
-    name: Search Count_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: heartbeat_drop_in_users_survey
-    type: looker_line
-    fields: [
-      heartbeat_drop_in_users_survey.submission_date,
-      heartbeat_drop_in_users_survey.branch,
-      heartbeat_drop_in_users_survey.point
-    ]
-    pivots: [
-      heartbeat_drop_in_users_survey.branch
-    ]
-    filters:
-      heartbeat_drop_in_users_survey.metric: 'search_count'
-      heartbeat_drop_in_users_survey.statistic: mean
-    row: 10
     col: 0
     width: 12
     height: 8
@@ -132,7 +64,7 @@
     filters:
       heartbeat_drop_in_users_survey.metric: 'memory_total'
       heartbeat_drop_in_users_survey.statistic: percentile
-    row: 10
+    row: 0
     col: 12
     width: 12
     height: 8
@@ -145,40 +77,6 @@
     listen:
       Date: heartbeat_drop_in_users_survey.submission_date
       Percentile: heartbeat_drop_in_users_survey.parameter
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Qualified Cumulative Days Of Use
-    name: Qualified Cumulative Days Of Use_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: heartbeat_drop_in_users_survey
-    type: looker_line
-    fields: [
-      heartbeat_drop_in_users_survey.submission_date,
-      heartbeat_drop_in_users_survey.branch,
-      heartbeat_drop_in_users_survey.point
-    ]
-    pivots: [
-      heartbeat_drop_in_users_survey.branch
-    ]
-    filters:
-      heartbeat_drop_in_users_survey.metric: 'qualified_cumulative_days_of_use'
-      heartbeat_drop_in_users_survey.statistic: mean
-    row: 20
-    col: 0
-    width: 12
-    height: 8
-    field_x: heartbeat_drop_in_users_survey.submission_date
-    field_y: heartbeat_drop_in_users_survey.point
-    log_scale: false
-    ci_lower: heartbeat_drop_in_users_survey.lower
-    ci_upper: heartbeat_drop_in_users_survey.upper
-    show_grid: true
-    listen:
-      Date: heartbeat_drop_in_users_survey.submission_date
       
     enabled: "#3FE1B0"
     disabled: "#0060E0"
@@ -201,41 +99,7 @@
     filters:
       heartbeat_drop_in_users_survey.metric: 'days_of_use'
       heartbeat_drop_in_users_survey.statistic: mean
-    row: 20
-    col: 12
-    width: 12
-    height: 8
-    field_x: heartbeat_drop_in_users_survey.submission_date
-    field_y: heartbeat_drop_in_users_survey.point
-    log_scale: false
-    ci_lower: heartbeat_drop_in_users_survey.lower
-    ci_upper: heartbeat_drop_in_users_survey.upper
-    show_grid: true
-    listen:
-      Date: heartbeat_drop_in_users_survey.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Retained
-    name: Retained_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: heartbeat_drop_in_users_survey
-    type: looker_line
-    fields: [
-      heartbeat_drop_in_users_survey.submission_date,
-      heartbeat_drop_in_users_survey.branch,
-      heartbeat_drop_in_users_survey.point
-    ]
-    pivots: [
-      heartbeat_drop_in_users_survey.branch
-    ]
-    filters:
-      heartbeat_drop_in_users_survey.metric: 'retained'
-      heartbeat_drop_in_users_survey.statistic: mean
-    row: 30
+    row: 10
     col: 0
     width: 12
     height: 8
@@ -268,6 +132,142 @@
     ]
     filters:
       heartbeat_drop_in_users_survey.metric: 'active_hours'
+      heartbeat_drop_in_users_survey.statistic: mean
+    row: 10
+    col: 12
+    width: 12
+    height: 8
+    field_x: heartbeat_drop_in_users_survey.submission_date
+    field_y: heartbeat_drop_in_users_survey.point
+    log_scale: false
+    ci_lower: heartbeat_drop_in_users_survey.lower
+    ci_upper: heartbeat_drop_in_users_survey.upper
+    show_grid: true
+    listen:
+      Date: heartbeat_drop_in_users_survey.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Ad Clicks
+    name: Ad Clicks_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: heartbeat_drop_in_users_survey
+    type: looker_line
+    fields: [
+      heartbeat_drop_in_users_survey.submission_date,
+      heartbeat_drop_in_users_survey.branch,
+      heartbeat_drop_in_users_survey.point
+    ]
+    pivots: [
+      heartbeat_drop_in_users_survey.branch
+    ]
+    filters:
+      heartbeat_drop_in_users_survey.metric: 'ad_clicks'
+      heartbeat_drop_in_users_survey.statistic: mean
+    row: 20
+    col: 0
+    width: 12
+    height: 8
+    field_x: heartbeat_drop_in_users_survey.submission_date
+    field_y: heartbeat_drop_in_users_survey.point
+    log_scale: false
+    ci_lower: heartbeat_drop_in_users_survey.lower
+    ci_upper: heartbeat_drop_in_users_survey.upper
+    show_grid: true
+    listen:
+      Date: heartbeat_drop_in_users_survey.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Retained
+    name: Retained_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: heartbeat_drop_in_users_survey
+    type: looker_line
+    fields: [
+      heartbeat_drop_in_users_survey.submission_date,
+      heartbeat_drop_in_users_survey.branch,
+      heartbeat_drop_in_users_survey.point
+    ]
+    pivots: [
+      heartbeat_drop_in_users_survey.branch
+    ]
+    filters:
+      heartbeat_drop_in_users_survey.metric: 'retained'
+      heartbeat_drop_in_users_survey.statistic: mean
+    row: 20
+    col: 12
+    width: 12
+    height: 8
+    field_x: heartbeat_drop_in_users_survey.submission_date
+    field_y: heartbeat_drop_in_users_survey.point
+    log_scale: false
+    ci_lower: heartbeat_drop_in_users_survey.lower
+    ci_upper: heartbeat_drop_in_users_survey.upper
+    show_grid: true
+    listen:
+      Date: heartbeat_drop_in_users_survey.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Search Count
+    name: Search Count_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: heartbeat_drop_in_users_survey
+    type: looker_line
+    fields: [
+      heartbeat_drop_in_users_survey.submission_date,
+      heartbeat_drop_in_users_survey.branch,
+      heartbeat_drop_in_users_survey.point
+    ]
+    pivots: [
+      heartbeat_drop_in_users_survey.branch
+    ]
+    filters:
+      heartbeat_drop_in_users_survey.metric: 'search_count'
+      heartbeat_drop_in_users_survey.statistic: mean
+    row: 30
+    col: 0
+    width: 12
+    height: 8
+    field_x: heartbeat_drop_in_users_survey.submission_date
+    field_y: heartbeat_drop_in_users_survey.point
+    log_scale: false
+    ci_lower: heartbeat_drop_in_users_survey.lower
+    ci_upper: heartbeat_drop_in_users_survey.upper
+    show_grid: true
+    listen:
+      Date: heartbeat_drop_in_users_survey.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Qualified Cumulative Days Of Use
+    name: Qualified Cumulative Days Of Use_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: heartbeat_drop_in_users_survey
+    type: looker_line
+    fields: [
+      heartbeat_drop_in_users_survey.submission_date,
+      heartbeat_drop_in_users_survey.branch,
+      heartbeat_drop_in_users_survey.point
+    ]
+    pivots: [
+      heartbeat_drop_in_users_survey.branch
+    ]
+    filters:
+      heartbeat_drop_in_users_survey.metric: 'qualified_cumulative_days_of_use'
       heartbeat_drop_in_users_survey.statistic: mean
     row: 30
     col: 12

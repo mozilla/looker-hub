@@ -922,6 +922,8 @@ Child-process data will likely be absent, or incomplete.
     suggest_persist_for: "24 hours"
     group_label: "Metrics: Boolean"
     group_item_label: "Fontlist Font Path Set Built"
+    description: "Whether the set of installed font file paths, used to validate font file access by sandboxed processes on Windows, has been successfully built. Set to false when the set is enabled and to true after the first successful build. Not set if the set is not enabled.
+"
   }
 
   dimension: metrics__boolean__formautofill_availability {
@@ -1512,6 +1514,11 @@ Tracks the pref `signon.rememberSignons`.
     suggest_persist_for: "24 hours"
     group_label: "Metrics: Boolean"
     group_item_label: "Sandbox Font File Allowed"
+    description: "Set to true the first time the Windows sandbox broker allows access to a
+font file, because it is in the set of installed font file paths.
+Font files in the standard system and per-user Fonts directories are
+allowed by other rules and are not counted. Not set otherwise.
+"
   }
 
   dimension: metrics__boolean__sandbox_font_file_denied {
@@ -1520,6 +1527,12 @@ Tracks the pref `signon.rememberSignons`.
     suggest_persist_for: "24 hours"
     group_label: "Metrics: Boolean"
     group_item_label: "Sandbox Font File Denied"
+    description: "Set to true the first time the Windows sandbox broker denies access to a
+path with a font file extension, because it is not in the set of
+installed font file paths, including after waiting for the set to be
+rebuilt. Font files in the standard system and per-user Fonts directories
+are allowed by other rules and are not counted. Not set otherwise.
+"
   }
 
   dimension: metrics__boolean__search_engine_default_overridden_by_third_party {
