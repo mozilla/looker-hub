@@ -10,40 +10,6 @@
   preferred_viewer: dashboards-next
 
   elements:
-  - title: Ad Clicks
-    name: Ad Clicks_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: tracker_blocking_in_onboarding_treatment_a_microsurvey
-    type: looker_line
-    fields: [
-      tracker_blocking_in_onboarding_treatment_a_microsurvey.submission_date,
-      tracker_blocking_in_onboarding_treatment_a_microsurvey.branch,
-      tracker_blocking_in_onboarding_treatment_a_microsurvey.point
-    ]
-    pivots: [
-      tracker_blocking_in_onboarding_treatment_a_microsurvey.branch
-    ]
-    filters:
-      tracker_blocking_in_onboarding_treatment_a_microsurvey.metric: 'ad_clicks'
-      tracker_blocking_in_onboarding_treatment_a_microsurvey.statistic: mean
-    row: 0
-    col: 0
-    width: 12
-    height: 8
-    field_x: tracker_blocking_in_onboarding_treatment_a_microsurvey.submission_date
-    field_y: tracker_blocking_in_onboarding_treatment_a_microsurvey.point
-    log_scale: false
-    ci_lower: tracker_blocking_in_onboarding_treatment_a_microsurvey.lower
-    ci_upper: tracker_blocking_in_onboarding_treatment_a_microsurvey.upper
-    show_grid: true
-    listen:
-      Date: tracker_blocking_in_onboarding_treatment_a_microsurvey.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
   - title: URI Count
     name: URI Count_mean
     note_state: expanded
@@ -63,40 +29,6 @@
       tracker_blocking_in_onboarding_treatment_a_microsurvey.metric: 'uri_count'
       tracker_blocking_in_onboarding_treatment_a_microsurvey.statistic: mean
     row: 0
-    col: 12
-    width: 12
-    height: 8
-    field_x: tracker_blocking_in_onboarding_treatment_a_microsurvey.submission_date
-    field_y: tracker_blocking_in_onboarding_treatment_a_microsurvey.point
-    log_scale: false
-    ci_lower: tracker_blocking_in_onboarding_treatment_a_microsurvey.lower
-    ci_upper: tracker_blocking_in_onboarding_treatment_a_microsurvey.upper
-    show_grid: true
-    listen:
-      Date: tracker_blocking_in_onboarding_treatment_a_microsurvey.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Search Count
-    name: Search Count_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: tracker_blocking_in_onboarding_treatment_a_microsurvey
-    type: looker_line
-    fields: [
-      tracker_blocking_in_onboarding_treatment_a_microsurvey.submission_date,
-      tracker_blocking_in_onboarding_treatment_a_microsurvey.branch,
-      tracker_blocking_in_onboarding_treatment_a_microsurvey.point
-    ]
-    pivots: [
-      tracker_blocking_in_onboarding_treatment_a_microsurvey.branch
-    ]
-    filters:
-      tracker_blocking_in_onboarding_treatment_a_microsurvey.metric: 'search_count'
-      tracker_blocking_in_onboarding_treatment_a_microsurvey.statistic: mean
-    row: 10
     col: 0
     width: 12
     height: 8
@@ -132,7 +64,7 @@
     filters:
       tracker_blocking_in_onboarding_treatment_a_microsurvey.metric: 'memory_total'
       tracker_blocking_in_onboarding_treatment_a_microsurvey.statistic: percentile
-    row: 10
+    row: 0
     col: 12
     width: 12
     height: 8
@@ -145,40 +77,6 @@
     listen:
       Date: tracker_blocking_in_onboarding_treatment_a_microsurvey.submission_date
       Percentile: tracker_blocking_in_onboarding_treatment_a_microsurvey.parameter
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Qualified Cumulative Days Of Use
-    name: Qualified Cumulative Days Of Use_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: tracker_blocking_in_onboarding_treatment_a_microsurvey
-    type: looker_line
-    fields: [
-      tracker_blocking_in_onboarding_treatment_a_microsurvey.submission_date,
-      tracker_blocking_in_onboarding_treatment_a_microsurvey.branch,
-      tracker_blocking_in_onboarding_treatment_a_microsurvey.point
-    ]
-    pivots: [
-      tracker_blocking_in_onboarding_treatment_a_microsurvey.branch
-    ]
-    filters:
-      tracker_blocking_in_onboarding_treatment_a_microsurvey.metric: 'qualified_cumulative_days_of_use'
-      tracker_blocking_in_onboarding_treatment_a_microsurvey.statistic: mean
-    row: 20
-    col: 0
-    width: 12
-    height: 8
-    field_x: tracker_blocking_in_onboarding_treatment_a_microsurvey.submission_date
-    field_y: tracker_blocking_in_onboarding_treatment_a_microsurvey.point
-    log_scale: false
-    ci_lower: tracker_blocking_in_onboarding_treatment_a_microsurvey.lower
-    ci_upper: tracker_blocking_in_onboarding_treatment_a_microsurvey.upper
-    show_grid: true
-    listen:
-      Date: tracker_blocking_in_onboarding_treatment_a_microsurvey.submission_date
       
     enabled: "#3FE1B0"
     disabled: "#0060E0"
@@ -201,41 +99,7 @@
     filters:
       tracker_blocking_in_onboarding_treatment_a_microsurvey.metric: 'days_of_use'
       tracker_blocking_in_onboarding_treatment_a_microsurvey.statistic: mean
-    row: 20
-    col: 12
-    width: 12
-    height: 8
-    field_x: tracker_blocking_in_onboarding_treatment_a_microsurvey.submission_date
-    field_y: tracker_blocking_in_onboarding_treatment_a_microsurvey.point
-    log_scale: false
-    ci_lower: tracker_blocking_in_onboarding_treatment_a_microsurvey.lower
-    ci_upper: tracker_blocking_in_onboarding_treatment_a_microsurvey.upper
-    show_grid: true
-    listen:
-      Date: tracker_blocking_in_onboarding_treatment_a_microsurvey.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Retained
-    name: Retained_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: tracker_blocking_in_onboarding_treatment_a_microsurvey
-    type: looker_line
-    fields: [
-      tracker_blocking_in_onboarding_treatment_a_microsurvey.submission_date,
-      tracker_blocking_in_onboarding_treatment_a_microsurvey.branch,
-      tracker_blocking_in_onboarding_treatment_a_microsurvey.point
-    ]
-    pivots: [
-      tracker_blocking_in_onboarding_treatment_a_microsurvey.branch
-    ]
-    filters:
-      tracker_blocking_in_onboarding_treatment_a_microsurvey.metric: 'retained'
-      tracker_blocking_in_onboarding_treatment_a_microsurvey.statistic: mean
-    row: 30
+    row: 10
     col: 0
     width: 12
     height: 8
@@ -268,6 +132,142 @@
     ]
     filters:
       tracker_blocking_in_onboarding_treatment_a_microsurvey.metric: 'active_hours'
+      tracker_blocking_in_onboarding_treatment_a_microsurvey.statistic: mean
+    row: 10
+    col: 12
+    width: 12
+    height: 8
+    field_x: tracker_blocking_in_onboarding_treatment_a_microsurvey.submission_date
+    field_y: tracker_blocking_in_onboarding_treatment_a_microsurvey.point
+    log_scale: false
+    ci_lower: tracker_blocking_in_onboarding_treatment_a_microsurvey.lower
+    ci_upper: tracker_blocking_in_onboarding_treatment_a_microsurvey.upper
+    show_grid: true
+    listen:
+      Date: tracker_blocking_in_onboarding_treatment_a_microsurvey.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Ad Clicks
+    name: Ad Clicks_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: tracker_blocking_in_onboarding_treatment_a_microsurvey
+    type: looker_line
+    fields: [
+      tracker_blocking_in_onboarding_treatment_a_microsurvey.submission_date,
+      tracker_blocking_in_onboarding_treatment_a_microsurvey.branch,
+      tracker_blocking_in_onboarding_treatment_a_microsurvey.point
+    ]
+    pivots: [
+      tracker_blocking_in_onboarding_treatment_a_microsurvey.branch
+    ]
+    filters:
+      tracker_blocking_in_onboarding_treatment_a_microsurvey.metric: 'ad_clicks'
+      tracker_blocking_in_onboarding_treatment_a_microsurvey.statistic: mean
+    row: 20
+    col: 0
+    width: 12
+    height: 8
+    field_x: tracker_blocking_in_onboarding_treatment_a_microsurvey.submission_date
+    field_y: tracker_blocking_in_onboarding_treatment_a_microsurvey.point
+    log_scale: false
+    ci_lower: tracker_blocking_in_onboarding_treatment_a_microsurvey.lower
+    ci_upper: tracker_blocking_in_onboarding_treatment_a_microsurvey.upper
+    show_grid: true
+    listen:
+      Date: tracker_blocking_in_onboarding_treatment_a_microsurvey.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Retained
+    name: Retained_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: tracker_blocking_in_onboarding_treatment_a_microsurvey
+    type: looker_line
+    fields: [
+      tracker_blocking_in_onboarding_treatment_a_microsurvey.submission_date,
+      tracker_blocking_in_onboarding_treatment_a_microsurvey.branch,
+      tracker_blocking_in_onboarding_treatment_a_microsurvey.point
+    ]
+    pivots: [
+      tracker_blocking_in_onboarding_treatment_a_microsurvey.branch
+    ]
+    filters:
+      tracker_blocking_in_onboarding_treatment_a_microsurvey.metric: 'retained'
+      tracker_blocking_in_onboarding_treatment_a_microsurvey.statistic: mean
+    row: 20
+    col: 12
+    width: 12
+    height: 8
+    field_x: tracker_blocking_in_onboarding_treatment_a_microsurvey.submission_date
+    field_y: tracker_blocking_in_onboarding_treatment_a_microsurvey.point
+    log_scale: false
+    ci_lower: tracker_blocking_in_onboarding_treatment_a_microsurvey.lower
+    ci_upper: tracker_blocking_in_onboarding_treatment_a_microsurvey.upper
+    show_grid: true
+    listen:
+      Date: tracker_blocking_in_onboarding_treatment_a_microsurvey.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Search Count
+    name: Search Count_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: tracker_blocking_in_onboarding_treatment_a_microsurvey
+    type: looker_line
+    fields: [
+      tracker_blocking_in_onboarding_treatment_a_microsurvey.submission_date,
+      tracker_blocking_in_onboarding_treatment_a_microsurvey.branch,
+      tracker_blocking_in_onboarding_treatment_a_microsurvey.point
+    ]
+    pivots: [
+      tracker_blocking_in_onboarding_treatment_a_microsurvey.branch
+    ]
+    filters:
+      tracker_blocking_in_onboarding_treatment_a_microsurvey.metric: 'search_count'
+      tracker_blocking_in_onboarding_treatment_a_microsurvey.statistic: mean
+    row: 30
+    col: 0
+    width: 12
+    height: 8
+    field_x: tracker_blocking_in_onboarding_treatment_a_microsurvey.submission_date
+    field_y: tracker_blocking_in_onboarding_treatment_a_microsurvey.point
+    log_scale: false
+    ci_lower: tracker_blocking_in_onboarding_treatment_a_microsurvey.lower
+    ci_upper: tracker_blocking_in_onboarding_treatment_a_microsurvey.upper
+    show_grid: true
+    listen:
+      Date: tracker_blocking_in_onboarding_treatment_a_microsurvey.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Qualified Cumulative Days Of Use
+    name: Qualified Cumulative Days Of Use_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: tracker_blocking_in_onboarding_treatment_a_microsurvey
+    type: looker_line
+    fields: [
+      tracker_blocking_in_onboarding_treatment_a_microsurvey.submission_date,
+      tracker_blocking_in_onboarding_treatment_a_microsurvey.branch,
+      tracker_blocking_in_onboarding_treatment_a_microsurvey.point
+    ]
+    pivots: [
+      tracker_blocking_in_onboarding_treatment_a_microsurvey.branch
+    ]
+    filters:
+      tracker_blocking_in_onboarding_treatment_a_microsurvey.metric: 'qualified_cumulative_days_of_use'
       tracker_blocking_in_onboarding_treatment_a_microsurvey.statistic: mean
     row: 30
     col: 12
