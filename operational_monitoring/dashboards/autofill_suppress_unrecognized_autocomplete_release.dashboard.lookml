@@ -10,8 +10,8 @@
   preferred_viewer: dashboards-next
 
   elements:
-  - title: URI Count
-    name: URI Count_mean
+  - title: Ad Clicks
+    name: Ad Clicks_mean
     note_state: expanded
     note_display: above
     note_text: Mean
@@ -26,10 +26,44 @@
       autofill_suppress_unrecognized_autocomplete_release.branch
     ]
     filters:
-      autofill_suppress_unrecognized_autocomplete_release.metric: 'uri_count'
+      autofill_suppress_unrecognized_autocomplete_release.metric: 'ad_clicks'
       autofill_suppress_unrecognized_autocomplete_release.statistic: mean
     row: 0
     col: 0
+    width: 12
+    height: 8
+    field_x: autofill_suppress_unrecognized_autocomplete_release.submission_date
+    field_y: autofill_suppress_unrecognized_autocomplete_release.point
+    log_scale: false
+    ci_lower: autofill_suppress_unrecognized_autocomplete_release.lower
+    ci_upper: autofill_suppress_unrecognized_autocomplete_release.upper
+    show_grid: true
+    listen:
+      Date: autofill_suppress_unrecognized_autocomplete_release.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Days Of Use
+    name: Days Of Use_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: autofill_suppress_unrecognized_autocomplete_release
+    type: looker_line
+    fields: [
+      autofill_suppress_unrecognized_autocomplete_release.submission_date,
+      autofill_suppress_unrecognized_autocomplete_release.branch,
+      autofill_suppress_unrecognized_autocomplete_release.point
+    ]
+    pivots: [
+      autofill_suppress_unrecognized_autocomplete_release.branch
+    ]
+    filters:
+      autofill_suppress_unrecognized_autocomplete_release.metric: 'days_of_use'
+      autofill_suppress_unrecognized_autocomplete_release.statistic: mean
+    row: 0
+    col: 12
     width: 12
     height: 8
     field_x: autofill_suppress_unrecognized_autocomplete_release.submission_date
@@ -64,8 +98,8 @@
     filters:
       autofill_suppress_unrecognized_autocomplete_release.metric: 'memory_total'
       autofill_suppress_unrecognized_autocomplete_release.statistic: percentile
-    row: 0
-    col: 12
+    row: 10
+    col: 0
     width: 12
     height: 8
     field_x: autofill_suppress_unrecognized_autocomplete_release.submission_date
@@ -81,8 +115,8 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: Days Of Use
-    name: Days Of Use_mean
+  - title: URI Count
+    name: URI Count_mean
     note_state: expanded
     note_display: above
     note_text: Mean
@@ -97,10 +131,10 @@
       autofill_suppress_unrecognized_autocomplete_release.branch
     ]
     filters:
-      autofill_suppress_unrecognized_autocomplete_release.metric: 'days_of_use'
+      autofill_suppress_unrecognized_autocomplete_release.metric: 'uri_count'
       autofill_suppress_unrecognized_autocomplete_release.statistic: mean
     row: 10
-    col: 0
+    col: 12
     width: 12
     height: 8
     field_x: autofill_suppress_unrecognized_autocomplete_release.submission_date
@@ -133,76 +167,8 @@
     filters:
       autofill_suppress_unrecognized_autocomplete_release.metric: 'active_hours'
       autofill_suppress_unrecognized_autocomplete_release.statistic: mean
-    row: 10
-    col: 12
-    width: 12
-    height: 8
-    field_x: autofill_suppress_unrecognized_autocomplete_release.submission_date
-    field_y: autofill_suppress_unrecognized_autocomplete_release.point
-    log_scale: false
-    ci_lower: autofill_suppress_unrecognized_autocomplete_release.lower
-    ci_upper: autofill_suppress_unrecognized_autocomplete_release.upper
-    show_grid: true
-    listen:
-      Date: autofill_suppress_unrecognized_autocomplete_release.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Ad Clicks
-    name: Ad Clicks_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: autofill_suppress_unrecognized_autocomplete_release
-    type: looker_line
-    fields: [
-      autofill_suppress_unrecognized_autocomplete_release.submission_date,
-      autofill_suppress_unrecognized_autocomplete_release.branch,
-      autofill_suppress_unrecognized_autocomplete_release.point
-    ]
-    pivots: [
-      autofill_suppress_unrecognized_autocomplete_release.branch
-    ]
-    filters:
-      autofill_suppress_unrecognized_autocomplete_release.metric: 'ad_clicks'
-      autofill_suppress_unrecognized_autocomplete_release.statistic: mean
     row: 20
     col: 0
-    width: 12
-    height: 8
-    field_x: autofill_suppress_unrecognized_autocomplete_release.submission_date
-    field_y: autofill_suppress_unrecognized_autocomplete_release.point
-    log_scale: false
-    ci_lower: autofill_suppress_unrecognized_autocomplete_release.lower
-    ci_upper: autofill_suppress_unrecognized_autocomplete_release.upper
-    show_grid: true
-    listen:
-      Date: autofill_suppress_unrecognized_autocomplete_release.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Retained
-    name: Retained_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: autofill_suppress_unrecognized_autocomplete_release
-    type: looker_line
-    fields: [
-      autofill_suppress_unrecognized_autocomplete_release.submission_date,
-      autofill_suppress_unrecognized_autocomplete_release.branch,
-      autofill_suppress_unrecognized_autocomplete_release.point
-    ]
-    pivots: [
-      autofill_suppress_unrecognized_autocomplete_release.branch
-    ]
-    filters:
-      autofill_suppress_unrecognized_autocomplete_release.metric: 'retained'
-      autofill_suppress_unrecognized_autocomplete_release.statistic: mean
-    row: 20
-    col: 12
     width: 12
     height: 8
     field_x: autofill_suppress_unrecognized_autocomplete_release.submission_date
@@ -235,8 +201,8 @@
     filters:
       autofill_suppress_unrecognized_autocomplete_release.metric: 'search_count'
       autofill_suppress_unrecognized_autocomplete_release.statistic: mean
-    row: 30
-    col: 0
+    row: 20
+    col: 12
     width: 12
     height: 8
     field_x: autofill_suppress_unrecognized_autocomplete_release.submission_date
@@ -268,6 +234,40 @@
     ]
     filters:
       autofill_suppress_unrecognized_autocomplete_release.metric: 'qualified_cumulative_days_of_use'
+      autofill_suppress_unrecognized_autocomplete_release.statistic: mean
+    row: 30
+    col: 0
+    width: 12
+    height: 8
+    field_x: autofill_suppress_unrecognized_autocomplete_release.submission_date
+    field_y: autofill_suppress_unrecognized_autocomplete_release.point
+    log_scale: false
+    ci_lower: autofill_suppress_unrecognized_autocomplete_release.lower
+    ci_upper: autofill_suppress_unrecognized_autocomplete_release.upper
+    show_grid: true
+    listen:
+      Date: autofill_suppress_unrecognized_autocomplete_release.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Retained
+    name: Retained_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: autofill_suppress_unrecognized_autocomplete_release
+    type: looker_line
+    fields: [
+      autofill_suppress_unrecognized_autocomplete_release.submission_date,
+      autofill_suppress_unrecognized_autocomplete_release.branch,
+      autofill_suppress_unrecognized_autocomplete_release.point
+    ]
+    pivots: [
+      autofill_suppress_unrecognized_autocomplete_release.branch
+    ]
+    filters:
+      autofill_suppress_unrecognized_autocomplete_release.metric: 'retained'
       autofill_suppress_unrecognized_autocomplete_release.statistic: mean
     row: 30
     col: 12

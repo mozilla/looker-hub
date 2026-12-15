@@ -429,15 +429,6 @@ view: events_stream_table {
 * Whether locking private windows got enabled"
   }
 
-  dimension: extras__boolean__clears_history_on_shutdown {
-    sql: ${TABLE}.extras.boolean.clears_history_on_shutdown ;;
-    type: yesno
-    suggest_persist_for: "24 hours"
-    group_label: "Extras: Boolean"
-    group_item_label: "Clears History On Shutdown"
-    description: "Whether history is set to be cleared on shutdown, which deletes the session files. Read at startup, so it can differ from what happened at the previous shutdown if the setting was changed in between, such as by an enterprise policy."
-  }
-
   dimension: extras__boolean__com_fallback {
     sql: ${TABLE}.extras.boolean.com_fallback ;;
     type: yesno
@@ -781,9 +772,7 @@ view: events_stream_table {
     suggest_persist_for: "24 hours"
     group_label: "Extras: Boolean"
     group_item_label: "Has Ai Summary"
-    description: "Depending on the type of event:
-* Indicates if the page has an AI summary. Has a value of unknown if we weren't able to record the value before the impression was recorded.
-* Indicates if the page had an AI summary."
+    description: "Indicates if the page has an AI summary. Has a value of unknown if we weren't able to record the value before the impression was recorded."
   }
 
   dimension: extras__boolean__has_been_saved {
@@ -1336,15 +1325,6 @@ view: events_stream_table {
 * Whether native theme styling was enabled. Not recorded until `property` can be `\"nativeTheme\"`."
   }
 
-  dimension: extras__boolean__new_profile {
-    sql: ${TABLE}.extras.boolean.new_profile ;;
-    type: yesno
-    suggest_persist_for: "24 hours"
-    group_label: "Extras: Boolean"
-    group_item_label: "New Profile"
-    description: "Whether this is the first run of the profile, judged by browser.startup.homepage_override.mstone not yet being set. A profile refresh that carries the session over is not a first run."
-  }
-
   dimension: extras__boolean__new_window {
     sql: ${TABLE}.extras.boolean.new_window ;;
     type: yesno
@@ -1612,9 +1592,7 @@ view: events_stream_table {
     suggest_persist_for: "24 hours"
     group_label: "Extras: Boolean"
     group_item_label: "Shopping Tab Displayed"
-    description: "Depending on the type of event:
-* Indicates if the shopping tab is displayed.
-* Indicates if the shopping tab was displayed."
+    description: "Indicates if the shopping tab is displayed."
   }
 
   dimension: extras__boolean__should_hide {
@@ -1983,9 +1961,7 @@ view: events_stream_table {
     suggest_persist_for: "24 hours"
     group_label: "Extras: Quantity"
     group_item_label: "Ads Hidden"
-    description: "Depending on the type of event:
-* Number of ads hidden for this component. These are ads that are loaded in the DOM but hidden via CSS and/or Javascript.
-* Number of ads hidden for this component."
+    description: "Number of ads hidden for this component. These are ads that are loaded in the DOM but hidden via CSS and/or Javascript."
   }
 
   dimension: extras__quantity__ads_loaded {
@@ -1994,9 +1970,7 @@ view: events_stream_table {
     suggest_persist_for: "24 hours"
     group_label: "Extras: Quantity"
     group_item_label: "Ads Loaded"
-    description: "Depending on the type of event:
-* Number of ads loaded for this component. They may or may not be visible on the page.
-* Number of ads loaded for this component."
+    description: "Number of ads loaded for this component. They may or may not be visible on the page."
   }
 
   dimension: extras__quantity__ads_visible {
@@ -2005,9 +1979,7 @@ view: events_stream_table {
     suggest_persist_for: "24 hours"
     group_label: "Extras: Quantity"
     group_item_label: "Ads Visible"
-    description: "Depending on the type of event:
-* Number of ads visible for this component. An ad can be considered visible if was within the browser window by the time the impression was recorded.
-* Number of ads visible for this component."
+    description: "Number of ads visible for this component. An ad can be considered visible if was within the browser window by the time the impression was recorded."
   }
 
   dimension: extras__quantity__age {
@@ -2181,15 +2153,6 @@ view: events_stream_table {
     description: "The number of resume cards visible when the section was shown."
   }
 
-  dimension: extras__quantity__categorization_ms {
-    sql: ${TABLE}.extras.quantity.categorization_ms ;;
-    type: number
-    suggest_persist_for: "24 hours"
-    group_label: "Extras: Quantity"
-    group_item_label: "Categorization Ms"
-    description: "How long the categorization took, in milliseconds."
-  }
-
   dimension: extras__quantity__channel_status {
     sql: ${TABLE}.extras.quantity.channel_status ;;
     type: number
@@ -2242,8 +2205,8 @@ view: events_stream_table {
     group_label: "Extras: Quantity"
     group_item_label: "Closed Windows"
     description: "Depending on the type of event:
-* Number of closed windows in the session that was loaded, as read from the file. Unset if no session could be loaded.
-* Number of closed windows in the written session, which can be reopened from Recently Closed Windows"
+* Number of closed windows in the written session, which can be reopened from Recently Closed Windows
+* Number of closed windows in the session that was loaded, as read from the file. Unset if no session could be loaded."
   }
 
   dimension: extras__quantity__columnnumber {
@@ -2883,8 +2846,8 @@ view: events_stream_table {
     group_item_label: "HTTP Status"
     description: "Depending on the type of event:
 * HTTP status from the search back-end, or 0 if no response arrived.
-* HTTP status code from the failed request. Omitted when no response was received.
 * HTTP status from the inference back-end, or 0 if no response
+* HTTP status code from the failed request. Omitted when no response was received.
 * The HTTP status of the error response a service refused the run with, e.g. 401, 429, 500. Set only for a run that got one."
   }
 
@@ -3482,15 +3445,6 @@ view: events_stream_table {
     description: "Depending on the type of event:
 * Number of monitors currently stored.
 * Number of monitors stored when the event was recorded, or 0 when the store could not be loaded."
-  }
-
-  dimension: extras__quantity__ms_since_dcl {
-    sql: ${TABLE}.extras.quantity.ms_since_dcl ;;
-    type: number
-    suggest_persist_for: "24 hours"
-    group_label: "Extras: Quantity"
-    group_item_label: "Ms Since Dcl"
-    description: "Milliseconds between DOMContentLoaded and the end of the categorization."
   }
 
   dimension: extras__quantity__n_chars {
@@ -4461,8 +4415,8 @@ view: events_stream_table {
     description: "Depending on the type of event:
 * Number of tabs open in the window.
 * Number of tabs selected
-* Number of tabs in the open windows of the session that was loaded, as read from the file. Unset if no session could be loaded.
 * Number of open tabs included as context.
+* Number of tabs in the open windows of the session that was loaded, as read from the file. Unset if no session could be loaded.
 * Number of tabs restored
 * The number of tabs added to the tab group
 * The number of tabs in the group when it was created"
@@ -5157,8 +5111,8 @@ view: events_stream_table {
     group_label: "Extras: Quantity"
     group_item_label: "Windows"
     description: "Depending on the type of event:
-* Number of open windows in the session that was loaded, as read from the file. A window can be saved with no tabs. Unset if no session could be loaded.
-* Number of open windows in the written session. A window can be written with no tabs."
+* Number of open windows in the written session. A window can be written with no tabs.
+* Number of open windows in the session that was loaded, as read from the file. A window can be saved with no tabs. Unset if no session could be loaded."
   }
 
   dimension: extras__quantity__windows_offered {
@@ -6103,8 +6057,7 @@ view: events_stream_table {
     group_item_label: "Code"
     description: "Depending on the type of event:
 * Code of the error that ended the request. Possible values are blocked, auth, service, budget, rate_limit, capacity, network, generation, policy, unsupported, unclear, and install. Omitted when the error has no code.
-* The nsresult or HRESULT as an unsigned hexadecimal string, e.g. 0x800705b4. Absent for the other code types, whose payload is a free-form message.
-* Code of the error that ended the request. Possible values are blocked, auth, service, budget, rate_limit, capacity, network, offline, prompt_too_long, no_files, tool_error, turn_limit, invalid_manifest, missing_page, policy, unsupported, unclear, and install. Omitted when the error has no code."
+* The nsresult or HRESULT as an unsigned hexadecimal string, e.g. 0x800705b4. Absent for the other code types, whose payload is a free-form message."
   }
 
   dimension: extras__string__code_type {
@@ -8453,8 +8406,8 @@ view: events_stream_table {
     description: "Depending on the type of event:
 * name
 * passport full name field result
-* Name of the error that ended the request, such as WidgetGeneratorError, AbortError, or TypeError.
 * Name of the shadowed HTML property that was accessed.
+* Name of the error that ended the request, such as WidgetGeneratorError, AbortError, or TypeError.
 * The `name` of the system (chrome privileged) alert that Firefox was launched to complete.
 * Error name (e.g. TypeError, SyntaxError, or a custom Error name)
 * name result
@@ -9207,15 +9160,6 @@ view: events_stream_table {
     description: "The model that was previously selected"
   }
 
-  dimension: extras__string__previous_shutdown {
-    sql: ${TABLE}.extras.string.previous_shutdown ;;
-    type: string
-    suggest_persist_for: "24 hours"
-    group_label: "Extras: String"
-    group_item_label: "Previous Shutdown"
-    description: "How the previous session ended, according to the Crash Monitor checkpoints. One of \"clean\" (the final session write completed), \"final_state_write_incomplete\" (checkpoints were found but the final session write never completed, as after a crash) or \"no_checkpoints\" (there was no readable checkpoints file, as for a new profile)."
-  }
-
   dimension: extras__string__previous_version {
     sql: ${TABLE}.extras.string.previous_version ;;
     type: string
@@ -9471,15 +9415,6 @@ view: events_stream_table {
     group_label: "Extras: String"
     group_item_label: "Readiness"
     description: "Per-condition readiness summary (Ready/Pending/Failed) at the outcome. Decryptor is reported but is not part of the activation gate."
-  }
-
-  dimension: extras__string__ready_state {
-    sql: ${TABLE}.extras.string.ready_state ;;
-    type: string
-    suggest_persist_for: "24 hours"
-    group_label: "Extras: String"
-    group_item_label: "Ready State"
-    description: "The document's readyState when the categorization finished, i.e. `interactive` if the load event had not fired yet, or `complete`."
   }
 
   dimension: extras__string__reason {
@@ -9824,9 +9759,7 @@ view: events_stream_table {
     suggest_persist_for: "24 hours"
     group_label: "Extras: String"
     group_item_label: "Scan"
-    description: "Depending on the type of event:
-* The outcome of the scan that categorizes the components on the page. Possible values are: `complete` (the categorization completed normally), `error` (an error was encountered during categorization), `not_run` (the categorization never ran, potentially because the user navigated away before the page finished loading).
-* The outcome of the categorization. Possible values are: `complete`, `error`."
+    description: "The outcome of the scan that categorizes the components on the page. Possible values are: `complete` (the categorization completed normally), `error` (an error was encountered during categorization), `not_run` (the categorization never ran, potentially because the user navigated away before the page finished loading)."
   }
 
   dimension: extras__string__scenario {

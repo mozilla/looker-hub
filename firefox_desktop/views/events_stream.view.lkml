@@ -1083,6 +1083,15 @@ view: events_stream {
     description: "True if IP Protection was started in a private browsing window."
   }
 
+  dimension: extras__boolean__in_shutdown {
+    sql: ${TABLE}.extras.boolean.in_shutdown ;;
+    type: yesno
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Boolean"
+    group_item_label: "In Shutdown"
+    description: "Whether the application is currently shutting down."
+  }
+
   dimension: extras__boolean__interacted {
     sql: ${TABLE}.extras.boolean.interacted ;;
     type: yesno
@@ -1918,6 +1927,15 @@ view: events_stream {
     description: "Depending on the type of event:
 * true (resp. false) if the user enables (resp. disables) the AI generation.
 * true if the user edits the generated text."
+  }
+
+  dimension: extras__boolean__succeeded {
+    sql: ${TABLE}.extras.boolean.succeeded ;;
+    type: yesno
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Boolean"
+    group_item_label: "Succeeded"
+    description: "Whether the out-of-process dialog succeeded or failed. (Note that user-induced cancellation is considered a form of success.)"
   }
 
   dimension: extras__boolean__success {
@@ -5076,6 +5094,15 @@ view: events_stream {
 * Elapsed time in milliseconds between last updated chat session completion and retrieval"
   }
 
+  dimension: extras__quantity__time_local {
+    sql: ${TABLE}.extras.quantity.time_local ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Quantity"
+    group_item_label: "Time Local"
+    description: "The time between the in-process file dialog's instantiation attempt and its conclusion (successfully or otherwise), in milliseconds. Only present when `!succeeded`."
+  }
+
   dimension: extras__quantity__time_per_output_token {
     sql: ${TABLE}.extras.quantity.time_per_output_token ;;
     type: number
@@ -5083,6 +5110,15 @@ view: events_stream {
     group_label: "Extras: Quantity"
     group_item_label: "Time Per Output Token"
     description: "Average latency per output token in milliseconds (rounded integer)"
+  }
+
+  dimension: extras__quantity__time_remote {
+    sql: ${TABLE}.extras.quantity.time_remote ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Quantity"
+    group_item_label: "Time Remote"
+    description: "The time between the out-of-process file dialog's instantiation attempt and its conclusion (successful or otherwise), in milliseconds."
   }
 
   dimension: extras__quantity__time_to_first_chunk {
@@ -11624,6 +11660,24 @@ view: events_stream {
     description: "The identifier of the webextension, if known."
   }
 
+  dimension: extras__string__where_local {
+    sql: ${TABLE}.extras.string.where_local ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: String"
+    group_item_label: "Where Local"
+    description: "The place (in the source code) where the in-process file dialog failed. One of a finite set of strings. Only present when the in-process file dialog fails. (`!succeeded` is necessary but not sufficient.)"
+  }
+
+  dimension: extras__string__where_remote {
+    sql: ${TABLE}.extras.string.where_remote ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: String"
+    group_item_label: "Where Remote"
+    description: "The place (in the source code) where the out-of-process file dialog failed. One of a finite set of strings. Only present when `!succeeded`."
+  }
+
   dimension: extras__string__why {
     sql: ${TABLE}.extras.string.why ;;
     type: string
@@ -11631,6 +11685,24 @@ view: events_stream {
     group_label: "Extras: String"
     group_item_label: "Why"
     description: "Records why the user opened the choose what to sync menu. Value is callToAction, setupSync, or manageSyncSettings."
+  }
+
+  dimension: extras__string__why_local {
+    sql: ${TABLE}.extras.string.why_local ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: String"
+    group_item_label: "Why Local"
+    description: "The failure code produced by the in-process file dialog, formatted as eight hexdigits. Only present when the in-process file dialog fails. (`!succeeded` is necessary but not sufficient.)"
+  }
+
+  dimension: extras__string__why_remote {
+    sql: ${TABLE}.extras.string.why_remote ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: String"
+    group_item_label: "Why Remote"
+    description: "The failure code produced by the out-of-process file dialog, formatted as eight hexdigits. Only present when `!succeeded`."
   }
 
   dimension: extras__string__width {
