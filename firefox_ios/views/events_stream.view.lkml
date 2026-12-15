@@ -1972,7 +1972,9 @@ view: events_stream {
     suggest_persist_for: "24 hours"
     group_label: "Extras: String"
     group_item_label: "Value"
-    description: "The synchronization status (success, up_to_date, sync_error, ...)"
+    description: "Depending on the type of event:
+* The synchronization status (success, up_to_date, sync_error, ...)
+* The string returned by Nimbus."
   }
 
   dimension: extras__string__view {
