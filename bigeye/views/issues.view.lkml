@@ -167,6 +167,12 @@ view: issues {
     suggest_persist_for: "24 hours"
   }
 
+  dimension: metric_configuration_company_id {
+    sql: ${TABLE}.metric_configuration_company_id ;;
+    type: number
+    suggest_persist_for: "24 hours"
+  }
+
   dimension: metric_configuration_custom_rule_id {
     sql: ${TABLE}.metric_configuration_custom_rule_id ;;
     type: number
