@@ -9925,6 +9925,8 @@ This metric was generated to correspond to the Legacy Telemetry categorical hist
   dimension: metrics__dual_labeled_counter__places_connection_open {
     sql: ${TABLE}.metrics.dual_labeled_counter.places_connection_open ;;
     hidden: yes
+    description: "Outcome of opening the Sqlite.sys.mjs connections returned by PlacesUtils, that are retried a few times on failure. Recorded at most once per connection per session, not recorded during shutdown.
+"
   }
 
   dimension: metrics__dual_labeled_counter__quotamanager_storage_init_corruption_error {
