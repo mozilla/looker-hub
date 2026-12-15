@@ -3877,6 +3877,11 @@ firefox_desktop:
       - channel: null
         table: mozdata.firefox_desktop.health
       type: table_view
+    kpi_active_users_aggregates_table:
+      tables:
+      - channel: null
+        table: mozdata.firefox_desktop.kpi_active_users_aggregates
+      type: table_view
     local_network_access:
       tables:
       - table: mozdata.firefox_desktop.local_network_access
