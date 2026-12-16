@@ -243,6 +243,11 @@ explore: metrics {
     sql: LEFT JOIN UNNEST(${metrics.metrics__labeled_counter__browser_engagement_navigation_smartbar}) AS metrics__metrics__labeled_counter__browser_engagement_navigation_smartbar ON ${metrics.document_id} = ${metrics__metrics__labeled_counter__browser_engagement_navigation_smartbar.document_id} ;;
   }
 
+  join: metrics__metrics__labeled_counter__browser_engagement_navigation_smartwindow_actions {
+    relationship: one_to_many
+    sql: LEFT JOIN UNNEST(${metrics.metrics__labeled_counter__browser_engagement_navigation_smartwindow_actions}) AS metrics__metrics__labeled_counter__browser_engagement_navigation_smartwindow_actions ON ${metrics.document_id} = ${metrics__metrics__labeled_counter__browser_engagement_navigation_smartwindow_actions.document_id} ;;
+  }
+
   join: metrics__metrics__labeled_counter__browser_engagement_navigation_smartwindow_assistant {
     relationship: one_to_many
     sql: LEFT JOIN UNNEST(${metrics.metrics__labeled_counter__browser_engagement_navigation_smartwindow_assistant}) AS metrics__metrics__labeled_counter__browser_engagement_navigation_smartwindow_assistant ON ${metrics.document_id} = ${metrics__metrics__labeled_counter__browser_engagement_navigation_smartwindow_assistant.document_id} ;;

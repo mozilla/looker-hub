@@ -443,6 +443,15 @@ view: events_stream_table {
     description: "True if the selected credit card has a saved security code (CVV). This does not tell if the payment form had a security code field."
   }
 
+  dimension: extras__boolean__card_number {
+    sql: ${TABLE}.extras.boolean.card_number ;;
+    type: yesno
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Boolean"
+    group_item_label: "Card Number"
+    description: "True when the user changed the card number."
+  }
+
   dimension: extras__boolean__checked {
     sql: ${TABLE}.extras.boolean.checked ;;
     type: yesno
@@ -582,6 +591,7 @@ view: events_stream_table {
     description: "Depending on the type of event:
 * Whether or not the preference is *now* enabled
 * The new enabled state the user attempted to set.
+* The new state of the toggle. True when the user turned on saving security codes.
 * The set value.
 * Whether power saving mode is now enabled.
 * Whether or not studies is enabled from Settings screen.
@@ -597,6 +607,24 @@ view: events_stream_table {
     group_label: "Extras: Boolean"
     group_item_label: "Engine Available"
     description: "Whether the engine was available while ending this summarization."
+  }
+
+  dimension: extras__boolean__expiry_month {
+    sql: ${TABLE}.extras.boolean.expiry_month ;;
+    type: yesno
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Boolean"
+    group_item_label: "Expiry Month"
+    description: "True when the user changed the expiry month."
+  }
+
+  dimension: extras__boolean__expiry_year {
+    sql: ${TABLE}.extras.boolean.expiry_year ;;
+    type: yesno
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Boolean"
+    group_item_label: "Expiry Year"
+    description: "True when the user changed the expiry year."
   }
 
   dimension: extras__boolean__filled {
@@ -1145,6 +1173,15 @@ view: events_stream_table {
     description: "Whether the identified language matches the HTML lang attribute."
   }
 
+  dimension: extras__boolean__name_on_card {
+    sql: ${TABLE}.extras.boolean.name_on_card ;;
+    type: yesno
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Boolean"
+    group_item_label: "Name On Card"
+    description: "True when the user changed the name on card."
+  }
+
   dimension: extras__boolean__no_connectivity {
     sql: ${TABLE}.extras.boolean.no_connectivity ;;
     type: yesno
@@ -1289,6 +1326,15 @@ view: events_stream_table {
     group_label: "Extras: Boolean"
     group_item_label: "Saved"
     description: "Indicates if the signature was saved."
+  }
+
+  dimension: extras__boolean__security_code {
+    sql: ${TABLE}.extras.boolean.security_code ;;
+    type: yesno
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Boolean"
+    group_item_label: "Security Code"
+    description: "True when the user changed the security code. Clearing the security code counts as a change."
   }
 
   dimension: extras__boolean__sent_from_firefox_enabled {
@@ -3518,6 +3564,7 @@ view: events_stream_table {
     group_item_label: "Card Status"
     description: "Depending on the type of event:
 * The card in the prompt, with the same values as `card_status` in `credit_cards.save_prompt_shown`. `unknown` when the prompt could not check the card.
+* The card in the prompt when the user saved the edits, with the same values as `card_status` in `credit_cards.save_prompt_shown`: `new_card` for the Save prompt, and `existing_card_without_cvv` or `existing_card_with_cvv` for the Update prompt. `unknown` when the prompt could not check the card.
 * The card in the prompt. One of `new_card` (the card is not saved), `existing_card_without_cvv` (the card is saved without a security code), `existing_card_with_cvv` (the card is saved with a security code, for example when the user changed the security code after autofill) or `unknown` (the prompt could not check the card)."
   }
 
@@ -3648,6 +3695,15 @@ view: events_stream_table {
     description: "Depending on the type of event:
 * credit card type result
 * Credit card type result"
+  }
+
+  dimension: extras__string__change {
+    sql: ${TABLE}.extras.string.change ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: String"
+    group_item_label: "Change"
+    description: "How the security code changed. One of `add` (the user added a new card with a security code), `edit` (the user saved a saved card with a security code that is different from the stored one, including a card that had no stored security code) or `clear` (the user removed the stored security code of a saved card)."
   }
 
   dimension: extras__string__changed {

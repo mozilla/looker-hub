@@ -3070,6 +3070,15 @@ view: events_stream_table {
     description: "Number of stored journeys deleted because their memory no longer exists or was deleted by the user. Absent when the run failed before deleting finished."
   }
 
+  dimension: extras__quantity__journeys_with_followups {
+    sql: ${TABLE}.extras.quantity.journeys_with_followups ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Quantity"
+    group_item_label: "Journeys With Followups"
+    description: "Number of saved journeys that have at least one suggested follow-up query. Only prompt versions that ask for follow-ups produce them. Absent when no journey was generated to save."
+  }
+
   dimension: extras__quantity__last_install {
     sql: ${TABLE}.extras.quantity.last_install ;;
     type: number
@@ -3562,7 +3571,9 @@ view: events_stream_table {
     suggest_persist_for: "24 hours"
     group_label: "Extras: Quantity"
     group_item_label: "Num Chars Out"
-    description: "Number of characters returned by the model"
+    description: "Depending on the type of event:
+* Number of characters returned by the model
+* Number of characters returned by the model. When the model was asked to correct its first reply, the sum of the two replies."
   }
 
   dimension: extras__quantity__num_chars_read {
@@ -3571,7 +3582,9 @@ view: events_stream_table {
     suggest_persist_for: "24 hours"
     group_label: "Extras: Quantity"
     group_item_label: "Num Chars Read"
-    description: "Number of characters sent to the model outside of the prompt template (page content, focus and modification instructions)"
+    description: "Depending on the type of event:
+* Number of characters sent to the model outside of the prompt template (page content, focus and modification instructions)
+* Number of characters sent to the model outside of the prompt template (page content, focus, modification instructions and the correction request, if there was one)"
   }
 
   dimension: extras__quantity__num_msections_audio_recvonly {
@@ -6852,8 +6865,8 @@ view: events_stream_table {
 * The AddonManager error related to an install or update failure.
 * error class
 * Canonical error code, or absent on success: no_content, canceled, page_load_failed, page_not_found, page_not_editable, conversation_unavailable, pages_unreadable, nothing_to_change, history_limit, empty_response, invalid_json, content_related, invalid_format, or generation_failed
-* Canonical reason the flow ended. One of: \"\" on success; \"invalid_query\" when the assistant supplied no usable query; \"config_error\" when the endpoint or auth token was unavailable; \"timeout\" when the search request exceeded its deadline; \"http_error\" when the back-end returned a non-2xx status, whose value is in http_status; \"network_error\" when the request failed below the HTTP layer; \"retrieval_failed\" for any other retrieval failure; \"no_results\" when nothing usable survived processing; \"internal_error\" when the flow itself threw, which is a client bug rather than a search failure. Never a free form message.
-* err..."
+* Canonical error code, or absent on success: no_content, canceled, page_load_failed, page_not_found, page_not_editable, conversation_unavailable, pages_unreadable, pages_access_denied, nothing_to_change, history_limit, empty_response, invalid_json, content_related, invalid_format, or generation_failed
+* Canonical reason the flow ended. One of: \"\" on success; \"invalid_query\" when the assistant supplied no usable query; \"config_error\" when the endpoint or auth token was unavailable; \"timeout\" when the search request exceeded its deadline; \"http_error\" when the back-end returned a non-2xx status, whose value is in http_s..."
   }
 
   dimension: extras__string__errorName {
@@ -6961,7 +6974,7 @@ view: events_stream_table {
 * Why the process failed, empty when success is true: the error's name, such as \"TypeError\", or \"TimeoutError\" when the process ran out of time. Error messages are never recorded, only the name, so no path, URL or tab title can appear here.
 * Why the process failed, empty when success is true: the error's name, such as \"TypeError\". Error messages are never recorded, only the name, so no path, URL or tab title can appear here.
 * A string set to determine which kind of errors originated from IOUtils.writeJSON was hit by JSONFile.save. The expected values are: - \"TooMuchRecursion\" (if the error hit was an \"too much recursion\" InternalError - the value set on `name` property of the error object instance - \"Unknown\" as a fallback if the error object did not have a `name` property and it wasn't detected as a \"too much recursion\" error.
-* The kind of failure when outcome is error. One of: firefox_internal (an exception in Firefox; maintenance makes no request to the model service)...."
+* The kind of failure when outcome is error. One of: rate_limited (the model service returned HTTP 429), transient (a retryable failure such as a t..."
   }
 
   dimension: extras__string__etld {
@@ -8812,10 +8825,10 @@ view: events_stream_table {
 * success or prefetch or error
 * \"ready\", \"unavailable\", or \"error\".
 * Whether the user kept the value. One of: kept, edited, or cleared.
+* How the run ended. One of: success (journeys were saved), no_memories (no memory was left to process, either because none was eligible or because none still had a linked browsing history page, so no model request was made), no_candidates (generation returned no journeys), or error.
 * How the flow ended. One of: completed (the user signed in), abandoned (the user closed the sign-in tab or window without finishing), blocked (an account cannot be connected, so the sign-in page was never shown), or error (the flow threw)
 * How the run ended: success, error, aborted or limited. aborted: the caller aborted the run. limited: a service refused it with HTTP 429.
-* \"deleted\" if the user confirmed deleting, recorded when the deletion starts; \"cancelled\" if the user backed out with Cancel, the dialog's close button or Escape; \"dismissed\" if the dialog closed without a choice, for example from the Settings dialog's close button or because its window closed.
-* \"deleted\" if data was cleared, \"cancelled\" if the user explicitly backed out with Cancel, \"dismissed\" if the confirmation panel was closed without a choic..."
+* \"deleted\" if the user confirmed deleting, recorded when the deletion starts; \"cancelled\" if the user backed out with Cancel, the dialog's close button or Escape; \"dis..."
   }
 
   dimension: extras__string__output_hash {
@@ -9703,6 +9716,15 @@ view: events_stream_table {
     group_label: "Extras: String"
     group_item_label: "Retrycount"
     description: "The number of lookup attempts before success."
+  }
+
+  dimension: extras__string__retry_reason {
+    sql: ${TABLE}.extras.string.retry_reason ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: String"
+    group_item_label: "Retry Reason"
+    description: "Why the model was asked to correct its first reply: invalid_json or invalid_format. Absent when the model was not asked. With is_success, it shows if the correction gave a valid page."
   }
 
   dimension: extras__string__run_id {

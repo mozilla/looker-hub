@@ -1172,6 +1172,24 @@ broken down by the originating action.
 "
   }
 
+  dimension: metrics__labeled_counter__browser_engagement_navigation_smartwindow_actions {
+    label: "Browser Engagement Navigation: Smartwindow Actions"
+    hidden: yes
+    sql: ${TABLE}.metrics.labeled_counter.browser_engagement_navigation_smartwindow_actions ;;
+    group_label: "Browser Engagement Navigation"
+    group_item_label: "Smartwindow Actions"
+
+    link: {
+      label: "Glean Dictionary reference for Browser Engagement Navigation: Smartwindow Actions"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_enterprise_desktop/metrics/browser_engagement_navigation_smartwindow_actions"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "The count of URI loads triggered from a search in the smart actions
+toolbar.
+"
+  }
+
   dimension: metrics__labeled_counter__browser_engagement_navigation_smartwindow_assistant {
     label: "Browser Engagement Navigation: Smartwindow Assistant"
     hidden: yes
@@ -12995,7 +13013,7 @@ This metric was generated to correspond to the Legacy Telemetry exponential hist
       icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
     }
 
-    description: "A count of the granted storage access. ('StorageGranted' = There was a storage access granted, 'StorageAccessAPI' = the storage access was granted by the storage access API, 'OpenerAfterUserInteraction' = the storage access was granted due to the heuristic 'OpenerAfterUserInteraction', 'Opener' = retired with the window.open heuristic, no longer recorded, 'Redirect' = the storage access was granted due to the heuristic 'Redirect', 'RedirectTracker' = retired with the tracker redirect heuristic, no longer recorded.) Note, StorageGranted is used as a baseline measurement, which should be the sum of all other measurements. We also duplicate all data reported into a corresponding *_CT label where the grant is given to a known classified tracker.
+    description: "A count of the granted storage access. ('StorageGranted' = There was a storage access granted, 'StorageAccessAPI' = the storage access was granted by the storage access API, 'OpenerAfterUserInteraction' = the storage access was granted due to the heuristic 'OpenerAfterUserInteraction', 'Opener' = retired with the window.open heuristic, no longer recorded, 'Redirect' = retired with the redirect heuristic, no longer recorded, 'RedirectTracker' = retired with the tracker redirect heuristic, no longer recorded.) Note, StorageGranted is used as a baseline measurement, which should be the sum of all other measurements. We also duplicate all data reported into a corresponding *_CT label where the grant is given to a known classified tracker.
 This metric was generated to correspond to the Legacy Telemetry categorical histogram STORAGE_ACCESS_GRANTED_COUNT.
 "
   }
@@ -49310,6 +49328,47 @@ view: metrics__metrics__labeled_counter__browser_engagement_navigation_smartbar 
   }
 }
 
+view: metrics__metrics__labeled_counter__browser_engagement_navigation_smartwindow_actions {
+  label: "Browser Engagement Navigation: Smartwindow Actions"
+
+  dimension: document_id {
+    type: string
+    sql: ${metrics.document_id} ;;
+    hidden: yes
+  }
+
+  dimension: document_label_id {
+    type: string
+    sql: ${metrics.document_id}-${label} ;;
+    primary_key: yes
+    hidden: yes
+  }
+
+  dimension: value {
+    type: number
+    sql: ${TABLE}.value ;;
+    hidden: yes
+  }
+
+  dimension: label {
+    type: string
+    sql: ${TABLE}.key ;;
+    hidden: no
+  }
+
+  measure: count {
+    type: sum
+    sql: ${value} ;;
+    hidden: no
+  }
+
+  measure: client_count {
+    type: count_distinct
+    sql: case when ${value} > 0 then ${metrics.client_info__client_id} end ;;
+    hidden: no
+  }
+}
+
 view: metrics__metrics__labeled_counter__browser_engagement_navigation_smartwindow_assistant {
   label: "Browser Engagement Navigation: Smartwindow Assistant"
 
@@ -80739,6 +80798,41 @@ view: metrics__metrics__labeled_custom_distribution__networking_http_3_hystart_c
 }
 
 view: metrics__metrics__labeled_custom_distribution__networking_http_3_hystart_css_rounds_finished__value__values {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    type: number
+    suggest_persist_for: "24 hours"
+  }
+}
+
+view: metrics__metrics__labeled_custom_distribution__networking_http_3_max_consecutive_ptos_by_reason {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value__sum {
+    sql: ${TABLE}.value.sum ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Value"
+    group_item_label: "Sum"
+  }
+
+  dimension: value__values {
+    sql: ${TABLE}.value.values ;;
+    hidden: yes
+  }
+}
+
+view: metrics__metrics__labeled_custom_distribution__networking_http_3_max_consecutive_ptos_by_reason__value__values {
   dimension: key {
     sql: ${TABLE}.key ;;
     type: string

@@ -14715,6 +14715,11 @@ broken down by the originating action.
 "
   }
 
+  dimension: metrics__labeled_counter__browser_engagement_navigation_smartwindow_actions {
+    sql: ${TABLE}.metrics.labeled_counter.browser_engagement_navigation_smartwindow_actions ;;
+    hidden: yes
+  }
+
   dimension: metrics__labeled_counter__browser_engagement_navigation_smartwindow_assistant {
     sql: ${TABLE}.metrics.labeled_counter.browser_engagement_navigation_smartwindow_assistant ;;
     hidden: yes
@@ -20281,6 +20286,11 @@ Labels describe what ended the wait: - no_wait: No algorithmic wait, or gap belo
     hidden: yes
     description: "Measures how many CSS (Conservative Slow Start) rounds were finished when using HyStart++. Only records for connections that saw congestion window growth. A count that is higher than the RFC threshold value of 5 rounds that are completed by design points at spurious CSS entries and time spent throttling congestion window growth rate during those extra CSS rounds. Values below 5 mean that slow start was not exited (heuristically) on that connection.
 "
+  }
+
+  dimension: metrics__labeled_custom_distribution__networking_http_3_max_consecutive_ptos_by_reason {
+    sql: ${TABLE}.metrics.labeled_custom_distribution.networking_http_3_max_consecutive_ptos_by_reason ;;
+    hidden: yes
   }
 
   dimension: metrics__labeled_custom_distribution__networking_http_3_search_max_norm_diff {
@@ -67764,6 +67774,49 @@ view: metrics_table__metrics__labeled_custom_distribution__networking_http_3_hys
 }
 
 view: metrics_table__metrics__labeled_custom_distribution__networking_http_3_hystart_css_rounds_finished__value__values {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    type: number
+    suggest_persist_for: "24 hours"
+  }
+}
+
+view: metrics_table__metrics__labeled_custom_distribution__networking_http_3_max_consecutive_ptos_by_reason {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value__count {
+    sql: ${TABLE}.value.count ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Value"
+    group_item_label: "Count"
+  }
+
+  dimension: value__sum {
+    sql: ${TABLE}.value.sum ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Value"
+    group_item_label: "Sum"
+  }
+
+  dimension: value__values {
+    sql: ${TABLE}.value.values ;;
+    hidden: yes
+  }
+}
+
+view: metrics_table__metrics__labeled_custom_distribution__networking_http_3_max_consecutive_ptos_by_reason__value__values {
   dimension: key {
     sql: ${TABLE}.key ;;
     type: string
