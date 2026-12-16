@@ -288,6 +288,15 @@ view: events_stream {
     description: "Any active experiments, stored as a JSON object."
   }
 
+  dimension: extras__boolean__has_active_subscription {
+    sql: ${TABLE}.extras.boolean.has_active_subscription ;;
+    type: yesno
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Boolean"
+    group_item_label: "Has Active Subscription"
+    description: "Whether the customer had at least one subscription listed in the \"Active subscriptions\" or \"Free trials\" section of the subscription management page (including Apple or Google in-app subscriptions) when they clicked."
+  }
+
   dimension: extras__string__action {
     sql: ${TABLE}.extras.string.action ;;
     type: string
@@ -403,6 +412,15 @@ view: events_stream {
     group_label: "Extras: String"
     group_item_label: "Page Name"
     description: "The page reached by the user. Allowed values: - management - payment_method"
+  }
+
+  dimension: extras__string__product {
+    sql: ${TABLE}.extras.string.product ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: String"
+    group_item_label: "Product"
+    description: "The product whose button was clicked. Allowed values: - vpn - relay - mdn-plus"
   }
 
   dimension: extras__string__referrer {
