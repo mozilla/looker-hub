@@ -594,13 +594,13 @@ view: events_stream {
     description: "Depending on the type of event:
 * Whether or not the preference is *now* enabled
 * The new enabled state the user attempted to set.
+* The new state of the toggle. True when the user turned on saving security codes.
 * The set value.
 * Whether power saving mode is now enabled.
 * Whether or not studies is enabled from Settings screen.
 * Whether or not the preference is enabled
 * The new state, true when saving security codes is on.
-* The engine's enablement value, true if enabled and false if disabled.
-* The new state of the toggle. True when the user turned on saving security codes."
+* The engine's enablement value, true if enabled and false if disabled."
   }
 
   dimension: extras__boolean__engine_available {
@@ -3567,8 +3567,8 @@ view: events_stream {
     group_item_label: "Card Status"
     description: "Depending on the type of event:
 * The card in the prompt, with the same values as `card_status` in `credit_cards.save_prompt_shown`. `unknown` when the prompt could not check the card.
-* The card in the prompt. One of `new_card` (the card is not saved), `existing_card_without_cvv` (the card is saved without a security code), `existing_card_with_cvv` (the card is saved with a security code, for example when the user changed the security code after autofill) or `unknown` (the prompt could not check the card).
-* The card in the prompt when the user saved the edits, with the same values as `card_status` in `credit_cards.save_prompt_shown`: `new_card` for the Save prompt, and `existing_card_without_cvv` or `existing_card_with_cvv` for the Update prompt. `unknown` when the prompt could not check the card."
+* The card in the prompt when the user saved the edits, with the same values as `card_status` in `credit_cards.save_prompt_shown`: `new_card` for the Save prompt, and `existing_card_without_cvv` or `existing_card_with_cvv` for the Update prompt. `unknown` when the prompt could not check the card.
+* The card in the prompt. One of `new_card` (the card is not saved), `existing_card_without_cvv` (the card is saved without a security code), `existing_card_with_cvv` (the card is saved with a security code, for example when the user changed the security code after autofill) or `unknown` (the prompt could not check the card)."
   }
 
   dimension: extras__string__card_type {
