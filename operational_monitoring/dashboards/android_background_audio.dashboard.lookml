@@ -10,8 +10,8 @@
   preferred_viewer: dashboards-next
 
   elements:
-  - title: Ad Clicks
-    name: Ad Clicks_mean
+  - title: Retained
+    name: Retained_mean
     note_state: expanded
     note_display: above
     note_text: Mean
@@ -26,7 +26,7 @@
       android_background_audio.branch
     ]
     filters:
-      android_background_audio.metric: 'ad_clicks'
+      android_background_audio.metric: 'retained'
       android_background_audio.statistic: mean
     row: 0
     col: 0
@@ -44,8 +44,8 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: Tagged Sap Searches
-    name: Tagged Sap Searches_mean
+  - title: Ad Clicks
+    name: Ad Clicks_mean
     note_state: expanded
     note_display: above
     note_text: Mean
@@ -60,7 +60,7 @@
       android_background_audio.branch
     ]
     filters:
-      android_background_audio.metric: 'tagged_sap_searches'
+      android_background_audio.metric: 'ad_clicks'
       android_background_audio.statistic: mean
     row: 0
     col: 12
@@ -214,8 +214,8 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: Retained
-    name: Retained_mean
+  - title: Tagged Sap Searches
+    name: Tagged Sap Searches_mean
     note_state: expanded
     note_display: above
     note_text: Mean
@@ -230,7 +230,7 @@
       android_background_audio.branch
     ]
     filters:
-      android_background_audio.metric: 'retained'
+      android_background_audio.metric: 'tagged_sap_searches'
       android_background_audio.statistic: mean
     row: 30
     col: 0
