@@ -10534,6 +10534,9 @@ broken down by the originating action.
   dimension: metrics__labeled_counter__browser_engagement_navigation_smartwindow_actions {
     sql: ${TABLE}.metrics.labeled_counter.browser_engagement_navigation_smartwindow_actions ;;
     hidden: yes
+    description: "The count of URI loads triggered from a search in the smart actions
+toolbar.
+"
   }
 
   dimension: metrics__labeled_counter__browser_engagement_navigation_smartwindow_assistant {
@@ -11715,7 +11718,7 @@ This metric was generated to correspond to the Legacy Telemetry categorical hist
   dimension: metrics__labeled_counter__contentblocking_storage_access_granted_count {
     sql: ${TABLE}.metrics.labeled_counter.contentblocking_storage_access_granted_count ;;
     hidden: yes
-    description: "A count of the granted storage access. ('StorageGranted' = There was a storage access granted, 'StorageAccessAPI' = the storage access was granted by the storage access API, 'OpenerAfterUserInteraction' = the storage access was granted due to the heuristic 'OpenerAfterUserInteraction', 'Opener' = retired with the window.open heuristic, no longer recorded, 'Redirect' = the storage access was granted due to the heuristic 'Redirect', 'RedirectTracker' = retired with the tracker redirect heuristic, no longer recorded.) Note, StorageGranted is used as a baseline measurement, which should be the sum of all other measurements. We also duplicate all data reported into a corresponding *_CT label where the grant is given to a known classified tracker.
+    description: "A count of the granted storage access. ('StorageGranted' = There was a storage access granted, 'StorageAccessAPI' = the storage access was granted by the storage access API, 'OpenerAfterUserInteraction' = the storage access was granted due to the heuristic 'OpenerAfterUserInteraction', 'Opener' = retired with the window.open heuristic, no longer recorded, 'Redirect' = retired with the redirect heuristic, no longer recorded, 'RedirectTracker' = retired with the tracker redirect heuristic, no longer recorded.) Note, StorageGranted is used as a baseline measurement, which should be the sum of all other measurements. We also duplicate all data reported into a corresponding *_CT label where the grant is given to a known classified tracker.
 This metric was generated to correspond to the Legacy Telemetry categorical histogram STORAGE_ACCESS_GRANTED_COUNT.
 "
   }
@@ -15327,6 +15330,8 @@ Labels describe what ended the wait: - no_wait: No algorithmic wait, or gap belo
   dimension: metrics__labeled_custom_distribution__networking_http_3_max_consecutive_ptos_by_reason {
     sql: ${TABLE}.metrics.labeled_custom_distribution.networking_http_3_max_consecutive_ptos_by_reason ;;
     hidden: yes
+    description: "The longest run of consecutive probe timeouts (PTOs) an established HTTP/3 connection saw before each PTO stop reason, recorded once when the connection is closed. 0 is never recorded: without a PTO there is no stop reason.
+"
   }
 
   dimension: metrics__labeled_custom_distribution__networking_http_3_search_max_norm_diff {
