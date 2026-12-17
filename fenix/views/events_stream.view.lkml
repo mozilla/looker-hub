@@ -933,6 +933,15 @@ view: events_stream {
     description: "True if IP Protection was started in a private browsing window."
   }
 
+  dimension: extras__boolean__in_pip {
+    sql: ${TABLE}.extras.boolean.in_pip ;;
+    type: yesno
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Boolean"
+    group_item_label: "In Pip"
+    description: "Whether or not the tab was in picture-in-picture mode when it was killed."
+  }
+
   dimension: extras__boolean__isBlock {
     sql: ${TABLE}.extras.boolean.isBlock ;;
     type: yesno
