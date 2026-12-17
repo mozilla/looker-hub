@@ -9997,6 +9997,8 @@ This metric was generated to correspond to the Legacy Telemetry categorical hist
   dimension: metrics__dual_labeled_counter__update_status_error_code {
     sql: ${TABLE}.metrics.dual_labeled_counter.update_status_error_code ;;
     hidden: yes
+    description: "Update: the number of failed updates, by patch type and update phase, and by the status error code from update.status. Error codes that have no label are recorded under `__other__`.
+"
   }
 
   dimension: metrics__dual_labeled_counter__urlclassifier_complete_timeout {
@@ -15571,6 +15573,8 @@ Previously carried in the Legacy \"main\" ping `simpleMeasurements`.
   dimension: metrics__labeled_quantity__page_language_languages {
     sql: ${TABLE}.metrics.labeled_quantity.page_language_languages ;;
     hidden: yes
+    description: "The languages making up at least 5% of visited pages whose language was confidently identified, each with the highest of 5, 10 or 30 (percent) that its share reaches. Only common languages (en, zh, hi, es, fr, de, pl, pt) are labeled by name. The language of the app locale, when not one of them, is labeled \"app_locale\". Up to 3 other languages are labeled \"other_1\", \"other_2\" and \"other_3\" by descending share. A value of 0 means a label recorded earlier in the session is no longer reached.
+"
   }
 
   dimension: metrics__labeled_quantity__pinned_tabs_count {

@@ -2635,8 +2635,8 @@ view: events_stream {
     group_item_label: "Delay"
     description: "Depending on the type of event:
 * Milliseconds from mousedown to showing.
-* Milliseconds waiting on previous
 * For scheduled runs, how long after the scheduled time the run started. A timer that fired on time reports close to zero. A run that was already overdue when its timer was armed, such as at browser start, reports the missed time plus about one second, because overdue timers are armed one second out. Larger values mostly measure time the browser was closed or asleep. Absent for manual runs and when the stored scheduled time could not be parsed.
+* Milliseconds waiting on previous
 * For scheduled runs, how long after the scheduled time the run started. A timer that fired on time reports close to zero. A run that was already overdue when its timer was armed, such as at browser start, reports the missed time plus about one second, because overdue timers are armed one second out. Larger values mostly measure time the browser was closed or asleep. Absent for manual runs.
 * How long after the scheduled time the run started. A timer that fir..."
   }
@@ -2724,8 +2724,8 @@ view: events_stream {
     description: "Depending on the type of event:
 * Time in ms to process the request
 * Milliseconds the card stayed open
-* Engine creation time in milliseconds
 * Total time of the run from start to its terminal event, including page extraction and the model call.
+* Engine creation time in milliseconds
 * how long it took to reach the step from start
 * The largest gap between consecutive text updates within a model stream.
 * The time from the original response request start to turn completion, including engine and prompt preparation.
@@ -3355,8 +3355,8 @@ view: events_stream {
     group_item_label: "Latency"
     description: "Depending on the type of event:
 * Time in ms to start processing the request
-* Milliseconds to output first sentence
 * Time spent in the model call only, excluding page extraction and the account token fetch. Only present when the model call completed.
+* Milliseconds to output first sentence
 * Time from response request start to the first rendered assistant character
 * Time from response request start to the first rendered action-log entry"
   }
@@ -4815,8 +4815,8 @@ view: events_stream {
     group_label: "Extras: Quantity"
     group_item_label: "Tabs Affected"
     description: "Depending on the type of event:
-* Number of tabs actually closed.
-* Number of tabs the action affected successfully."
+* Number of tabs the action affected successfully.
+* Number of tabs actually closed."
   }
 
   dimension: extras__quantity__tabs_approved {
@@ -7336,9 +7336,10 @@ view: events_stream {
 * Canonical error code, or absent on success: no_content, canceled, page_load_failed, page_not_found, page_not_editable, conversation_unavailable, pages_unreadable, nothing_to_change, history_limit, empty_response, invalid_json, content_related, invalid_format, or generation_failed
 * Canonical error code, or absent on success: no_content, canceled, page_load_failed, page_not_found, page_not_editable, conversation_unavailable, pages_unreadable, pages_access_denied, nothing_to_change, history_limit, empty_response, invalid_json, content_related, invalid_format, or generation_failed
 * Error code if Undo was not successful
+* Error code if the action was unsuccessful. auto_cancel when a pending confirmation was followed by a new user prompt.
 * Error code if it's not a successful response
 * Canonical chat error name, or empty on success
-* Canonical reason the flow ended. One of: \"\" on success; \"invalid_query\" when the assistant supplied no usable query; \"config_error\" when the endpoint or auth token was unavailable; \"ti..."
+* Canonical reason the flow ended. One of: \"\" on success; \"invalid..."
   }
 
   dimension: extras__string__errorName {
@@ -8143,6 +8144,7 @@ view: events_stream {
     description: "Depending on the type of event:
 * How the generation was requested: tab_list, tab_group, chat, or chat_followup
 * How the generation was requested: tab_list, tab_group, fxms, chat, or chat_followup
+* How the generation was requested: tab_list, tab_group, fxms, toolbar, chat, or chat_followup
 * How the modification was requested: chat, refresh, or chat_followup"
   }
 
@@ -10114,9 +10116,9 @@ view: events_stream {
 * debuggerStatement, breakpoint, exception, tab_switch, toolbox_show, initial_panel, toggle_settings_off, toggle_settings_on, key_shortcut, select_next_key, select_prev_key, tool_unloaded, inspect_dom, toolbox_closed, unknown etc.
 * A code describing the reason why the recipe ended.
 * An error code describing the failure.
+* Why the run happened: manual (the user asked, which includes the automatic first check the chat card triggers right after creation), trigger_time (the schedule fired less than five minutes after the scheduled time) or delayed (the schedule fired five minutes or more late, mostly because the browser was closed or asleep).
 * The reason for the unenrollment
 * A code describing the reason the unenroll failed.
-* Why the run happened: manual (the user asked, which includes the automatic first check the chat card triggers right after creation), trigger_time (the schedule fired less than five minutes after the scheduled time) or delayed (the schedule fired five minutes or more late, mostly because the browser was closed or asleep).
 * What triggered the history display: ask or restore
 * Why panel is toggling.
 * The reason the client is in the noted status
@@ -10294,7 +10296,7 @@ view: events_stream {
 * Outcome of the action: success, partial_success, no_match, unclear_target, blocked, cancelled, or error.
 * Optionally, the name of the error that occurred.
 * \"switch\" when an existing tab was focused, \"new\" when a tab was opened, \"error\" when that attempt failed.
-* The outcome of th..."
+* Outcome of the ac..."
   }
 
   dimension: extras__string__results {
@@ -10832,6 +10834,15 @@ view: events_stream {
     description: "Only set for site permission add-on installs. The gated permission being granted by this install flow, currently one of \"serial\", \"midi\", \"midi-sysex\"."
   }
 
+  dimension: extras__string__size {
+    sql: ${TABLE}.extras.string.size ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: String"
+    group_item_label: "Size"
+    description: "The size picked. One of medium or large."
+  }
+
   dimension: extras__string__skip_reason {
     sql: ${TABLE}.extras.string.skip_reason ;;
     type: string
@@ -11055,9 +11066,9 @@ view: events_stream {
 * How the request was submitted: button, enter, follow-up, starter, or suggestion
 * How the request was submitted: button, enter, follow-up, fxms, menu, resume, retry, shortcuts, starter, or suggestion. Messaging surfaces may supply their own value instead of fxms
 * How the request was submitted: button, enter, follow-up, shortcuts, starter, or suggestion
+* How the request was submitted: button, enter, follow-up, fxms, menu, resume, retry, shortcuts, starter, suggestion, or toolbar. Messaging surfaces may supply their own value instead of fxms
 * How the request was submitted: button, enter, follow-up, resume, retry, shortcuts, starter, or suggestion
-* How the request was submitted: button, enter, follow-up, menu, resume, retry, shortcuts, starter, or suggestion
-* How the request was submitted: button, enter, follow-up, fxms, menu, resume, retry, shortcuts, starter, suggestion, or toolbar. Messaging surfaces may supply their own value instead of fxms"
+* How the request was submitted: button, enter, follow-up, menu, resume, retry, shortcuts, starter, or suggestion"
   }
 
   dimension: extras__string__surface {
@@ -11447,7 +11458,7 @@ view: events_stream {
 * A label to distinguish what triggered the polling/fetching of remote content (eg. \"broadcast\", \"timer\", \"forced\", \"manual\")
 * What triggered the sync.
 * What triggered the database consistency check. This is either \"migration\" or \"startup\".
-* The entry point that re..."
+* How the action was trig..."
   }
 
   dimension: extras__string__triggers {

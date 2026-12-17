@@ -10,45 +10,8 @@
   preferred_viewer: dashboards-next
 
   elements:
-  - title: Memory Total
-    name: Memory Total_percentile
-    note_state: expanded
-    note_display: above
-    note_text: Percentile
-    explore: smart_window_settings
-    type: "ci-line-chart"
-    fields: [
-      smart_window_settings.submission_date,
-      smart_window_settings.branch,
-      smart_window_settings.upper,
-      smart_window_settings.lower,
-      smart_window_settings.point
-    ]
-    pivots: [
-      smart_window_settings.branch
-    ]
-    filters:
-      smart_window_settings.metric: 'memory_total'
-      smart_window_settings.statistic: percentile
-    row: 0
-    col: 0
-    width: 12
-    height: 8
-    field_x: smart_window_settings.submission_date
-    field_y: smart_window_settings.point
-    log_scale: false
-    ci_lower: smart_window_settings.lower
-    ci_upper: smart_window_settings.upper
-    show_grid: true
-    listen:
-      Date: smart_window_settings.submission_date
-      Percentile: smart_window_settings.parameter
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Retained
-    name: Retained_mean
+  - title: Active Hours
+    name: Active Hours_mean
     note_state: expanded
     note_display: above
     note_text: Mean
@@ -63,43 +26,9 @@
       smart_window_settings.branch
     ]
     filters:
-      smart_window_settings.metric: 'retained'
+      smart_window_settings.metric: 'active_hours'
       smart_window_settings.statistic: mean
     row: 0
-    col: 12
-    width: 12
-    height: 8
-    field_x: smart_window_settings.submission_date
-    field_y: smart_window_settings.point
-    log_scale: false
-    ci_lower: smart_window_settings.lower
-    ci_upper: smart_window_settings.upper
-    show_grid: true
-    listen:
-      Date: smart_window_settings.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Ad Clicks
-    name: Ad Clicks_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: smart_window_settings
-    type: looker_line
-    fields: [
-      smart_window_settings.submission_date,
-      smart_window_settings.branch,
-      smart_window_settings.point
-    ]
-    pivots: [
-      smart_window_settings.branch
-    ]
-    filters:
-      smart_window_settings.metric: 'ad_clicks'
-      smart_window_settings.statistic: mean
-    row: 10
     col: 0
     width: 12
     height: 8
@@ -115,8 +44,8 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: Days Of Use
-    name: Days Of Use_mean
+  - title: URI Count
+    name: URI Count_mean
     note_state: expanded
     note_display: above
     note_text: Mean
@@ -131,9 +60,9 @@
       smart_window_settings.branch
     ]
     filters:
-      smart_window_settings.metric: 'days_of_use'
+      smart_window_settings.metric: 'uri_count'
       smart_window_settings.statistic: mean
-    row: 10
+    row: 0
     col: 12
     width: 12
     height: 8
@@ -167,7 +96,7 @@
     filters:
       smart_window_settings.metric: 'qualified_cumulative_days_of_use'
       smart_window_settings.statistic: mean
-    row: 20
+    row: 10
     col: 0
     width: 12
     height: 8
@@ -183,25 +112,27 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: Active Hours
-    name: Active Hours_mean
+  - title: Memory Total
+    name: Memory Total_percentile
     note_state: expanded
     note_display: above
-    note_text: Mean
+    note_text: Percentile
     explore: smart_window_settings
-    type: looker_line
+    type: "ci-line-chart"
     fields: [
       smart_window_settings.submission_date,
       smart_window_settings.branch,
+      smart_window_settings.upper,
+      smart_window_settings.lower,
       smart_window_settings.point
     ]
     pivots: [
       smart_window_settings.branch
     ]
     filters:
-      smart_window_settings.metric: 'active_hours'
-      smart_window_settings.statistic: mean
-    row: 20
+      smart_window_settings.metric: 'memory_total'
+      smart_window_settings.statistic: percentile
+    row: 10
     col: 12
     width: 12
     height: 8
@@ -213,40 +144,7 @@
     show_grid: true
     listen:
       Date: smart_window_settings.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: URI Count
-    name: URI Count_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: smart_window_settings
-    type: looker_line
-    fields: [
-      smart_window_settings.submission_date,
-      smart_window_settings.branch,
-      smart_window_settings.point
-    ]
-    pivots: [
-      smart_window_settings.branch
-    ]
-    filters:
-      smart_window_settings.metric: 'uri_count'
-      smart_window_settings.statistic: mean
-    row: 30
-    col: 0
-    width: 12
-    height: 8
-    field_x: smart_window_settings.submission_date
-    field_y: smart_window_settings.point
-    log_scale: false
-    ci_lower: smart_window_settings.lower
-    ci_upper: smart_window_settings.upper
-    show_grid: true
-    listen:
-      Date: smart_window_settings.submission_date
+      Percentile: smart_window_settings.parameter
       
     enabled: "#3FE1B0"
     disabled: "#0060E0"
@@ -268,6 +166,108 @@
     ]
     filters:
       smart_window_settings.metric: 'search_count'
+      smart_window_settings.statistic: mean
+    row: 20
+    col: 0
+    width: 12
+    height: 8
+    field_x: smart_window_settings.submission_date
+    field_y: smart_window_settings.point
+    log_scale: false
+    ci_lower: smart_window_settings.lower
+    ci_upper: smart_window_settings.upper
+    show_grid: true
+    listen:
+      Date: smart_window_settings.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Retained
+    name: Retained_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: smart_window_settings
+    type: looker_line
+    fields: [
+      smart_window_settings.submission_date,
+      smart_window_settings.branch,
+      smart_window_settings.point
+    ]
+    pivots: [
+      smart_window_settings.branch
+    ]
+    filters:
+      smart_window_settings.metric: 'retained'
+      smart_window_settings.statistic: mean
+    row: 20
+    col: 12
+    width: 12
+    height: 8
+    field_x: smart_window_settings.submission_date
+    field_y: smart_window_settings.point
+    log_scale: false
+    ci_lower: smart_window_settings.lower
+    ci_upper: smart_window_settings.upper
+    show_grid: true
+    listen:
+      Date: smart_window_settings.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Ad Clicks
+    name: Ad Clicks_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: smart_window_settings
+    type: looker_line
+    fields: [
+      smart_window_settings.submission_date,
+      smart_window_settings.branch,
+      smart_window_settings.point
+    ]
+    pivots: [
+      smart_window_settings.branch
+    ]
+    filters:
+      smart_window_settings.metric: 'ad_clicks'
+      smart_window_settings.statistic: mean
+    row: 30
+    col: 0
+    width: 12
+    height: 8
+    field_x: smart_window_settings.submission_date
+    field_y: smart_window_settings.point
+    log_scale: false
+    ci_lower: smart_window_settings.lower
+    ci_upper: smart_window_settings.upper
+    show_grid: true
+    listen:
+      Date: smart_window_settings.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Days Of Use
+    name: Days Of Use_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: smart_window_settings
+    type: looker_line
+    fields: [
+      smart_window_settings.submission_date,
+      smart_window_settings.branch,
+      smart_window_settings.point
+    ]
+    pivots: [
+      smart_window_settings.branch
+    ]
+    filters:
+      smart_window_settings.metric: 'days_of_use'
       smart_window_settings.statistic: mean
     row: 30
     col: 12
