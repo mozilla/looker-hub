@@ -36527,6 +36527,7 @@ This metric was generated to correspond to the Legacy Telemetry enumerated histo
 
     description: "Update: the status error code for a failed complete patch update from update.status after staging
 This metric was generated to correspond to the Legacy Telemetry enumerated histogram UPDATE_STATUS_ERROR_CODE_COMPLETE_STAGE.
+Superseded by update.status_error_code, which can distinguish codes at or above 100.
 "
   }
 
@@ -36546,6 +36547,7 @@ This metric was generated to correspond to the Legacy Telemetry enumerated histo
 
     description: "Update: the status error code for a failed complete patch update from update.status on startup
 This metric was generated to correspond to the Legacy Telemetry enumerated histogram UPDATE_STATUS_ERROR_CODE_COMPLETE_STARTUP.
+Superseded by update.status_error_code, which can distinguish codes at or above 100.
 "
   }
 
@@ -36565,6 +36567,7 @@ This metric was generated to correspond to the Legacy Telemetry enumerated histo
 
     description: "Update: the status error code for a failed partial patch update from update.status after staging
 This metric was generated to correspond to the Legacy Telemetry enumerated histogram UPDATE_STATUS_ERROR_CODE_PARTIAL_STAGE.
+Superseded by update.status_error_code, which can distinguish codes at or above 100.
 "
   }
 
@@ -36584,6 +36587,7 @@ This metric was generated to correspond to the Legacy Telemetry enumerated histo
 
     description: "Update: the status error code for a failed partial patch update from update.status on startup
 This metric was generated to correspond to the Legacy Telemetry enumerated histogram UPDATE_STATUS_ERROR_CODE_PARTIAL_STARTUP.
+Superseded by update.status_error_code, which can distinguish codes at or above 100.
 "
   }
 
@@ -36603,6 +36607,7 @@ This metric was generated to correspond to the Legacy Telemetry enumerated histo
 
     description: "Update: the status error code for a failed unknown patch update from update.status after staging
 This metric was generated to correspond to the Legacy Telemetry enumerated histogram UPDATE_STATUS_ERROR_CODE_UNKNOWN_STAGE.
+Superseded by update.status_error_code, which can distinguish codes at or above 100.
 "
   }
 
@@ -36622,6 +36627,7 @@ This metric was generated to correspond to the Legacy Telemetry enumerated histo
 
     description: "Update: the status error code for a failed unknown patch update from update.status on startup
 This metric was generated to correspond to the Legacy Telemetry enumerated histogram UPDATE_STATUS_ERROR_CODE_UNKNOWN_STARTUP.
+Superseded by update.status_error_code, which can distinguish codes at or above 100.
 "
   }
 
