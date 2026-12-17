@@ -6741,6 +6741,24 @@ This will only be set on Linux, and is either:
 "
   }
 
+  dimension: metrics__labeled_quantity__page_language_languages {
+    label: "Page Language: Languages"
+    hidden: no
+    sql: ${TABLE}.metrics.labeled_quantity.page_language_languages ;;
+    type: string
+    group_label: "Page Language"
+    group_item_label: "Languages"
+
+    link: {
+      label: "Glean Dictionary reference for Page Language: Languages"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_desktop/metrics/page_language_languages"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "The languages making up at least 5% of visited pages whose language was confidently identified, each with the highest of 5, 10 or 30 (percent) that its share reaches. Only common languages (en, zh, hi, es, fr, de, pl, pt) are labeled by name. The language of the app locale, when not one of them, is labeled \"app_locale\". Up to 3 other languages are labeled \"other_1\", \"other_2\" and \"other_3\" by descending share. A value of 0 means a label recorded earlier in the session is no longer reached.
+"
+  }
+
   dimension: metrics__timing_distribution__performance_interaction_tab_switch_composite__sum {
     label: "Performance Interaction: Tab Switch Composite Sum"
     hidden: no

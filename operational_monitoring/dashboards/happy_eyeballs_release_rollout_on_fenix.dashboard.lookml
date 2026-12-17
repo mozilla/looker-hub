@@ -10,108 +10,6 @@
   preferred_viewer: dashboards-next
 
   elements:
-  - title: Retained
-    name: Retained_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: happy_eyeballs_release_rollout_on_fenix
-    type: looker_line
-    fields: [
-      happy_eyeballs_release_rollout_on_fenix.submission_date,
-      happy_eyeballs_release_rollout_on_fenix.branch,
-      happy_eyeballs_release_rollout_on_fenix.point
-    ]
-    pivots: [
-      happy_eyeballs_release_rollout_on_fenix.branch
-    ]
-    filters:
-      happy_eyeballs_release_rollout_on_fenix.metric: 'retained'
-      happy_eyeballs_release_rollout_on_fenix.statistic: mean
-    row: 0
-    col: 0
-    width: 12
-    height: 8
-    field_x: happy_eyeballs_release_rollout_on_fenix.submission_date
-    field_y: happy_eyeballs_release_rollout_on_fenix.point
-    log_scale: false
-    ci_lower: happy_eyeballs_release_rollout_on_fenix.lower
-    ci_upper: happy_eyeballs_release_rollout_on_fenix.upper
-    show_grid: true
-    listen:
-      Date: happy_eyeballs_release_rollout_on_fenix.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Ad Clicks
-    name: Ad Clicks_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: happy_eyeballs_release_rollout_on_fenix
-    type: looker_line
-    fields: [
-      happy_eyeballs_release_rollout_on_fenix.submission_date,
-      happy_eyeballs_release_rollout_on_fenix.branch,
-      happy_eyeballs_release_rollout_on_fenix.point
-    ]
-    pivots: [
-      happy_eyeballs_release_rollout_on_fenix.branch
-    ]
-    filters:
-      happy_eyeballs_release_rollout_on_fenix.metric: 'ad_clicks'
-      happy_eyeballs_release_rollout_on_fenix.statistic: mean
-    row: 0
-    col: 12
-    width: 12
-    height: 8
-    field_x: happy_eyeballs_release_rollout_on_fenix.submission_date
-    field_y: happy_eyeballs_release_rollout_on_fenix.point
-    log_scale: false
-    ci_lower: happy_eyeballs_release_rollout_on_fenix.lower
-    ci_upper: happy_eyeballs_release_rollout_on_fenix.upper
-    show_grid: true
-    listen:
-      Date: happy_eyeballs_release_rollout_on_fenix.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Days Of Use
-    name: Days Of Use_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: happy_eyeballs_release_rollout_on_fenix
-    type: looker_line
-    fields: [
-      happy_eyeballs_release_rollout_on_fenix.submission_date,
-      happy_eyeballs_release_rollout_on_fenix.branch,
-      happy_eyeballs_release_rollout_on_fenix.point
-    ]
-    pivots: [
-      happy_eyeballs_release_rollout_on_fenix.branch
-    ]
-    filters:
-      happy_eyeballs_release_rollout_on_fenix.metric: 'days_of_use'
-      happy_eyeballs_release_rollout_on_fenix.statistic: mean
-    row: 10
-    col: 0
-    width: 12
-    height: 8
-    field_x: happy_eyeballs_release_rollout_on_fenix.submission_date
-    field_y: happy_eyeballs_release_rollout_on_fenix.point
-    log_scale: false
-    ci_lower: happy_eyeballs_release_rollout_on_fenix.lower
-    ci_upper: happy_eyeballs_release_rollout_on_fenix.upper
-    show_grid: true
-    listen:
-      Date: happy_eyeballs_release_rollout_on_fenix.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
   - title: Active Hours
     name: Active Hours_mean
     note_state: expanded
@@ -130,7 +28,41 @@
     filters:
       happy_eyeballs_release_rollout_on_fenix.metric: 'active_hours'
       happy_eyeballs_release_rollout_on_fenix.statistic: mean
-    row: 10
+    row: 0
+    col: 0
+    width: 12
+    height: 8
+    field_x: happy_eyeballs_release_rollout_on_fenix.submission_date
+    field_y: happy_eyeballs_release_rollout_on_fenix.point
+    log_scale: false
+    ci_lower: happy_eyeballs_release_rollout_on_fenix.lower
+    ci_upper: happy_eyeballs_release_rollout_on_fenix.upper
+    show_grid: true
+    listen:
+      Date: happy_eyeballs_release_rollout_on_fenix.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Tagged Sap Searches
+    name: Tagged Sap Searches_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: happy_eyeballs_release_rollout_on_fenix
+    type: looker_line
+    fields: [
+      happy_eyeballs_release_rollout_on_fenix.submission_date,
+      happy_eyeballs_release_rollout_on_fenix.branch,
+      happy_eyeballs_release_rollout_on_fenix.point
+    ]
+    pivots: [
+      happy_eyeballs_release_rollout_on_fenix.branch
+    ]
+    filters:
+      happy_eyeballs_release_rollout_on_fenix.metric: 'tagged_sap_searches'
+      happy_eyeballs_release_rollout_on_fenix.statistic: mean
+    row: 0
     col: 12
     width: 12
     height: 8
@@ -164,7 +96,7 @@
     filters:
       happy_eyeballs_release_rollout_on_fenix.metric: 'uri_count'
       happy_eyeballs_release_rollout_on_fenix.statistic: mean
-    row: 20
+    row: 10
     col: 0
     width: 12
     height: 8
@@ -198,6 +130,74 @@
     filters:
       happy_eyeballs_release_rollout_on_fenix.metric: 'search_count'
       happy_eyeballs_release_rollout_on_fenix.statistic: mean
+    row: 10
+    col: 12
+    width: 12
+    height: 8
+    field_x: happy_eyeballs_release_rollout_on_fenix.submission_date
+    field_y: happy_eyeballs_release_rollout_on_fenix.point
+    log_scale: false
+    ci_lower: happy_eyeballs_release_rollout_on_fenix.lower
+    ci_upper: happy_eyeballs_release_rollout_on_fenix.upper
+    show_grid: true
+    listen:
+      Date: happy_eyeballs_release_rollout_on_fenix.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Retained
+    name: Retained_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: happy_eyeballs_release_rollout_on_fenix
+    type: looker_line
+    fields: [
+      happy_eyeballs_release_rollout_on_fenix.submission_date,
+      happy_eyeballs_release_rollout_on_fenix.branch,
+      happy_eyeballs_release_rollout_on_fenix.point
+    ]
+    pivots: [
+      happy_eyeballs_release_rollout_on_fenix.branch
+    ]
+    filters:
+      happy_eyeballs_release_rollout_on_fenix.metric: 'retained'
+      happy_eyeballs_release_rollout_on_fenix.statistic: mean
+    row: 20
+    col: 0
+    width: 12
+    height: 8
+    field_x: happy_eyeballs_release_rollout_on_fenix.submission_date
+    field_y: happy_eyeballs_release_rollout_on_fenix.point
+    log_scale: false
+    ci_lower: happy_eyeballs_release_rollout_on_fenix.lower
+    ci_upper: happy_eyeballs_release_rollout_on_fenix.upper
+    show_grid: true
+    listen:
+      Date: happy_eyeballs_release_rollout_on_fenix.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Ad Clicks
+    name: Ad Clicks_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: happy_eyeballs_release_rollout_on_fenix
+    type: looker_line
+    fields: [
+      happy_eyeballs_release_rollout_on_fenix.submission_date,
+      happy_eyeballs_release_rollout_on_fenix.branch,
+      happy_eyeballs_release_rollout_on_fenix.point
+    ]
+    pivots: [
+      happy_eyeballs_release_rollout_on_fenix.branch
+    ]
+    filters:
+      happy_eyeballs_release_rollout_on_fenix.metric: 'ad_clicks'
+      happy_eyeballs_release_rollout_on_fenix.statistic: mean
     row: 20
     col: 12
     width: 12
@@ -214,8 +214,8 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: Tagged Sap Searches
-    name: Tagged Sap Searches_mean
+  - title: Days Of Use
+    name: Days Of Use_mean
     note_state: expanded
     note_display: above
     note_text: Mean
@@ -230,7 +230,7 @@
       happy_eyeballs_release_rollout_on_fenix.branch
     ]
     filters:
-      happy_eyeballs_release_rollout_on_fenix.metric: 'tagged_sap_searches'
+      happy_eyeballs_release_rollout_on_fenix.metric: 'days_of_use'
       happy_eyeballs_release_rollout_on_fenix.statistic: mean
     row: 30
     col: 0

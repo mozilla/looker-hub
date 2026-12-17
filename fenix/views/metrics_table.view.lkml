@@ -13293,6 +13293,13 @@ Initially this metric also recorded the \"success\" category, but due to the hig
 "
   }
 
+  dimension: metrics__dual_labeled_counter__update_status_error_code {
+    sql: ${TABLE}.metrics.dual_labeled_counter.update_status_error_code ;;
+    hidden: yes
+    description: "Update: the number of failed updates, by patch type and update phase, and by the status error code from update.status. Error codes that have no label are recorded under `__other__`.
+"
+  }
+
   dimension: metrics__dual_labeled_counter__urlclassifier_complete_timeout {
     sql: ${TABLE}.metrics.dual_labeled_counter.urlclassifier_complete_timeout ;;
     hidden: yes
@@ -21401,6 +21408,134 @@ e.g. 134217728
     type: number
     suggest_persist_for: "24 hours"
     group_label: "Metrics: Rate: Sct Signature Cache Hits"
+    group_item_label: "Numerator"
+  }
+
+  dimension: metrics__rate__tls_cert_chain_signature_ecdsa_p256__denominator {
+    sql: ${TABLE}.metrics.rate.tls_cert_chain_signature_ecdsa_p256.denominator ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Rate: TLS Cert Chain Signature Ecdsa P256"
+    group_item_label: "Denominator"
+  }
+
+  dimension: metrics__rate__tls_cert_chain_signature_ecdsa_p256__numerator {
+    sql: ${TABLE}.metrics.rate.tls_cert_chain_signature_ecdsa_p256.numerator ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Rate: TLS Cert Chain Signature Ecdsa P256"
+    group_item_label: "Numerator"
+  }
+
+  dimension: metrics__rate__tls_cert_chain_signature_ecdsa_p384__denominator {
+    sql: ${TABLE}.metrics.rate.tls_cert_chain_signature_ecdsa_p384.denominator ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Rate: TLS Cert Chain Signature Ecdsa P384"
+    group_item_label: "Denominator"
+  }
+
+  dimension: metrics__rate__tls_cert_chain_signature_ecdsa_p384__numerator {
+    sql: ${TABLE}.metrics.rate.tls_cert_chain_signature_ecdsa_p384.numerator ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Rate: TLS Cert Chain Signature Ecdsa P384"
+    group_item_label: "Numerator"
+  }
+
+  dimension: metrics__rate__tls_cert_chain_signature_ecdsa_p521__denominator {
+    sql: ${TABLE}.metrics.rate.tls_cert_chain_signature_ecdsa_p521.denominator ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Rate: TLS Cert Chain Signature Ecdsa P521"
+    group_item_label: "Denominator"
+  }
+
+  dimension: metrics__rate__tls_cert_chain_signature_ecdsa_p521__numerator {
+    sql: ${TABLE}.metrics.rate.tls_cert_chain_signature_ecdsa_p521.numerator ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Rate: TLS Cert Chain Signature Ecdsa P521"
+    group_item_label: "Numerator"
+  }
+
+  dimension: metrics__rate__tls_cert_chain_signature_mldsa44__denominator {
+    sql: ${TABLE}.metrics.rate.tls_cert_chain_signature_mldsa44.denominator ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Rate: TLS Cert Chain Signature Mldsa44"
+    group_item_label: "Denominator"
+  }
+
+  dimension: metrics__rate__tls_cert_chain_signature_mldsa44__numerator {
+    sql: ${TABLE}.metrics.rate.tls_cert_chain_signature_mldsa44.numerator ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Rate: TLS Cert Chain Signature Mldsa44"
+    group_item_label: "Numerator"
+  }
+
+  dimension: metrics__rate__tls_cert_chain_signature_mldsa65__denominator {
+    sql: ${TABLE}.metrics.rate.tls_cert_chain_signature_mldsa65.denominator ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Rate: TLS Cert Chain Signature Mldsa65"
+    group_item_label: "Denominator"
+  }
+
+  dimension: metrics__rate__tls_cert_chain_signature_mldsa65__numerator {
+    sql: ${TABLE}.metrics.rate.tls_cert_chain_signature_mldsa65.numerator ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Rate: TLS Cert Chain Signature Mldsa65"
+    group_item_label: "Numerator"
+  }
+
+  dimension: metrics__rate__tls_cert_chain_signature_mldsa87__denominator {
+    sql: ${TABLE}.metrics.rate.tls_cert_chain_signature_mldsa87.denominator ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Rate: TLS Cert Chain Signature Mldsa87"
+    group_item_label: "Denominator"
+  }
+
+  dimension: metrics__rate__tls_cert_chain_signature_mldsa87__numerator {
+    sql: ${TABLE}.metrics.rate.tls_cert_chain_signature_mldsa87.numerator ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Rate: TLS Cert Chain Signature Mldsa87"
+    group_item_label: "Numerator"
+  }
+
+  dimension: metrics__rate__tls_cert_chain_signature_rsa_pkcs1__denominator {
+    sql: ${TABLE}.metrics.rate.tls_cert_chain_signature_rsa_pkcs1.denominator ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Rate: TLS Cert Chain Signature Rsa Pkcs1"
+    group_item_label: "Denominator"
+  }
+
+  dimension: metrics__rate__tls_cert_chain_signature_rsa_pkcs1__numerator {
+    sql: ${TABLE}.metrics.rate.tls_cert_chain_signature_rsa_pkcs1.numerator ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Rate: TLS Cert Chain Signature Rsa Pkcs1"
+    group_item_label: "Numerator"
+  }
+
+  dimension: metrics__rate__tls_cert_chain_signature_rsa_pss__denominator {
+    sql: ${TABLE}.metrics.rate.tls_cert_chain_signature_rsa_pss.denominator ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Rate: TLS Cert Chain Signature Rsa Pss"
+    group_item_label: "Denominator"
+  }
+
+  dimension: metrics__rate__tls_cert_chain_signature_rsa_pss__numerator {
+    sql: ${TABLE}.metrics.rate.tls_cert_chain_signature_rsa_pss.numerator ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Rate: TLS Cert Chain Signature Rsa Pss"
     group_item_label: "Numerator"
   }
 
@@ -60758,6 +60893,33 @@ view: metrics_table__metrics__dual_labeled_counter__tls_signature_scheme {
 }
 
 view: metrics_table__metrics__dual_labeled_counter__tls_signature_scheme__value {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    type: number
+    suggest_persist_for: "24 hours"
+  }
+}
+
+view: metrics_table__metrics__dual_labeled_counter__update_status_error_code {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    hidden: yes
+  }
+}
+
+view: metrics_table__metrics__dual_labeled_counter__update_status_error_code__value {
   dimension: key {
     sql: ${TABLE}.key ;;
     type: string

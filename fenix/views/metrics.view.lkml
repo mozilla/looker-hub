@@ -31158,6 +31158,294 @@ See `StartupTimeline.h`
     description: "ECDSA signature curve for TLS_*_ECDSA_* in full TLS handshake"
   }
 
+  dimension: metrics__rate__tls_cert_chain_signature_ecdsa_p256__numerator {
+    label: "TLS: Cert Chain Signature Ecdsa P256 Numerator"
+    hidden: no
+    sql: ${TABLE}.metrics.rate.tls_cert_chain_signature_ecdsa_p256.numerator ;;
+    type: number
+    group_label: "TLS"
+    group_item_label: "Cert Chain Signature Ecdsa P256 Numerator"
+
+    link: {
+      label: "Glean Dictionary reference for TLS: Cert Chain Signature Ecdsa P256 Numerator"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/tls_cert_chain_signature_ecdsa_p256"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "The proportion of certificate chain validations that used ECDSA with P-256 in a certificate signature.
+"
+  }
+
+  dimension: metrics__rate__tls_cert_chain_signature_ecdsa_p256__denominator {
+    label: "TLS: Cert Chain Signature Ecdsa P256 Denominator"
+    hidden: no
+    sql: ${TABLE}.metrics.rate.tls_cert_chain_signature_ecdsa_p256.denominator ;;
+    type: number
+    group_label: "TLS"
+    group_item_label: "Cert Chain Signature Ecdsa P256 Denominator"
+
+    link: {
+      label: "Glean Dictionary reference for TLS: Cert Chain Signature Ecdsa P256 Denominator"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/tls_cert_chain_signature_ecdsa_p256"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "The proportion of certificate chain validations that used ECDSA with P-256 in a certificate signature.
+"
+  }
+
+  dimension: metrics__rate__tls_cert_chain_signature_ecdsa_p384__numerator {
+    label: "TLS: Cert Chain Signature Ecdsa P384 Numerator"
+    hidden: no
+    sql: ${TABLE}.metrics.rate.tls_cert_chain_signature_ecdsa_p384.numerator ;;
+    type: number
+    group_label: "TLS"
+    group_item_label: "Cert Chain Signature Ecdsa P384 Numerator"
+
+    link: {
+      label: "Glean Dictionary reference for TLS: Cert Chain Signature Ecdsa P384 Numerator"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/tls_cert_chain_signature_ecdsa_p384"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "The proportion of certificate chain validations that used ECDSA with P-384 in a certificate signature.
+"
+  }
+
+  dimension: metrics__rate__tls_cert_chain_signature_ecdsa_p384__denominator {
+    label: "TLS: Cert Chain Signature Ecdsa P384 Denominator"
+    hidden: no
+    sql: ${TABLE}.metrics.rate.tls_cert_chain_signature_ecdsa_p384.denominator ;;
+    type: number
+    group_label: "TLS"
+    group_item_label: "Cert Chain Signature Ecdsa P384 Denominator"
+
+    link: {
+      label: "Glean Dictionary reference for TLS: Cert Chain Signature Ecdsa P384 Denominator"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/tls_cert_chain_signature_ecdsa_p384"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "The proportion of certificate chain validations that used ECDSA with P-384 in a certificate signature.
+"
+  }
+
+  dimension: metrics__rate__tls_cert_chain_signature_ecdsa_p521__numerator {
+    label: "TLS: Cert Chain Signature Ecdsa P521 Numerator"
+    hidden: no
+    sql: ${TABLE}.metrics.rate.tls_cert_chain_signature_ecdsa_p521.numerator ;;
+    type: number
+    group_label: "TLS"
+    group_item_label: "Cert Chain Signature Ecdsa P521 Numerator"
+
+    link: {
+      label: "Glean Dictionary reference for TLS: Cert Chain Signature Ecdsa P521 Numerator"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/tls_cert_chain_signature_ecdsa_p521"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "The proportion of certificate chain validations that used ECDSA with P-521 in a certificate signature.
+"
+  }
+
+  dimension: metrics__rate__tls_cert_chain_signature_ecdsa_p521__denominator {
+    label: "TLS: Cert Chain Signature Ecdsa P521 Denominator"
+    hidden: no
+    sql: ${TABLE}.metrics.rate.tls_cert_chain_signature_ecdsa_p521.denominator ;;
+    type: number
+    group_label: "TLS"
+    group_item_label: "Cert Chain Signature Ecdsa P521 Denominator"
+
+    link: {
+      label: "Glean Dictionary reference for TLS: Cert Chain Signature Ecdsa P521 Denominator"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/tls_cert_chain_signature_ecdsa_p521"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "The proportion of certificate chain validations that used ECDSA with P-521 in a certificate signature.
+"
+  }
+
+  dimension: metrics__rate__tls_cert_chain_signature_mldsa44__numerator {
+    label: "TLS: Cert Chain Signature Mldsa44 Numerator"
+    hidden: no
+    sql: ${TABLE}.metrics.rate.tls_cert_chain_signature_mldsa44.numerator ;;
+    type: number
+    group_label: "TLS"
+    group_item_label: "Cert Chain Signature Mldsa44 Numerator"
+
+    link: {
+      label: "Glean Dictionary reference for TLS: Cert Chain Signature Mldsa44 Numerator"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/tls_cert_chain_signature_mldsa44"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "The proportion of certificate chain validations that used ML-DSA-44 in a certificate signature.
+"
+  }
+
+  dimension: metrics__rate__tls_cert_chain_signature_mldsa44__denominator {
+    label: "TLS: Cert Chain Signature Mldsa44 Denominator"
+    hidden: no
+    sql: ${TABLE}.metrics.rate.tls_cert_chain_signature_mldsa44.denominator ;;
+    type: number
+    group_label: "TLS"
+    group_item_label: "Cert Chain Signature Mldsa44 Denominator"
+
+    link: {
+      label: "Glean Dictionary reference for TLS: Cert Chain Signature Mldsa44 Denominator"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/tls_cert_chain_signature_mldsa44"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "The proportion of certificate chain validations that used ML-DSA-44 in a certificate signature.
+"
+  }
+
+  dimension: metrics__rate__tls_cert_chain_signature_mldsa65__numerator {
+    label: "TLS: Cert Chain Signature Mldsa65 Numerator"
+    hidden: no
+    sql: ${TABLE}.metrics.rate.tls_cert_chain_signature_mldsa65.numerator ;;
+    type: number
+    group_label: "TLS"
+    group_item_label: "Cert Chain Signature Mldsa65 Numerator"
+
+    link: {
+      label: "Glean Dictionary reference for TLS: Cert Chain Signature Mldsa65 Numerator"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/tls_cert_chain_signature_mldsa65"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "The proportion of certificate chain validations that used ML-DSA-65 in a certificate signature.
+"
+  }
+
+  dimension: metrics__rate__tls_cert_chain_signature_mldsa65__denominator {
+    label: "TLS: Cert Chain Signature Mldsa65 Denominator"
+    hidden: no
+    sql: ${TABLE}.metrics.rate.tls_cert_chain_signature_mldsa65.denominator ;;
+    type: number
+    group_label: "TLS"
+    group_item_label: "Cert Chain Signature Mldsa65 Denominator"
+
+    link: {
+      label: "Glean Dictionary reference for TLS: Cert Chain Signature Mldsa65 Denominator"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/tls_cert_chain_signature_mldsa65"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "The proportion of certificate chain validations that used ML-DSA-65 in a certificate signature.
+"
+  }
+
+  dimension: metrics__rate__tls_cert_chain_signature_mldsa87__numerator {
+    label: "TLS: Cert Chain Signature Mldsa87 Numerator"
+    hidden: no
+    sql: ${TABLE}.metrics.rate.tls_cert_chain_signature_mldsa87.numerator ;;
+    type: number
+    group_label: "TLS"
+    group_item_label: "Cert Chain Signature Mldsa87 Numerator"
+
+    link: {
+      label: "Glean Dictionary reference for TLS: Cert Chain Signature Mldsa87 Numerator"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/tls_cert_chain_signature_mldsa87"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "The proportion of certificate chain validations that used ML-DSA-87 in a certificate signature.
+"
+  }
+
+  dimension: metrics__rate__tls_cert_chain_signature_mldsa87__denominator {
+    label: "TLS: Cert Chain Signature Mldsa87 Denominator"
+    hidden: no
+    sql: ${TABLE}.metrics.rate.tls_cert_chain_signature_mldsa87.denominator ;;
+    type: number
+    group_label: "TLS"
+    group_item_label: "Cert Chain Signature Mldsa87 Denominator"
+
+    link: {
+      label: "Glean Dictionary reference for TLS: Cert Chain Signature Mldsa87 Denominator"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/tls_cert_chain_signature_mldsa87"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "The proportion of certificate chain validations that used ML-DSA-87 in a certificate signature.
+"
+  }
+
+  dimension: metrics__rate__tls_cert_chain_signature_rsa_pkcs1__numerator {
+    label: "TLS: Cert Chain Signature Rsa Pkcs1 Numerator"
+    hidden: no
+    sql: ${TABLE}.metrics.rate.tls_cert_chain_signature_rsa_pkcs1.numerator ;;
+    type: number
+    group_label: "TLS"
+    group_item_label: "Cert Chain Signature Rsa Pkcs1 Numerator"
+
+    link: {
+      label: "Glean Dictionary reference for TLS: Cert Chain Signature Rsa Pkcs1 Numerator"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/tls_cert_chain_signature_rsa_pkcs1"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "The proportion of certificate chain validations that used RSA-PKCS#1v1.5 in a certificate signature.
+"
+  }
+
+  dimension: metrics__rate__tls_cert_chain_signature_rsa_pkcs1__denominator {
+    label: "TLS: Cert Chain Signature Rsa Pkcs1 Denominator"
+    hidden: no
+    sql: ${TABLE}.metrics.rate.tls_cert_chain_signature_rsa_pkcs1.denominator ;;
+    type: number
+    group_label: "TLS"
+    group_item_label: "Cert Chain Signature Rsa Pkcs1 Denominator"
+
+    link: {
+      label: "Glean Dictionary reference for TLS: Cert Chain Signature Rsa Pkcs1 Denominator"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/tls_cert_chain_signature_rsa_pkcs1"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "The proportion of certificate chain validations that used RSA-PKCS#1v1.5 in a certificate signature.
+"
+  }
+
+  dimension: metrics__rate__tls_cert_chain_signature_rsa_pss__numerator {
+    label: "TLS: Cert Chain Signature Rsa Pss Numerator"
+    hidden: no
+    sql: ${TABLE}.metrics.rate.tls_cert_chain_signature_rsa_pss.numerator ;;
+    type: number
+    group_label: "TLS"
+    group_item_label: "Cert Chain Signature Rsa Pss Numerator"
+
+    link: {
+      label: "Glean Dictionary reference for TLS: Cert Chain Signature Rsa Pss Numerator"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/tls_cert_chain_signature_rsa_pss"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "The proportion of certificate chain validations that used RSA-PSS in a certificate signature.
+"
+  }
+
+  dimension: metrics__rate__tls_cert_chain_signature_rsa_pss__denominator {
+    label: "TLS: Cert Chain Signature Rsa Pss Denominator"
+    hidden: no
+    sql: ${TABLE}.metrics.rate.tls_cert_chain_signature_rsa_pss.denominator ;;
+    type: number
+    group_label: "TLS"
+    group_item_label: "Cert Chain Signature Rsa Pss Denominator"
+
+    link: {
+      label: "Glean Dictionary reference for TLS: Cert Chain Signature Rsa Pss Denominator"
+      url: "https://dictionary.telemetry.mozilla.org/apps/fenix/metrics/tls_cert_chain_signature_rsa_pss"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "The proportion of certificate chain validations that used RSA-PSS in a certificate signature.
+"
+  }
+
   dimension: metrics__counter__tls_certificate_verifications {
     label: "TLS: Certificate Verifications"
     hidden: no
@@ -70825,6 +71113,33 @@ view: metrics__metrics__dual_labeled_counter__tls_signature_scheme {
 }
 
 view: metrics__metrics__dual_labeled_counter__tls_signature_scheme__value {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    type: number
+    suggest_persist_for: "24 hours"
+  }
+}
+
+view: metrics__metrics__dual_labeled_counter__update_status_error_code {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    hidden: yes
+  }
+}
+
+view: metrics__metrics__dual_labeled_counter__update_status_error_code__value {
   dimension: key {
     sql: ${TABLE}.key ;;
     type: string

@@ -10,45 +10,8 @@
   preferred_viewer: dashboards-next
 
   elements:
-  - title: Memory Total
-    name: Memory Total_percentile
-    note_state: expanded
-    note_display: above
-    note_text: Percentile
-    explore: launch_at_login_infobar_outro
-    type: "ci-line-chart"
-    fields: [
-      launch_at_login_infobar_outro.submission_date,
-      launch_at_login_infobar_outro.branch,
-      launch_at_login_infobar_outro.upper,
-      launch_at_login_infobar_outro.lower,
-      launch_at_login_infobar_outro.point
-    ]
-    pivots: [
-      launch_at_login_infobar_outro.branch
-    ]
-    filters:
-      launch_at_login_infobar_outro.metric: 'memory_total'
-      launch_at_login_infobar_outro.statistic: percentile
-    row: 0
-    col: 0
-    width: 12
-    height: 8
-    field_x: launch_at_login_infobar_outro.submission_date
-    field_y: launch_at_login_infobar_outro.point
-    log_scale: false
-    ci_lower: launch_at_login_infobar_outro.lower
-    ci_upper: launch_at_login_infobar_outro.upper
-    show_grid: true
-    listen:
-      Date: launch_at_login_infobar_outro.submission_date
-      Percentile: launch_at_login_infobar_outro.parameter
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Retained
-    name: Retained_mean
+  - title: Active Hours
+    name: Active Hours_mean
     note_state: expanded
     note_display: above
     note_text: Mean
@@ -63,43 +26,9 @@
       launch_at_login_infobar_outro.branch
     ]
     filters:
-      launch_at_login_infobar_outro.metric: 'retained'
+      launch_at_login_infobar_outro.metric: 'active_hours'
       launch_at_login_infobar_outro.statistic: mean
     row: 0
-    col: 12
-    width: 12
-    height: 8
-    field_x: launch_at_login_infobar_outro.submission_date
-    field_y: launch_at_login_infobar_outro.point
-    log_scale: false
-    ci_lower: launch_at_login_infobar_outro.lower
-    ci_upper: launch_at_login_infobar_outro.upper
-    show_grid: true
-    listen:
-      Date: launch_at_login_infobar_outro.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Ad Clicks
-    name: Ad Clicks_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: launch_at_login_infobar_outro
-    type: looker_line
-    fields: [
-      launch_at_login_infobar_outro.submission_date,
-      launch_at_login_infobar_outro.branch,
-      launch_at_login_infobar_outro.point
-    ]
-    pivots: [
-      launch_at_login_infobar_outro.branch
-    ]
-    filters:
-      launch_at_login_infobar_outro.metric: 'ad_clicks'
-      launch_at_login_infobar_outro.statistic: mean
-    row: 10
     col: 0
     width: 12
     height: 8
@@ -115,8 +44,8 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: Days Of Use
-    name: Days Of Use_mean
+  - title: URI Count
+    name: URI Count_mean
     note_state: expanded
     note_display: above
     note_text: Mean
@@ -131,9 +60,9 @@
       launch_at_login_infobar_outro.branch
     ]
     filters:
-      launch_at_login_infobar_outro.metric: 'days_of_use'
+      launch_at_login_infobar_outro.metric: 'uri_count'
       launch_at_login_infobar_outro.statistic: mean
-    row: 10
+    row: 0
     col: 12
     width: 12
     height: 8
@@ -167,7 +96,7 @@
     filters:
       launch_at_login_infobar_outro.metric: 'qualified_cumulative_days_of_use'
       launch_at_login_infobar_outro.statistic: mean
-    row: 20
+    row: 10
     col: 0
     width: 12
     height: 8
@@ -183,25 +112,27 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: Active Hours
-    name: Active Hours_mean
+  - title: Memory Total
+    name: Memory Total_percentile
     note_state: expanded
     note_display: above
-    note_text: Mean
+    note_text: Percentile
     explore: launch_at_login_infobar_outro
-    type: looker_line
+    type: "ci-line-chart"
     fields: [
       launch_at_login_infobar_outro.submission_date,
       launch_at_login_infobar_outro.branch,
+      launch_at_login_infobar_outro.upper,
+      launch_at_login_infobar_outro.lower,
       launch_at_login_infobar_outro.point
     ]
     pivots: [
       launch_at_login_infobar_outro.branch
     ]
     filters:
-      launch_at_login_infobar_outro.metric: 'active_hours'
-      launch_at_login_infobar_outro.statistic: mean
-    row: 20
+      launch_at_login_infobar_outro.metric: 'memory_total'
+      launch_at_login_infobar_outro.statistic: percentile
+    row: 10
     col: 12
     width: 12
     height: 8
@@ -213,40 +144,7 @@
     show_grid: true
     listen:
       Date: launch_at_login_infobar_outro.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: URI Count
-    name: URI Count_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: launch_at_login_infobar_outro
-    type: looker_line
-    fields: [
-      launch_at_login_infobar_outro.submission_date,
-      launch_at_login_infobar_outro.branch,
-      launch_at_login_infobar_outro.point
-    ]
-    pivots: [
-      launch_at_login_infobar_outro.branch
-    ]
-    filters:
-      launch_at_login_infobar_outro.metric: 'uri_count'
-      launch_at_login_infobar_outro.statistic: mean
-    row: 30
-    col: 0
-    width: 12
-    height: 8
-    field_x: launch_at_login_infobar_outro.submission_date
-    field_y: launch_at_login_infobar_outro.point
-    log_scale: false
-    ci_lower: launch_at_login_infobar_outro.lower
-    ci_upper: launch_at_login_infobar_outro.upper
-    show_grid: true
-    listen:
-      Date: launch_at_login_infobar_outro.submission_date
+      Percentile: launch_at_login_infobar_outro.parameter
       
     enabled: "#3FE1B0"
     disabled: "#0060E0"
@@ -268,6 +166,108 @@
     ]
     filters:
       launch_at_login_infobar_outro.metric: 'search_count'
+      launch_at_login_infobar_outro.statistic: mean
+    row: 20
+    col: 0
+    width: 12
+    height: 8
+    field_x: launch_at_login_infobar_outro.submission_date
+    field_y: launch_at_login_infobar_outro.point
+    log_scale: false
+    ci_lower: launch_at_login_infobar_outro.lower
+    ci_upper: launch_at_login_infobar_outro.upper
+    show_grid: true
+    listen:
+      Date: launch_at_login_infobar_outro.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Retained
+    name: Retained_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: launch_at_login_infobar_outro
+    type: looker_line
+    fields: [
+      launch_at_login_infobar_outro.submission_date,
+      launch_at_login_infobar_outro.branch,
+      launch_at_login_infobar_outro.point
+    ]
+    pivots: [
+      launch_at_login_infobar_outro.branch
+    ]
+    filters:
+      launch_at_login_infobar_outro.metric: 'retained'
+      launch_at_login_infobar_outro.statistic: mean
+    row: 20
+    col: 12
+    width: 12
+    height: 8
+    field_x: launch_at_login_infobar_outro.submission_date
+    field_y: launch_at_login_infobar_outro.point
+    log_scale: false
+    ci_lower: launch_at_login_infobar_outro.lower
+    ci_upper: launch_at_login_infobar_outro.upper
+    show_grid: true
+    listen:
+      Date: launch_at_login_infobar_outro.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Ad Clicks
+    name: Ad Clicks_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: launch_at_login_infobar_outro
+    type: looker_line
+    fields: [
+      launch_at_login_infobar_outro.submission_date,
+      launch_at_login_infobar_outro.branch,
+      launch_at_login_infobar_outro.point
+    ]
+    pivots: [
+      launch_at_login_infobar_outro.branch
+    ]
+    filters:
+      launch_at_login_infobar_outro.metric: 'ad_clicks'
+      launch_at_login_infobar_outro.statistic: mean
+    row: 30
+    col: 0
+    width: 12
+    height: 8
+    field_x: launch_at_login_infobar_outro.submission_date
+    field_y: launch_at_login_infobar_outro.point
+    log_scale: false
+    ci_lower: launch_at_login_infobar_outro.lower
+    ci_upper: launch_at_login_infobar_outro.upper
+    show_grid: true
+    listen:
+      Date: launch_at_login_infobar_outro.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Days Of Use
+    name: Days Of Use_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: launch_at_login_infobar_outro
+    type: looker_line
+    fields: [
+      launch_at_login_infobar_outro.submission_date,
+      launch_at_login_infobar_outro.branch,
+      launch_at_login_infobar_outro.point
+    ]
+    pivots: [
+      launch_at_login_infobar_outro.branch
+    ]
+    filters:
+      launch_at_login_infobar_outro.metric: 'days_of_use'
       launch_at_login_infobar_outro.statistic: mean
     row: 30
     col: 12
