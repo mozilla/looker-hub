@@ -2412,8 +2412,8 @@ view: events_stream_table {
     group_label: "Extras: Quantity"
     group_item_label: "Delay"
     description: "Depending on the type of event:
-* Milliseconds from mousedown to showing.
 * For scheduled runs, how long after the scheduled time the run started. A timer that fired on time reports close to zero. A run that was already overdue when its timer was armed, such as at browser start, reports the missed time plus about one second, because overdue timers are armed one second out. Larger values mostly measure time the browser was closed or asleep. Absent for manual runs and when the stored scheduled time could not be parsed.
+* Milliseconds from mousedown to showing.
 * Milliseconds waiting on previous
 * For scheduled runs, how long after the scheduled time the run started. A timer that fired on time reports close to zero. A run that was already overdue when its timer was armed, such as at browser start, reports the missed time plus about one second, because overdue timers are armed one second out. Larger values mostly measure time the browser was closed or asleep. Absent for manual runs.
 * How long after the scheduled time the run started. A timer that fir..."
@@ -2500,20 +2500,21 @@ view: events_stream_table {
     group_label: "Extras: Quantity"
     group_item_label: "Duration"
     description: "Depending on the type of event:
-* Engine creation time in milliseconds
 * Total time of the run from start to its terminal event, including page extraction and the model call.
+* Engine creation time in milliseconds
 * Milliseconds the card stayed open
 * Time in ms to process the request
+* The time from the original response request start to turn completion, including engine and prompt preparation.
 * how long it took to reach the step from start
 * Total session duration in milliseconds.
 * How long the migration took (in milliseconds).
 * Milliseconds the menu was shown.
+* The sum of the waits from preparing each request's conversation snapshot until Smart Window receives the first chunk containing generated text or a fully assembled tool call.
+* The largest gap between consecutive text updates within a model stream.
 * Total time of the run from start to completion, including page extraction and the model call.
-* The time from the original response request start to turn completion, including engine and prompt preparation.
 * Milliseconds spent generating the widget's files.
 * How long the attempt took, in milliseconds, including any model download.
-* Milliseconds elapsed to reach the step from its start. For end_file_download_* this is the time to download a single file; for end_download_* this is the total time to download the whole model.
-* Milliseconds from the start of the first file to the end of the l..."
+* Millisecon..."
   }
 
   dimension: extras__quantity__duration_ms {
@@ -3473,6 +3474,15 @@ view: events_stream_table {
     description: "Current TRR mode"
   }
 
+  dimension: extras__quantity__model_request_count {
+    sql: ${TABLE}.extras.quantity.model_request_count ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Quantity"
+    group_item_label: "Model Request Count"
+    description: "The number of requests issued by the chat model loop, including follow-ups after tool execution. Excludes requests made inside tools."
+  }
+
   dimension: extras__quantity__models {
     sql: ${TABLE}.extras.quantity.models ;;
     type: number
@@ -3836,9 +3846,9 @@ view: events_stream_table {
     group_label: "Extras: Quantity"
     group_item_label: "Output Tokens"
     description: "Depending on the type of event:
+* The sum of backend completion tokens across chat model responses in the turn, including tool follow-up responses but excluding direct tool answer streams. Omitted if any chat model response lacks completion-token usage.
 * Number of tokens generated
-* The number of tokens generated, for text generation tasks.
-* The sum of backend completion tokens across chat model responses in the turn, including tool follow-up responses but excluding direct tool answer streams. Omitted if any chat model response lacks completion-token usage."
+* The number of tokens generated, for text generation tasks."
   }
 
   dimension: extras__quantity__pc_negotiation_count {
@@ -9505,8 +9515,8 @@ view: events_stream_table {
 * debuggerStatement, breakpoint, exception, tab_switch, toolbox_show, initial_panel, toggle_settings_off, toggle_settings_on, key_shortcut, select_next_key, select_prev_key, tool_unloaded, inspect_dom, toolbox_closed, unknown etc.
 * A code describing the reason why the recipe ended.
 * An error code describing the failure.
-* A code describing the reason the unenroll failed.
 * Why the run happened: manual (the user asked, which includes the automatic first check the chat card triggers right after creation), trigger_time (the schedule fired less than five minutes after the scheduled time) or delayed (the schedule fired five minutes or more late, mostly because the browser was closed or asleep).
+* A code describing the reason the unenroll failed.
 * Why the validation failed. This will be one of the following reasons: - \"invalid-recipe\": the recipe failed schema validation; - \"invalid-branch\": a branch value failed schema validation; - \"l10n-missing-locale\": the recipe is missing localizations for a specific locale; - \"l10n-missin..."
   }
 
@@ -10201,6 +10211,15 @@ view: events_stream_table {
     group_label: "Extras: String"
     group_item_label: "Site Permission"
     description: "Only set for site permission add-on installs. The gated permission being granted by this install flow, currently one of \"serial\", \"midi\", \"midi-sysex\"."
+  }
+
+  dimension: extras__string__size {
+    sql: ${TABLE}.extras.string.size ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: String"
+    group_item_label: "Size"
+    description: "The size picked. One of medium or large."
   }
 
   dimension: extras__string__skip_reason {
