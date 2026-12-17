@@ -5609,8 +5609,8 @@ view: events_stream_table {
     group_label: "Extras: String"
     group_item_label: "Backend"
     description: "Depending on the type of event:
-* The backend that is being used, e.g. onnx, onnx-native, wllama
 * The backend that is being used, e.g. onnx, onnx-native, llama.cpp
+* The backend that is being used, e.g. onnx, onnx-native, wllama
 * The selected backend (\"JSONFile\" / \"IndexedDB\").
 * Backend engine used, currently either \"kinto\" or \"rust\"
 * The backend used for the ML Engine
@@ -5711,8 +5711,8 @@ view: events_stream_table {
     group_label: "Extras: String"
     group_item_label: "Branches"
     description: "Depending on the type of event:
-* A semicolon separated string for all the qualified branch ID(s). e.g. \"control;variant_01;treatment_02\".
-* The slug for the branch the message came from."
+* The slug for the branch the message came from.
+* A semicolon separated string for all the qualified branch ID(s). e.g. \"control;variant_01;treatment_02\"."
   }
 
   dimension: extras__string__breach_name {
@@ -6785,9 +6785,9 @@ view: events_stream_table {
     group_label: "Extras: String"
     group_item_label: "Engineid"
     description: "Depending on the type of event:
+* The Engine Id of the created inference engine
 * Engine id
 * engine id
-* The Engine Id of the created inference engine
 * model id"
   }
 

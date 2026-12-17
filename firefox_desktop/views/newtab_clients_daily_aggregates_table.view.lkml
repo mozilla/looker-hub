@@ -89,6 +89,13 @@ view: newtab_clients_daily_aggregates_table {
     description: "Count of any topsite engagement visits with newtab opened in default ui"
   }
 
+  dimension: any_topsite_impression_clients {
+    sql: ${TABLE}.any_topsite_impression_clients ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    description: "Count of unique clients with at least one topsite impression (organic or sponsored) on the newtab in the default UI."
+  }
+
   dimension: any_topsite_impression_count {
     sql: ${TABLE}.any_topsite_impression_count ;;
     type: number
@@ -192,6 +199,14 @@ view: newtab_clients_daily_aggregates_table {
     type: string
     suggest_persist_for: "24 hours"
     description: "language or country based preferences of the host system"
+  }
+
+  dimension: newtab_addon_version {
+    sql: ${TABLE}.newtab_addon_version ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    description: "Version of the newtab@mozilla.org addon reported by the client (`$.version` in metrics.object.addons_active_addons).
+Selects the version on the client's last addons ping for the day and makes it the same for all of the client's visits that day. NULL when the client sent no addons ping reporting the newtab addon that day, and for dates before newtab_addon_versions_daily_v1 has data."
   }
 
   dimension: newtab_category {
@@ -306,6 +321,20 @@ view: newtab_clients_daily_aggregates_table {
     description: "Count of Organic content impressions with newtab opened in default ui"
   }
 
+  dimension: organic_pinned_topsite_click_count {
+    sql: ${TABLE}.organic_pinned_topsite_click_count ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    description: "Count of clicks on pinned organic topsites with newtab opened in default ui. Available from Firefox 144."
+  }
+
+  dimension: organic_pinned_topsite_impression_count {
+    sql: ${TABLE}.organic_pinned_topsite_impression_count ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    description: "Count of pinned organic topsite impressions with newtab opened in default ui. Available from Firefox 144."
+  }
+
   dimension: organic_topsite_click_count {
     sql: ${TABLE}.organic_topsite_click_count ;;
     type: number
@@ -348,6 +377,13 @@ view: newtab_clients_daily_aggregates_table {
     description: "Count of organic topsite engagement visits with newtab opened in default ui"
   }
 
+  dimension: organic_topsite_impression_clients {
+    sql: ${TABLE}.organic_topsite_impression_clients ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    description: "Count of unique clients with at least one organic topsite impression on the newtab in the default UI."
+  }
+
   dimension: organic_topsite_impression_count {
     sql: ${TABLE}.organic_topsite_impression_count ;;
     type: number
@@ -362,6 +398,20 @@ view: newtab_clients_daily_aggregates_table {
     description: "TRUE if the user has enabled organic topsites in the browser."
   }
 
+  dimension: organic_unpinned_topsite_click_count {
+    sql: ${TABLE}.organic_unpinned_topsite_click_count ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    description: "Count of clicks on unpinned organic topsites with newtab opened in default ui. Available from Firefox 144."
+  }
+
+  dimension: organic_unpinned_topsite_impression_count {
+    sql: ${TABLE}.organic_unpinned_topsite_impression_count ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    description: "Count of unpinned organic topsite impressions with newtab opened in default ui. Available from Firefox 144."
+  }
+
   dimension: os {
     sql: ${TABLE}.os ;;
     type: string
@@ -369,11 +419,11 @@ view: newtab_clients_daily_aggregates_table {
     description: "OS name of the host system"
   }
 
-  dimension: other_engagement_visits {
-    sql: ${TABLE}.other_engagement_visits ;;
-    type: number
+  dimension: os_version {
+    sql: ${TABLE}.os_version ;;
+    type: string
     suggest_persist_for: "24 hours"
-    description: "Count of visits associated with other interactions (e.g., wallpaper, topic_selection, sections) on the newtab in the default UI"
+    description: "The operating system version running at the client prior to normalization (e.g. \"4.18.0-553.97.1.el8_10.aarch64\" or \"6.11+parrot-amd64\" for Linux; \"10.0\" for Windows, \"25.3.0\" for macOS, \"26.3.1\" for iOS, \"16\" for Android). Windows 10 and Windows 11 both show \"10.0\". Use `windows_version` to identify Windows 11."
   }
 
   dimension: other_impression_count {
@@ -523,6 +573,27 @@ view: newtab_clients_daily_aggregates_table {
     description: "Count of sponsored content impressions with newtab opened in default ui"
   }
 
+  dimension: sponsored_content_inventory_clients {
+    sql: ${TABLE}.sponsored_content_inventory_clients ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    description: "Count of unique clients with at least one visit that showed a story slot that can hold a sponsored story. Available from Firefox 157; 0 for earlier versions."
+  }
+
+  dimension: sponsored_content_inventory_count {
+    sql: ${TABLE}.sponsored_content_inventory_count ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    description: "Count of times a story slot that can hold a sponsored story was shown, whether it showed a sponsored or an organic story, with newtab opened in default ui. Available from Firefox 157."
+  }
+
+  dimension: sponsored_content_inventory_visits {
+    sql: ${TABLE}.sponsored_content_inventory_visits ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    description: "Count of newtab visits that showed at least one story slot that can hold a sponsored story. Available from Firefox 157."
+  }
+
   dimension: sponsored_topsite_click_count {
     sql: ${TABLE}.sponsored_topsite_click_count ;;
     type: number
@@ -565,11 +636,39 @@ view: newtab_clients_daily_aggregates_table {
     description: "Count of sponsored topsite engagement visits with newtab opened in default ui"
   }
 
+  dimension: sponsored_topsite_impression_clients {
+    sql: ${TABLE}.sponsored_topsite_impression_clients ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    description: "Count of unique clients with at least one sponsored topsite impression on the newtab in the default UI."
+  }
+
   dimension: sponsored_topsite_impression_count {
     sql: ${TABLE}.sponsored_topsite_impression_count ;;
     type: number
     suggest_persist_for: "24 hours"
     description: "Count of sponsored topsite impressions with newtab opened in default ui"
+  }
+
+  dimension: sponsored_topsite_inventory_clients {
+    sql: ${TABLE}.sponsored_topsite_inventory_clients ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    description: "Count of unique clients with at least one visit that showed a shortcut slot that can hold a sponsored shortcut. Available from Firefox 157; 0 for earlier versions."
+  }
+
+  dimension: sponsored_topsite_inventory_count {
+    sql: ${TABLE}.sponsored_topsite_inventory_count ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    description: "Count of times a shortcut slot that can hold a sponsored shortcut was shown, whether it showed a sponsored or an organic shortcut, with newtab opened in default ui. Available from Firefox 157."
+  }
+
+  dimension: sponsored_topsite_inventory_visits {
+    sql: ${TABLE}.sponsored_topsite_inventory_visits ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    description: "Count of newtab visits that showed at least one shortcut slot that can hold a sponsored shortcut. Available from Firefox 157."
   }
 
   dimension: sponsored_topsites_enabled {
@@ -605,6 +704,13 @@ view: newtab_clients_daily_aggregates_table {
     type: number
     suggest_persist_for: "24 hours"
     description: "Total number of widget interactions on the newtab in the default UI"
+  }
+
+  dimension: windows_version {
+    sql: ${TABLE}.windows_version ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    description: "Windows version name derived from os, os_version and windows_build_number with mozfun.norm.glean_windows_version_info (e.g. 'Windows 10', 'Windows 11'). Builds 22000 and above on os_version 10.0 are Windows 11. 'build unknown - likely Windows 10 or 11' when the build number is missing. NULL for non-Windows clients."
   }
 
   dimension_group: submission {

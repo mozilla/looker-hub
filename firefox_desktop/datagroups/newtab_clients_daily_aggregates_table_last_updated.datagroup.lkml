@@ -12,7 +12,7 @@ datagroup: newtab_clients_daily_aggregates_table_last_updated {
         
     SELECT MAX(storage_last_modified_time) AS storage_last_modified_time
     FROM `moz-fx-data-shared-prod`.`region-us`.INFORMATION_SCHEMA.TABLE_STORAGE
-    WHERE (table_schema = 'firefox_desktop_derived' AND table_name = 'newtab_clients_daily_aggregates_v2')
+    WHERE (table_schema = 'firefox_desktop_derived' AND table_name = 'newtab_clients_daily_aggregates_v3')
 
     ) ;;
   description: "Updates for newtab_clients_daily_aggregates_table when referenced tables are modified."
