@@ -1218,8 +1218,8 @@ view: events_stream {
     group_label: "Extras: Boolean"
     group_item_label: "Is Final Write"
     description: "Depending on the type of event:
-* Whether this was the final write at shutdown
-* Whether this was the final write at shutdown, to sessionstore.jsonlz4, rather than a write to recovery.jsonlz4"
+* Whether this was the final write at shutdown, to sessionstore.jsonlz4, rather than a write to recovery.jsonlz4
+* Whether this was the final write at shutdown"
   }
 
   dimension: extras__boolean__is_first_run {
@@ -1619,15 +1619,6 @@ view: events_stream {
     group_label: "Extras: Boolean"
     group_item_label: "Reader Mode"
     description: "Whether reader mode text was used."
-  }
-
-  dimension: extras__boolean__receive_push_messages {
-    sql: ${TABLE}.extras.boolean.receive_push_messages ;;
-    type: yesno
-    suggest_persist_for: "24 hours"
-    group_label: "Extras: Boolean"
-    group_item_label: "Receive Push Messages"
-    description: "True when this run was started with --receive-push-messages."
   }
 
   dimension: extras__boolean__recomputed {
@@ -4801,9 +4792,9 @@ view: events_stream {
     description: "Depending on the type of event:
 * Number of tabs selected
 * Number of tabs open in the window.
-* Number of tabs in the open windows of the session that was loaded, as read from the file. Unset if no session could be loaded.
 * Number of tabs restored
 * The number of tabs in the group when it was created
+* Number of tabs in the open windows of the session that was loaded, as read from the file. Unset if no session could be loaded.
 * Number of open tabs included as context.
 * The number of tabs added to the tab group"
   }
@@ -6304,7 +6295,6 @@ view: events_stream {
     group_item_label: "Cause"
     description: "Depending on the type of event:
 * The nsresult name reported by IOUtils, such as \"NS_ERROR_FILE_NO_DEVICE_SPACE\", or else the name of the DOMException or JS error the step failed with
-* The nsresult name reported by IOUtils, such as \"NS_ERROR_FILE_NO_DEVICE_SPACE\", or else the name of the DOMException or JS error the step failed with. \"out_of_memory\" if the step ran out of memory, or the type of the thrown value (such as \"string\") if it had no name
 * The interruption cause, `system_transient` or `system_permanent`."
   }
 
@@ -6640,8 +6630,8 @@ view: events_stream {
     group_label: "Extras: String"
     group_item_label: "Components Used"
     description: "Depending on the type of event:
-* JSON-encoded array of the component types in the generated page, in the order they are used, each formatted as component_layout (or just component when it has no layout). These are the types that the model sent. An empty array on failure.
-* JSON-encoded array of the component types in the generated page, in the order they are used, each formatted as component_layout (or just component when it has no layout). An empty array on failure."
+* JSON-encoded array of the component types in the generated page, in the order they are used, each formatted as component_layout (or just component when it has no layout). An empty array on failure.
+* JSON-encoded array of the component types in the generated page, in the order they are used, each formatted as component_layout (or just component when it has no layout). These are the types that the model sent. An empty array on failure."
   }
 
   dimension: extras__string__computed {
@@ -9823,24 +9813,13 @@ view: events_stream {
     description: "The model that was previously selected"
   }
 
-  dimension: extras__string__previous_push_run {
-    sql: ${TABLE}.extras.string.previous_push_run ;;
-    type: string
-    suggest_persist_for: "24 hours"
-    group_label: "Extras: String"
-    group_item_label: "Previous Push Run"
-    description: "Set when a --receive-push-messages run without a window happened since the last run with one. Describes the most recent such run: \"quit\" if it reached quit-application, \"incomplete\" otherwise."
-  }
-
   dimension: extras__string__previous_shutdown {
     sql: ${TABLE}.extras.string.previous_shutdown ;;
     type: string
     suggest_persist_for: "24 hours"
     group_label: "Extras: String"
     group_item_label: "Previous Shutdown"
-    description: "Depending on the type of event:
-* How the previous session ended, according to the Crash Monitor checkpoints. One of \"clean\" (the final session write completed), \"final_state_write_incomplete\" (checkpoints were found but the final session write never completed, as after a crash) or \"no_checkpoints\" (there was no readable checkpoints file, as for a new profile).
-* How the previous session ended, according to the Crash Monitor checkpoints. One of \"clean\" (the final session write completed), \"final_state_write_incomplete\" (checkpoints were found but the final session write never completed, as after a crash) or \"no_checkpoints\" (there was no readable checkpoints file, as for a new profile). Ignores runs that kept the previous checkpoints, such as --receive-push-messages runs that opened no window."
+    description: "How the previous session ended, according to the Crash Monitor checkpoints. One of \"clean\" (the final session write completed), \"final_state_write_incomplete\" (checkpoints were found but the final session write never completed, as after a crash) or \"no_checkpoints\" (there was no readable checkpoints file, as for a new profile)."
   }
 
   dimension: extras__string__previous_version {

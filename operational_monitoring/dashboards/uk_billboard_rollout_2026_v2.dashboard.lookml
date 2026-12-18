@@ -10,40 +10,6 @@
   preferred_viewer: dashboards-next
 
   elements:
-  - title: Active Hours
-    name: Active Hours_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: uk_billboard_rollout_2026_v2
-    type: looker_line
-    fields: [
-      uk_billboard_rollout_2026_v2.submission_date,
-      uk_billboard_rollout_2026_v2.branch,
-      uk_billboard_rollout_2026_v2.point
-    ]
-    pivots: [
-      uk_billboard_rollout_2026_v2.branch
-    ]
-    filters:
-      uk_billboard_rollout_2026_v2.metric: 'active_hours'
-      uk_billboard_rollout_2026_v2.statistic: mean
-    row: 0
-    col: 0
-    width: 12
-    height: 8
-    field_x: uk_billboard_rollout_2026_v2.submission_date
-    field_y: uk_billboard_rollout_2026_v2.point
-    log_scale: false
-    ci_lower: uk_billboard_rollout_2026_v2.lower
-    ci_upper: uk_billboard_rollout_2026_v2.upper
-    show_grid: true
-    listen:
-      Date: uk_billboard_rollout_2026_v2.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
   - title: URI Count
     name: URI Count_mean
     note_state: expanded
@@ -61,6 +27,40 @@
     ]
     filters:
       uk_billboard_rollout_2026_v2.metric: 'uri_count'
+      uk_billboard_rollout_2026_v2.statistic: mean
+    row: 0
+    col: 0
+    width: 12
+    height: 8
+    field_x: uk_billboard_rollout_2026_v2.submission_date
+    field_y: uk_billboard_rollout_2026_v2.point
+    log_scale: false
+    ci_lower: uk_billboard_rollout_2026_v2.lower
+    ci_upper: uk_billboard_rollout_2026_v2.upper
+    show_grid: true
+    listen:
+      Date: uk_billboard_rollout_2026_v2.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Days Of Use
+    name: Days Of Use_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: uk_billboard_rollout_2026_v2
+    type: looker_line
+    fields: [
+      uk_billboard_rollout_2026_v2.submission_date,
+      uk_billboard_rollout_2026_v2.branch,
+      uk_billboard_rollout_2026_v2.point
+    ]
+    pivots: [
+      uk_billboard_rollout_2026_v2.branch
+    ]
+    filters:
+      uk_billboard_rollout_2026_v2.metric: 'days_of_use'
       uk_billboard_rollout_2026_v2.statistic: mean
     row: 0
     col: 12
@@ -112,26 +112,24 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: Memory Total
-    name: Memory Total_percentile
+  - title: Retained
+    name: Retained_mean
     note_state: expanded
     note_display: above
-    note_text: Percentile
+    note_text: Mean
     explore: uk_billboard_rollout_2026_v2
-    type: "ci-line-chart"
+    type: looker_line
     fields: [
       uk_billboard_rollout_2026_v2.submission_date,
       uk_billboard_rollout_2026_v2.branch,
-      uk_billboard_rollout_2026_v2.upper,
-      uk_billboard_rollout_2026_v2.lower,
       uk_billboard_rollout_2026_v2.point
     ]
     pivots: [
       uk_billboard_rollout_2026_v2.branch
     ]
     filters:
-      uk_billboard_rollout_2026_v2.metric: 'memory_total'
-      uk_billboard_rollout_2026_v2.statistic: percentile
+      uk_billboard_rollout_2026_v2.metric: 'retained'
+      uk_billboard_rollout_2026_v2.statistic: mean
     row: 10
     col: 12
     width: 12
@@ -144,7 +142,40 @@
     show_grid: true
     listen:
       Date: uk_billboard_rollout_2026_v2.submission_date
-      Percentile: uk_billboard_rollout_2026_v2.parameter
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Active Hours
+    name: Active Hours_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: uk_billboard_rollout_2026_v2
+    type: looker_line
+    fields: [
+      uk_billboard_rollout_2026_v2.submission_date,
+      uk_billboard_rollout_2026_v2.branch,
+      uk_billboard_rollout_2026_v2.point
+    ]
+    pivots: [
+      uk_billboard_rollout_2026_v2.branch
+    ]
+    filters:
+      uk_billboard_rollout_2026_v2.metric: 'active_hours'
+      uk_billboard_rollout_2026_v2.statistic: mean
+    row: 20
+    col: 0
+    width: 12
+    height: 8
+    field_x: uk_billboard_rollout_2026_v2.submission_date
+    field_y: uk_billboard_rollout_2026_v2.point
+    log_scale: false
+    ci_lower: uk_billboard_rollout_2026_v2.lower
+    ci_upper: uk_billboard_rollout_2026_v2.upper
+    show_grid: true
+    listen:
+      Date: uk_billboard_rollout_2026_v2.submission_date
       
     enabled: "#3FE1B0"
     disabled: "#0060E0"
@@ -166,40 +197,6 @@
     ]
     filters:
       uk_billboard_rollout_2026_v2.metric: 'search_count'
-      uk_billboard_rollout_2026_v2.statistic: mean
-    row: 20
-    col: 0
-    width: 12
-    height: 8
-    field_x: uk_billboard_rollout_2026_v2.submission_date
-    field_y: uk_billboard_rollout_2026_v2.point
-    log_scale: false
-    ci_lower: uk_billboard_rollout_2026_v2.lower
-    ci_upper: uk_billboard_rollout_2026_v2.upper
-    show_grid: true
-    listen:
-      Date: uk_billboard_rollout_2026_v2.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Retained
-    name: Retained_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: uk_billboard_rollout_2026_v2
-    type: looker_line
-    fields: [
-      uk_billboard_rollout_2026_v2.submission_date,
-      uk_billboard_rollout_2026_v2.branch,
-      uk_billboard_rollout_2026_v2.point
-    ]
-    pivots: [
-      uk_billboard_rollout_2026_v2.branch
-    ]
-    filters:
-      uk_billboard_rollout_2026_v2.metric: 'retained'
       uk_billboard_rollout_2026_v2.statistic: mean
     row: 20
     col: 12
@@ -251,24 +248,26 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: Days Of Use
-    name: Days Of Use_mean
+  - title: Memory Total
+    name: Memory Total_percentile
     note_state: expanded
     note_display: above
-    note_text: Mean
+    note_text: Percentile
     explore: uk_billboard_rollout_2026_v2
-    type: looker_line
+    type: "ci-line-chart"
     fields: [
       uk_billboard_rollout_2026_v2.submission_date,
       uk_billboard_rollout_2026_v2.branch,
+      uk_billboard_rollout_2026_v2.upper,
+      uk_billboard_rollout_2026_v2.lower,
       uk_billboard_rollout_2026_v2.point
     ]
     pivots: [
       uk_billboard_rollout_2026_v2.branch
     ]
     filters:
-      uk_billboard_rollout_2026_v2.metric: 'days_of_use'
-      uk_billboard_rollout_2026_v2.statistic: mean
+      uk_billboard_rollout_2026_v2.metric: 'memory_total'
+      uk_billboard_rollout_2026_v2.statistic: percentile
     row: 30
     col: 12
     width: 12
@@ -281,6 +280,7 @@
     show_grid: true
     listen:
       Date: uk_billboard_rollout_2026_v2.submission_date
+      Percentile: uk_billboard_rollout_2026_v2.parameter
       
     enabled: "#3FE1B0"
     disabled: "#0060E0"

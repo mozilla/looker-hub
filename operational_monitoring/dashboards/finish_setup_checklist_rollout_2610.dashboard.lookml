@@ -10,40 +10,6 @@
   preferred_viewer: dashboards-next
 
   elements:
-  - title: Active Hours
-    name: Active Hours_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: finish_setup_checklist_rollout_2610
-    type: looker_line
-    fields: [
-      finish_setup_checklist_rollout_2610.submission_date,
-      finish_setup_checklist_rollout_2610.branch,
-      finish_setup_checklist_rollout_2610.point
-    ]
-    pivots: [
-      finish_setup_checklist_rollout_2610.branch
-    ]
-    filters:
-      finish_setup_checklist_rollout_2610.metric: 'active_hours'
-      finish_setup_checklist_rollout_2610.statistic: mean
-    row: 0
-    col: 0
-    width: 12
-    height: 8
-    field_x: finish_setup_checklist_rollout_2610.submission_date
-    field_y: finish_setup_checklist_rollout_2610.point
-    log_scale: false
-    ci_lower: finish_setup_checklist_rollout_2610.lower
-    ci_upper: finish_setup_checklist_rollout_2610.upper
-    show_grid: true
-    listen:
-      Date: finish_setup_checklist_rollout_2610.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
   - title: URI Count
     name: URI Count_mean
     note_state: expanded
@@ -61,6 +27,40 @@
     ]
     filters:
       finish_setup_checklist_rollout_2610.metric: 'uri_count'
+      finish_setup_checklist_rollout_2610.statistic: mean
+    row: 0
+    col: 0
+    width: 12
+    height: 8
+    field_x: finish_setup_checklist_rollout_2610.submission_date
+    field_y: finish_setup_checklist_rollout_2610.point
+    log_scale: false
+    ci_lower: finish_setup_checklist_rollout_2610.lower
+    ci_upper: finish_setup_checklist_rollout_2610.upper
+    show_grid: true
+    listen:
+      Date: finish_setup_checklist_rollout_2610.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Days Of Use
+    name: Days Of Use_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: finish_setup_checklist_rollout_2610
+    type: looker_line
+    fields: [
+      finish_setup_checklist_rollout_2610.submission_date,
+      finish_setup_checklist_rollout_2610.branch,
+      finish_setup_checklist_rollout_2610.point
+    ]
+    pivots: [
+      finish_setup_checklist_rollout_2610.branch
+    ]
+    filters:
+      finish_setup_checklist_rollout_2610.metric: 'days_of_use'
       finish_setup_checklist_rollout_2610.statistic: mean
     row: 0
     col: 12
@@ -112,26 +112,24 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: Memory Total
-    name: Memory Total_percentile
+  - title: Retained
+    name: Retained_mean
     note_state: expanded
     note_display: above
-    note_text: Percentile
+    note_text: Mean
     explore: finish_setup_checklist_rollout_2610
-    type: "ci-line-chart"
+    type: looker_line
     fields: [
       finish_setup_checklist_rollout_2610.submission_date,
       finish_setup_checklist_rollout_2610.branch,
-      finish_setup_checklist_rollout_2610.upper,
-      finish_setup_checklist_rollout_2610.lower,
       finish_setup_checklist_rollout_2610.point
     ]
     pivots: [
       finish_setup_checklist_rollout_2610.branch
     ]
     filters:
-      finish_setup_checklist_rollout_2610.metric: 'memory_total'
-      finish_setup_checklist_rollout_2610.statistic: percentile
+      finish_setup_checklist_rollout_2610.metric: 'retained'
+      finish_setup_checklist_rollout_2610.statistic: mean
     row: 10
     col: 12
     width: 12
@@ -144,7 +142,40 @@
     show_grid: true
     listen:
       Date: finish_setup_checklist_rollout_2610.submission_date
-      Percentile: finish_setup_checklist_rollout_2610.parameter
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Active Hours
+    name: Active Hours_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: finish_setup_checklist_rollout_2610
+    type: looker_line
+    fields: [
+      finish_setup_checklist_rollout_2610.submission_date,
+      finish_setup_checklist_rollout_2610.branch,
+      finish_setup_checklist_rollout_2610.point
+    ]
+    pivots: [
+      finish_setup_checklist_rollout_2610.branch
+    ]
+    filters:
+      finish_setup_checklist_rollout_2610.metric: 'active_hours'
+      finish_setup_checklist_rollout_2610.statistic: mean
+    row: 20
+    col: 0
+    width: 12
+    height: 8
+    field_x: finish_setup_checklist_rollout_2610.submission_date
+    field_y: finish_setup_checklist_rollout_2610.point
+    log_scale: false
+    ci_lower: finish_setup_checklist_rollout_2610.lower
+    ci_upper: finish_setup_checklist_rollout_2610.upper
+    show_grid: true
+    listen:
+      Date: finish_setup_checklist_rollout_2610.submission_date
       
     enabled: "#3FE1B0"
     disabled: "#0060E0"
@@ -166,40 +197,6 @@
     ]
     filters:
       finish_setup_checklist_rollout_2610.metric: 'search_count'
-      finish_setup_checklist_rollout_2610.statistic: mean
-    row: 20
-    col: 0
-    width: 12
-    height: 8
-    field_x: finish_setup_checklist_rollout_2610.submission_date
-    field_y: finish_setup_checklist_rollout_2610.point
-    log_scale: false
-    ci_lower: finish_setup_checklist_rollout_2610.lower
-    ci_upper: finish_setup_checklist_rollout_2610.upper
-    show_grid: true
-    listen:
-      Date: finish_setup_checklist_rollout_2610.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Retained
-    name: Retained_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: finish_setup_checklist_rollout_2610
-    type: looker_line
-    fields: [
-      finish_setup_checklist_rollout_2610.submission_date,
-      finish_setup_checklist_rollout_2610.branch,
-      finish_setup_checklist_rollout_2610.point
-    ]
-    pivots: [
-      finish_setup_checklist_rollout_2610.branch
-    ]
-    filters:
-      finish_setup_checklist_rollout_2610.metric: 'retained'
       finish_setup_checklist_rollout_2610.statistic: mean
     row: 20
     col: 12
@@ -251,24 +248,26 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: Days Of Use
-    name: Days Of Use_mean
+  - title: Memory Total
+    name: Memory Total_percentile
     note_state: expanded
     note_display: above
-    note_text: Mean
+    note_text: Percentile
     explore: finish_setup_checklist_rollout_2610
-    type: looker_line
+    type: "ci-line-chart"
     fields: [
       finish_setup_checklist_rollout_2610.submission_date,
       finish_setup_checklist_rollout_2610.branch,
+      finish_setup_checklist_rollout_2610.upper,
+      finish_setup_checklist_rollout_2610.lower,
       finish_setup_checklist_rollout_2610.point
     ]
     pivots: [
       finish_setup_checklist_rollout_2610.branch
     ]
     filters:
-      finish_setup_checklist_rollout_2610.metric: 'days_of_use'
-      finish_setup_checklist_rollout_2610.statistic: mean
+      finish_setup_checklist_rollout_2610.metric: 'memory_total'
+      finish_setup_checklist_rollout_2610.statistic: percentile
     row: 30
     col: 12
     width: 12
@@ -281,6 +280,7 @@
     show_grid: true
     listen:
       Date: finish_setup_checklist_rollout_2610.submission_date
+      Percentile: finish_setup_checklist_rollout_2610.parameter
       
     enabled: "#3FE1B0"
     disabled: "#0060E0"
