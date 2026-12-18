@@ -35,6 +35,11 @@ view: workspaces {
     suggest_persist_for: "24 hours"
   }
 
+  dimension: domains {
+    sql: ${TABLE}.domains ;;
+    hidden: yes
+  }
+
   dimension: hostname {
     sql: ${TABLE}.hostname ;;
     type: string

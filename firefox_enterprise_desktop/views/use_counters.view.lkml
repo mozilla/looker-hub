@@ -35986,6 +35986,42 @@ view: use_counters {
 "
   }
 
+  dimension: metrics__counter__use_counter_doc_permissions_policy_header {
+    label: "Use Counter Doc: Permissions Policy Header"
+    hidden: no
+    sql: ${TABLE}.metrics.counter.use_counter_doc_permissions_policy_header ;;
+    type: number
+    group_label: "Use Counter Doc"
+    group_item_label: "Permissions Policy Header"
+
+    link: {
+      label: "Glean Dictionary reference for Use Counter Doc: Permissions Policy Header"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_enterprise_desktop/metrics/use_counter_doc_permissions_policy_header"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "Whether a document uses a Permissions-Policy header. Compare against `use.counter.content_documents_destroyed` to calculate the rate.
+"
+  }
+
+  dimension: metrics__counter__use_counter_doc_permissions_policy_non_empty_allow_attribute {
+    label: "Use Counter Doc: Permissions Policy Non Empty Allow Attribute"
+    hidden: no
+    sql: ${TABLE}.metrics.counter.use_counter_doc_permissions_policy_non_empty_allow_attribute ;;
+    type: number
+    group_label: "Use Counter Doc"
+    group_item_label: "Permissions Policy Non Empty Allow Attribute"
+
+    link: {
+      label: "Glean Dictionary reference for Use Counter Doc: Permissions Policy Non Empty Allow Attribute"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_enterprise_desktop/metrics/use_counter_doc_permissions_policy_non_empty_allow_attribute"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "Whether a document uses a non-empty iframe allow attribute. Compare against `use.counter.content_documents_destroyed` to calculate the rate.
+"
+  }
+
   dimension: metrics__counter__use_counter_doc_private_browsing_caches_delete {
     label: "Use Counter Doc: Private Browsing Caches Delete"
     hidden: no
@@ -46350,6 +46386,42 @@ view: use_counters {
     }
 
     description: "Whether a page whether percentage stroke-width is used in SVG <text>. Compare against `use.counter.top_level_content_documents_destroyed` to calculate the rate.
+"
+  }
+
+  dimension: metrics__counter__use_counter_page_permissions_policy_header {
+    label: "Use Counter Page: Permissions Policy Header"
+    hidden: no
+    sql: ${TABLE}.metrics.counter.use_counter_page_permissions_policy_header ;;
+    type: number
+    group_label: "Use Counter Page"
+    group_item_label: "Permissions Policy Header"
+
+    link: {
+      label: "Glean Dictionary reference for Use Counter Page: Permissions Policy Header"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_enterprise_desktop/metrics/use_counter_page_permissions_policy_header"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "Whether a page uses a Permissions-Policy header. Compare against `use.counter.top_level_content_documents_destroyed` to calculate the rate.
+"
+  }
+
+  dimension: metrics__counter__use_counter_page_permissions_policy_non_empty_allow_attribute {
+    label: "Use Counter Page: Permissions Policy Non Empty Allow Attribute"
+    hidden: no
+    sql: ${TABLE}.metrics.counter.use_counter_page_permissions_policy_non_empty_allow_attribute ;;
+    type: number
+    group_label: "Use Counter Page"
+    group_item_label: "Permissions Policy Non Empty Allow Attribute"
+
+    link: {
+      label: "Glean Dictionary reference for Use Counter Page: Permissions Policy Non Empty Allow Attribute"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_enterprise_desktop/metrics/use_counter_page_permissions_policy_non_empty_allow_attribute"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "Whether a page uses a non-empty iframe allow attribute. Compare against `use.counter.top_level_content_documents_destroyed` to calculate the rate.
 "
   }
 
@@ -105175,6 +105247,56 @@ The labels are the `category.name` identifier of the metric.
     }
   }
 
+  measure: use_counter_doc_permissions_policy_header {
+    type: sum
+    sql: ${metrics__counter__use_counter_doc_permissions_policy_header} ;;
+
+    link: {
+      label: "Glean Dictionary reference for Use Counter Doc Permissions Policy Header"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_enterprise_desktop/metrics/use_counter_doc_permissions_policy_header"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+  }
+
+  measure: use_counter_doc_permissions_policy_header_client_count {
+    type: count_distinct
+    filters: [
+      metrics__counter__use_counter_doc_permissions_policy_header: ">0",
+    ]
+    sql: ${client_info__client_id} ;;
+
+    link: {
+      label: "Glean Dictionary reference for Use Counter Doc Permissions Policy Header"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_enterprise_desktop/metrics/use_counter_doc_permissions_policy_header"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+  }
+
+  measure: use_counter_doc_permissions_policy_non_empty_allow_attribute {
+    type: sum
+    sql: ${metrics__counter__use_counter_doc_permissions_policy_non_empty_allow_attribute} ;;
+
+    link: {
+      label: "Glean Dictionary reference for Use Counter Doc Permissions Policy Non Empty Allow Attribute"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_enterprise_desktop/metrics/use_counter_doc_permissions_policy_non_empty_allow_attribute"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+  }
+
+  measure: use_counter_doc_permissions_policy_non_empty_allow_attribute_client_count {
+    type: count_distinct
+    filters: [
+      metrics__counter__use_counter_doc_permissions_policy_non_empty_allow_attribute: ">0",
+    ]
+    sql: ${client_info__client_id} ;;
+
+    link: {
+      label: "Glean Dictionary reference for Use Counter Doc Permissions Policy Non Empty Allow Attribute"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_enterprise_desktop/metrics/use_counter_doc_permissions_policy_non_empty_allow_attribute"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+  }
+
   measure: use_counter_doc_private_browsing_caches_delete {
     type: sum
     sql: ${metrics__counter__use_counter_doc_private_browsing_caches_delete} ;;
@@ -119546,6 +119668,56 @@ The labels are the `category.name` identifier of the metric.
     link: {
       label: "Glean Dictionary reference for Use Counter Page Percentage Stroke Width In Svgtext"
       url: "https://dictionary.telemetry.mozilla.org/apps/firefox_enterprise_desktop/metrics/use_counter_page_percentage_stroke_width_in_svgtext"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+  }
+
+  measure: use_counter_page_permissions_policy_header {
+    type: sum
+    sql: ${metrics__counter__use_counter_page_permissions_policy_header} ;;
+
+    link: {
+      label: "Glean Dictionary reference for Use Counter Page Permissions Policy Header"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_enterprise_desktop/metrics/use_counter_page_permissions_policy_header"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+  }
+
+  measure: use_counter_page_permissions_policy_header_client_count {
+    type: count_distinct
+    filters: [
+      metrics__counter__use_counter_page_permissions_policy_header: ">0",
+    ]
+    sql: ${client_info__client_id} ;;
+
+    link: {
+      label: "Glean Dictionary reference for Use Counter Page Permissions Policy Header"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_enterprise_desktop/metrics/use_counter_page_permissions_policy_header"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+  }
+
+  measure: use_counter_page_permissions_policy_non_empty_allow_attribute {
+    type: sum
+    sql: ${metrics__counter__use_counter_page_permissions_policy_non_empty_allow_attribute} ;;
+
+    link: {
+      label: "Glean Dictionary reference for Use Counter Page Permissions Policy Non Empty Allow Attribute"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_enterprise_desktop/metrics/use_counter_page_permissions_policy_non_empty_allow_attribute"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+  }
+
+  measure: use_counter_page_permissions_policy_non_empty_allow_attribute_client_count {
+    type: count_distinct
+    filters: [
+      metrics__counter__use_counter_page_permissions_policy_non_empty_allow_attribute: ">0",
+    ]
+    sql: ${client_info__client_id} ;;
+
+    link: {
+      label: "Glean Dictionary reference for Use Counter Page Permissions Policy Non Empty Allow Attribute"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_enterprise_desktop/metrics/use_counter_page_permissions_policy_non_empty_allow_attribute"
       icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
     }
   }

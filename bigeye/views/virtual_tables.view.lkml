@@ -17,6 +17,11 @@ view: virtual_tables {
     suggest_persist_for: "24 hours"
   }
 
+  dimension: domains {
+    sql: ${TABLE}.domains ;;
+    hidden: yes
+  }
+
   dimension: fullType {
     sql: ${TABLE}.fullType ;;
     type: string
