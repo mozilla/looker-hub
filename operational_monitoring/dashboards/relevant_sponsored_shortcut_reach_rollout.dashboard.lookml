@@ -10,40 +10,6 @@
   preferred_viewer: dashboards-next
 
   elements:
-  - title: Active Hours
-    name: Active Hours_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: relevant_sponsored_shortcut_reach_rollout
-    type: looker_line
-    fields: [
-      relevant_sponsored_shortcut_reach_rollout.submission_date,
-      relevant_sponsored_shortcut_reach_rollout.branch,
-      relevant_sponsored_shortcut_reach_rollout.point
-    ]
-    pivots: [
-      relevant_sponsored_shortcut_reach_rollout.branch
-    ]
-    filters:
-      relevant_sponsored_shortcut_reach_rollout.metric: 'active_hours'
-      relevant_sponsored_shortcut_reach_rollout.statistic: mean
-    row: 0
-    col: 0
-    width: 12
-    height: 8
-    field_x: relevant_sponsored_shortcut_reach_rollout.submission_date
-    field_y: relevant_sponsored_shortcut_reach_rollout.point
-    log_scale: false
-    ci_lower: relevant_sponsored_shortcut_reach_rollout.lower
-    ci_upper: relevant_sponsored_shortcut_reach_rollout.upper
-    show_grid: true
-    listen:
-      Date: relevant_sponsored_shortcut_reach_rollout.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
   - title: URI Count
     name: URI Count_mean
     note_state: expanded
@@ -61,6 +27,40 @@
     ]
     filters:
       relevant_sponsored_shortcut_reach_rollout.metric: 'uri_count'
+      relevant_sponsored_shortcut_reach_rollout.statistic: mean
+    row: 0
+    col: 0
+    width: 12
+    height: 8
+    field_x: relevant_sponsored_shortcut_reach_rollout.submission_date
+    field_y: relevant_sponsored_shortcut_reach_rollout.point
+    log_scale: false
+    ci_lower: relevant_sponsored_shortcut_reach_rollout.lower
+    ci_upper: relevant_sponsored_shortcut_reach_rollout.upper
+    show_grid: true
+    listen:
+      Date: relevant_sponsored_shortcut_reach_rollout.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Days Of Use
+    name: Days Of Use_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: relevant_sponsored_shortcut_reach_rollout
+    type: looker_line
+    fields: [
+      relevant_sponsored_shortcut_reach_rollout.submission_date,
+      relevant_sponsored_shortcut_reach_rollout.branch,
+      relevant_sponsored_shortcut_reach_rollout.point
+    ]
+    pivots: [
+      relevant_sponsored_shortcut_reach_rollout.branch
+    ]
+    filters:
+      relevant_sponsored_shortcut_reach_rollout.metric: 'days_of_use'
       relevant_sponsored_shortcut_reach_rollout.statistic: mean
     row: 0
     col: 12
@@ -112,26 +112,24 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: Memory Total
-    name: Memory Total_percentile
+  - title: Retained
+    name: Retained_mean
     note_state: expanded
     note_display: above
-    note_text: Percentile
+    note_text: Mean
     explore: relevant_sponsored_shortcut_reach_rollout
-    type: "ci-line-chart"
+    type: looker_line
     fields: [
       relevant_sponsored_shortcut_reach_rollout.submission_date,
       relevant_sponsored_shortcut_reach_rollout.branch,
-      relevant_sponsored_shortcut_reach_rollout.upper,
-      relevant_sponsored_shortcut_reach_rollout.lower,
       relevant_sponsored_shortcut_reach_rollout.point
     ]
     pivots: [
       relevant_sponsored_shortcut_reach_rollout.branch
     ]
     filters:
-      relevant_sponsored_shortcut_reach_rollout.metric: 'memory_total'
-      relevant_sponsored_shortcut_reach_rollout.statistic: percentile
+      relevant_sponsored_shortcut_reach_rollout.metric: 'retained'
+      relevant_sponsored_shortcut_reach_rollout.statistic: mean
     row: 10
     col: 12
     width: 12
@@ -144,7 +142,40 @@
     show_grid: true
     listen:
       Date: relevant_sponsored_shortcut_reach_rollout.submission_date
-      Percentile: relevant_sponsored_shortcut_reach_rollout.parameter
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Active Hours
+    name: Active Hours_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: relevant_sponsored_shortcut_reach_rollout
+    type: looker_line
+    fields: [
+      relevant_sponsored_shortcut_reach_rollout.submission_date,
+      relevant_sponsored_shortcut_reach_rollout.branch,
+      relevant_sponsored_shortcut_reach_rollout.point
+    ]
+    pivots: [
+      relevant_sponsored_shortcut_reach_rollout.branch
+    ]
+    filters:
+      relevant_sponsored_shortcut_reach_rollout.metric: 'active_hours'
+      relevant_sponsored_shortcut_reach_rollout.statistic: mean
+    row: 20
+    col: 0
+    width: 12
+    height: 8
+    field_x: relevant_sponsored_shortcut_reach_rollout.submission_date
+    field_y: relevant_sponsored_shortcut_reach_rollout.point
+    log_scale: false
+    ci_lower: relevant_sponsored_shortcut_reach_rollout.lower
+    ci_upper: relevant_sponsored_shortcut_reach_rollout.upper
+    show_grid: true
+    listen:
+      Date: relevant_sponsored_shortcut_reach_rollout.submission_date
       
     enabled: "#3FE1B0"
     disabled: "#0060E0"
@@ -166,40 +197,6 @@
     ]
     filters:
       relevant_sponsored_shortcut_reach_rollout.metric: 'search_count'
-      relevant_sponsored_shortcut_reach_rollout.statistic: mean
-    row: 20
-    col: 0
-    width: 12
-    height: 8
-    field_x: relevant_sponsored_shortcut_reach_rollout.submission_date
-    field_y: relevant_sponsored_shortcut_reach_rollout.point
-    log_scale: false
-    ci_lower: relevant_sponsored_shortcut_reach_rollout.lower
-    ci_upper: relevant_sponsored_shortcut_reach_rollout.upper
-    show_grid: true
-    listen:
-      Date: relevant_sponsored_shortcut_reach_rollout.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Retained
-    name: Retained_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: relevant_sponsored_shortcut_reach_rollout
-    type: looker_line
-    fields: [
-      relevant_sponsored_shortcut_reach_rollout.submission_date,
-      relevant_sponsored_shortcut_reach_rollout.branch,
-      relevant_sponsored_shortcut_reach_rollout.point
-    ]
-    pivots: [
-      relevant_sponsored_shortcut_reach_rollout.branch
-    ]
-    filters:
-      relevant_sponsored_shortcut_reach_rollout.metric: 'retained'
       relevant_sponsored_shortcut_reach_rollout.statistic: mean
     row: 20
     col: 12
@@ -251,24 +248,26 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: Days Of Use
-    name: Days Of Use_mean
+  - title: Memory Total
+    name: Memory Total_percentile
     note_state: expanded
     note_display: above
-    note_text: Mean
+    note_text: Percentile
     explore: relevant_sponsored_shortcut_reach_rollout
-    type: looker_line
+    type: "ci-line-chart"
     fields: [
       relevant_sponsored_shortcut_reach_rollout.submission_date,
       relevant_sponsored_shortcut_reach_rollout.branch,
+      relevant_sponsored_shortcut_reach_rollout.upper,
+      relevant_sponsored_shortcut_reach_rollout.lower,
       relevant_sponsored_shortcut_reach_rollout.point
     ]
     pivots: [
       relevant_sponsored_shortcut_reach_rollout.branch
     ]
     filters:
-      relevant_sponsored_shortcut_reach_rollout.metric: 'days_of_use'
-      relevant_sponsored_shortcut_reach_rollout.statistic: mean
+      relevant_sponsored_shortcut_reach_rollout.metric: 'memory_total'
+      relevant_sponsored_shortcut_reach_rollout.statistic: percentile
     row: 30
     col: 12
     width: 12
@@ -281,6 +280,7 @@
     show_grid: true
     listen:
       Date: relevant_sponsored_shortcut_reach_rollout.submission_date
+      Percentile: relevant_sponsored_shortcut_reach_rollout.parameter
       
     enabled: "#3FE1B0"
     disabled: "#0060E0"

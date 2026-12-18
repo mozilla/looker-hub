@@ -1103,8 +1103,8 @@ view: events_stream_table {
     group_label: "Extras: Boolean"
     group_item_label: "Is Final Write"
     description: "Depending on the type of event:
-* Whether this was the final write at shutdown
-* Whether this was the final write at shutdown, to sessionstore.jsonlz4, rather than a write to recovery.jsonlz4"
+* Whether this was the final write at shutdown, to sessionstore.jsonlz4, rather than a write to recovery.jsonlz4
+* Whether this was the final write at shutdown"
   }
 
   dimension: extras__boolean__is_first_run {
@@ -1483,15 +1483,6 @@ view: events_stream_table {
     group_label: "Extras: Boolean"
     group_item_label: "Reader Mode"
     description: "Whether reader mode text was used."
-  }
-
-  dimension: extras__boolean__receive_push_messages {
-    sql: ${TABLE}.extras.boolean.receive_push_messages ;;
-    type: yesno
-    suggest_persist_for: "24 hours"
-    group_label: "Extras: Boolean"
-    group_item_label: "Receive Push Messages"
-    description: "True when this run was started with --receive-push-messages."
   }
 
   dimension: extras__boolean__recovered {
@@ -4516,8 +4507,8 @@ view: events_stream_table {
     group_label: "Extras: Quantity"
     group_item_label: "Tabs Affected"
     description: "Depending on the type of event:
-* Number of tabs the action affected successfully.
-* Number of tabs actually closed."
+* Number of tabs actually closed.
+* Number of tabs the action affected successfully."
   }
 
   dimension: extras__quantity__tabs_approved {
@@ -5902,7 +5893,6 @@ view: events_stream_table {
     group_item_label: "Cause"
     description: "Depending on the type of event:
 * The nsresult name reported by IOUtils, such as \"NS_ERROR_FILE_NO_DEVICE_SPACE\", or else the name of the DOMException or JS error the step failed with
-* The nsresult name reported by IOUtils, such as \"NS_ERROR_FILE_NO_DEVICE_SPACE\", or else the name of the DOMException or JS error the step failed with. \"out_of_memory\" if the step ran out of memory, or the type of the thrown value (such as \"string\") if it had no name
 * The interruption cause, `system_transient` or `system_permanent`."
   }
 
@@ -6057,6 +6047,15 @@ view: events_stream_table {
     group_label: "Extras: String"
     group_item_label: "Check Time"
     description: "Local wall clock time the monitor checks at, as zero padded HH:MM. Only present for daily and weekly schedules."
+  }
+
+  dimension: extras__string__choice {
+    sql: ${TABLE}.extras.string.choice ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: String"
+    group_item_label: "Choice"
+    description: "The GDPR choice. The value could be \"Accept\", \"Reject\" or \"Custom\"."
   }
 
   dimension: extras__string__clean {
@@ -7638,7 +7637,6 @@ view: events_stream_table {
     description: "Depending on the type of event:
 * How the generation was requested: tab_list, tab_group, chat, or chat_followup
 * How the generation was requested: tab_list, tab_group, fxms, chat, or chat_followup
-* How the generation was requested: tab_list, tab_group, fxms, toolbar, chat, or chat_followup
 * How the modification was requested: chat, refresh, or chat_followup"
   }
 
@@ -9232,24 +9230,13 @@ view: events_stream_table {
     description: "The model that was previously selected"
   }
 
-  dimension: extras__string__previous_push_run {
-    sql: ${TABLE}.extras.string.previous_push_run ;;
-    type: string
-    suggest_persist_for: "24 hours"
-    group_label: "Extras: String"
-    group_item_label: "Previous Push Run"
-    description: "Set when a --receive-push-messages run without a window happened since the last run with one. Describes the most recent such run: \"quit\" if it reached quit-application, \"incomplete\" otherwise."
-  }
-
   dimension: extras__string__previous_shutdown {
     sql: ${TABLE}.extras.string.previous_shutdown ;;
     type: string
     suggest_persist_for: "24 hours"
     group_label: "Extras: String"
     group_item_label: "Previous Shutdown"
-    description: "Depending on the type of event:
-* How the previous session ended, according to the Crash Monitor checkpoints. One of \"clean\" (the final session write completed), \"final_state_write_incomplete\" (checkpoints were found but the final session write never completed, as after a crash) or \"no_checkpoints\" (there was no readable checkpoints file, as for a new profile).
-* How the previous session ended, according to the Crash Monitor checkpoints. One of \"clean\" (the final session write completed), \"final_state_write_incomplete\" (checkpoints were found but the final session write never completed, as after a crash) or \"no_checkpoints\" (there was no readable checkpoints file, as for a new profile). Ignores runs that kept the previous checkpoints, such as --receive-push-messages runs that opened no window."
+    description: "How the previous session ended, according to the Crash Monitor checkpoints. One of \"clean\" (the final session write completed), \"final_state_write_incomplete\" (checkpoints were found but the final session write never completed, as after a crash) or \"no_checkpoints\" (there was no readable checkpoints file, as for a new profile)."
   }
 
   dimension: extras__string__previous_version {
@@ -9395,7 +9382,7 @@ view: events_stream_table {
 * The name of the provider.
 * Search provider used in the request
 * Current provider id.
-* The pro..."
+* Which p..."
   }
 
   dimension: extras__string__provider_id {
@@ -9579,7 +9566,9 @@ view: events_stream_table {
     suggest_persist_for: "24 hours"
     group_label: "Extras: String"
     group_item_label: "Region"
-    description: "Number of times a region was selected"
+    description: "Depending on the type of event:
+* Number of times a region was selected
+* The region where the GDPR consent is made. This is based on the IP location."
   }
 
   dimension: extras__string__remotetype {
@@ -9697,9 +9686,8 @@ view: events_stream_table {
 * \"ok\" when the store copied into ended up holding exactly what the source holds -- every record arrived and nothing the source lacks survived, compared by guid rather than by count -- so the profile could be handed to it; otherwise \"error\". A \"to_json\" copy hands the profile back to the JSON store either way, so an \"error\" there means some records did not make it back.
 * The result of the OS Authentication.
 * \"switch\" when an existing tab was focused, \"new\" when a tab was opened, \"error\" when that attempt failed.
-* Outcome of the action: success, partial_success, no_match, cancelled, or error.
 * Undo result: success, partial_success, or error
-* The outcome of the attempt to pin, values include: - `success_pinned`: The pin request was af..."
+* The outcome of the attempt to pin, values include: - `success_pinned`: The pin request was affirmed by the user. - `success_rejected`: The pin request was rejected by the user..."
   }
 
   dimension: extras__string__results {
@@ -9918,6 +9906,15 @@ view: events_stream_table {
     group_label: "Extras: String"
     group_item_label: "Search"
     description: "State of the search toggle, one of on, off or absent."
+  }
+
+  dimension: extras__string__search_domain {
+    sql: ${TABLE}.extras.string.search_domain ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: String"
+    group_item_label: "Search Domain"
+    description: "The Google search domain where the GDPR choice was made."
   }
 
   dimension: extras__string__search_engine_default_id {
@@ -10394,8 +10391,8 @@ view: events_stream_table {
     description: "Depending on the type of event:
 * The current step in the install or update flow: - started, postponed, cancelled, failed, permissions_prompt, completed - site_warning, site_blocked, install_disabled_warning - download_started, download_completed, download_failed
 * The current step in the install or update flow: started, postponed, cancelled, failed, permissions_prompt, completed, site_warning, site_blocked,install_disabled_warning, download_started, download_completed, download_failed
-* The first step of the write that failed, one of \"make_backups_dir\", \"move_clean\", \"migrate_legacy_clean\", \"write_clean\", \"write_recovery\", \"stat\", \"copy_upgrade_backup\", \"list_backups\", \"remove_old_backup\" or \"unknown\"
 * start / cancel / error / complete
+* The first step of the write that failed, one of \"make_backups_dir\", \"move_clean\", \"migrate_legacy_clean\", \"write_clean\", \"write_recovery\", \"stat\", \"copy_upgrade_backup\", \"list_backups\", \"remove_old_backup\" or \"unknown\"
 * step and description of opt-in screen interaction
 * One of start_download, start_file_download, end_file_download_success, end_file_download_failed, end_download_success, end_download_failed."
   }
@@ -10436,9 +10433,9 @@ view: events_stream_table {
     description: "Depending on the type of event:
 * How the request was submitted: button, enter, follow-up, fxms, menu, resume, retry, shortcuts, starter, or suggestion. Messaging surfaces may supply their own value instead of fxms
 * How the request was submitted: button, enter, follow-up, shortcuts, starter, or suggestion
-* How the request was submitted: button, enter, follow-up, fxms, menu, resume, retry, shortcuts, starter, suggestion, or toolbar. Messaging surfaces may supply their own value instead of fxms
 * How the request was submitted: button, enter, follow-up, resume, retry, shortcuts, starter, or suggestion
-* How the request was submitted: button, enter, follow-up, menu, resume, retry, shortcuts, starter, or suggestion"
+* How the request was submitted: button, enter, follow-up, menu, resume, retry, shortcuts, starter, or suggestion
+* How the request was submitted: button, enter, follow-up, fxms, menu, resume, retry, shortcuts, starter, suggestion, or toolbar. Messaging surfaces may supply their own value instead of fxms"
   }
 
   dimension: extras__string__surface {
@@ -10814,9 +10811,9 @@ view: events_stream_table {
 * Which user interaction triggered the event.
 * The element that triggered the polling/fetching of remote content (eg. ``\"broadcast\"``, ``\"timer\"``, ``\"forced\"``, ``\"manual\"``).
 * The reason why this confirmation was triggered. Values: [cp-connectivity, pref-change, context-init, retry, failed-lookups]
-* How the action was triggered: tab_mention or description.
 * The entry point that requested the launch. One of: switch, menu, keyboard_shortcut, startup, settings, bedrock, asrouter, or other. Messaging surfaces may supply their own value instead of asrouter
-* The reason the Smart Window was opened. One of: switch, menu, new_window, open_browser, undo_close, keyboard_shortcut, settings, bedrock, asrouter, or other. Messaging surfac..."
+* The reason the Smart Window was opened. One of: switch, menu, new_window, open_browser, undo_close, keyboard_shortcut, settings, bedrock, asrouter, or other. Messaging surfaces may supply their own value instead of asrouter
+* The caus..."
   }
 
   dimension: extras__string__triggers {

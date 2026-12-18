@@ -10,40 +10,6 @@
   preferred_viewer: dashboards-next
 
   elements:
-  - title: Active Hours
-    name: Active Hours_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: tracker_blocking_in_onboarding_control_microsurvey
-    type: looker_line
-    fields: [
-      tracker_blocking_in_onboarding_control_microsurvey.submission_date,
-      tracker_blocking_in_onboarding_control_microsurvey.branch,
-      tracker_blocking_in_onboarding_control_microsurvey.point
-    ]
-    pivots: [
-      tracker_blocking_in_onboarding_control_microsurvey.branch
-    ]
-    filters:
-      tracker_blocking_in_onboarding_control_microsurvey.metric: 'active_hours'
-      tracker_blocking_in_onboarding_control_microsurvey.statistic: mean
-    row: 0
-    col: 0
-    width: 12
-    height: 8
-    field_x: tracker_blocking_in_onboarding_control_microsurvey.submission_date
-    field_y: tracker_blocking_in_onboarding_control_microsurvey.point
-    log_scale: false
-    ci_lower: tracker_blocking_in_onboarding_control_microsurvey.lower
-    ci_upper: tracker_blocking_in_onboarding_control_microsurvey.upper
-    show_grid: true
-    listen:
-      Date: tracker_blocking_in_onboarding_control_microsurvey.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
   - title: URI Count
     name: URI Count_mean
     note_state: expanded
@@ -61,6 +27,40 @@
     ]
     filters:
       tracker_blocking_in_onboarding_control_microsurvey.metric: 'uri_count'
+      tracker_blocking_in_onboarding_control_microsurvey.statistic: mean
+    row: 0
+    col: 0
+    width: 12
+    height: 8
+    field_x: tracker_blocking_in_onboarding_control_microsurvey.submission_date
+    field_y: tracker_blocking_in_onboarding_control_microsurvey.point
+    log_scale: false
+    ci_lower: tracker_blocking_in_onboarding_control_microsurvey.lower
+    ci_upper: tracker_blocking_in_onboarding_control_microsurvey.upper
+    show_grid: true
+    listen:
+      Date: tracker_blocking_in_onboarding_control_microsurvey.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Days Of Use
+    name: Days Of Use_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: tracker_blocking_in_onboarding_control_microsurvey
+    type: looker_line
+    fields: [
+      tracker_blocking_in_onboarding_control_microsurvey.submission_date,
+      tracker_blocking_in_onboarding_control_microsurvey.branch,
+      tracker_blocking_in_onboarding_control_microsurvey.point
+    ]
+    pivots: [
+      tracker_blocking_in_onboarding_control_microsurvey.branch
+    ]
+    filters:
+      tracker_blocking_in_onboarding_control_microsurvey.metric: 'days_of_use'
       tracker_blocking_in_onboarding_control_microsurvey.statistic: mean
     row: 0
     col: 12
@@ -112,26 +112,24 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: Memory Total
-    name: Memory Total_percentile
+  - title: Retained
+    name: Retained_mean
     note_state: expanded
     note_display: above
-    note_text: Percentile
+    note_text: Mean
     explore: tracker_blocking_in_onboarding_control_microsurvey
-    type: "ci-line-chart"
+    type: looker_line
     fields: [
       tracker_blocking_in_onboarding_control_microsurvey.submission_date,
       tracker_blocking_in_onboarding_control_microsurvey.branch,
-      tracker_blocking_in_onboarding_control_microsurvey.upper,
-      tracker_blocking_in_onboarding_control_microsurvey.lower,
       tracker_blocking_in_onboarding_control_microsurvey.point
     ]
     pivots: [
       tracker_blocking_in_onboarding_control_microsurvey.branch
     ]
     filters:
-      tracker_blocking_in_onboarding_control_microsurvey.metric: 'memory_total'
-      tracker_blocking_in_onboarding_control_microsurvey.statistic: percentile
+      tracker_blocking_in_onboarding_control_microsurvey.metric: 'retained'
+      tracker_blocking_in_onboarding_control_microsurvey.statistic: mean
     row: 10
     col: 12
     width: 12
@@ -144,7 +142,40 @@
     show_grid: true
     listen:
       Date: tracker_blocking_in_onboarding_control_microsurvey.submission_date
-      Percentile: tracker_blocking_in_onboarding_control_microsurvey.parameter
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Active Hours
+    name: Active Hours_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: tracker_blocking_in_onboarding_control_microsurvey
+    type: looker_line
+    fields: [
+      tracker_blocking_in_onboarding_control_microsurvey.submission_date,
+      tracker_blocking_in_onboarding_control_microsurvey.branch,
+      tracker_blocking_in_onboarding_control_microsurvey.point
+    ]
+    pivots: [
+      tracker_blocking_in_onboarding_control_microsurvey.branch
+    ]
+    filters:
+      tracker_blocking_in_onboarding_control_microsurvey.metric: 'active_hours'
+      tracker_blocking_in_onboarding_control_microsurvey.statistic: mean
+    row: 20
+    col: 0
+    width: 12
+    height: 8
+    field_x: tracker_blocking_in_onboarding_control_microsurvey.submission_date
+    field_y: tracker_blocking_in_onboarding_control_microsurvey.point
+    log_scale: false
+    ci_lower: tracker_blocking_in_onboarding_control_microsurvey.lower
+    ci_upper: tracker_blocking_in_onboarding_control_microsurvey.upper
+    show_grid: true
+    listen:
+      Date: tracker_blocking_in_onboarding_control_microsurvey.submission_date
       
     enabled: "#3FE1B0"
     disabled: "#0060E0"
@@ -166,40 +197,6 @@
     ]
     filters:
       tracker_blocking_in_onboarding_control_microsurvey.metric: 'search_count'
-      tracker_blocking_in_onboarding_control_microsurvey.statistic: mean
-    row: 20
-    col: 0
-    width: 12
-    height: 8
-    field_x: tracker_blocking_in_onboarding_control_microsurvey.submission_date
-    field_y: tracker_blocking_in_onboarding_control_microsurvey.point
-    log_scale: false
-    ci_lower: tracker_blocking_in_onboarding_control_microsurvey.lower
-    ci_upper: tracker_blocking_in_onboarding_control_microsurvey.upper
-    show_grid: true
-    listen:
-      Date: tracker_blocking_in_onboarding_control_microsurvey.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Retained
-    name: Retained_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: tracker_blocking_in_onboarding_control_microsurvey
-    type: looker_line
-    fields: [
-      tracker_blocking_in_onboarding_control_microsurvey.submission_date,
-      tracker_blocking_in_onboarding_control_microsurvey.branch,
-      tracker_blocking_in_onboarding_control_microsurvey.point
-    ]
-    pivots: [
-      tracker_blocking_in_onboarding_control_microsurvey.branch
-    ]
-    filters:
-      tracker_blocking_in_onboarding_control_microsurvey.metric: 'retained'
       tracker_blocking_in_onboarding_control_microsurvey.statistic: mean
     row: 20
     col: 12
@@ -251,24 +248,26 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: Days Of Use
-    name: Days Of Use_mean
+  - title: Memory Total
+    name: Memory Total_percentile
     note_state: expanded
     note_display: above
-    note_text: Mean
+    note_text: Percentile
     explore: tracker_blocking_in_onboarding_control_microsurvey
-    type: looker_line
+    type: "ci-line-chart"
     fields: [
       tracker_blocking_in_onboarding_control_microsurvey.submission_date,
       tracker_blocking_in_onboarding_control_microsurvey.branch,
+      tracker_blocking_in_onboarding_control_microsurvey.upper,
+      tracker_blocking_in_onboarding_control_microsurvey.lower,
       tracker_blocking_in_onboarding_control_microsurvey.point
     ]
     pivots: [
       tracker_blocking_in_onboarding_control_microsurvey.branch
     ]
     filters:
-      tracker_blocking_in_onboarding_control_microsurvey.metric: 'days_of_use'
-      tracker_blocking_in_onboarding_control_microsurvey.statistic: mean
+      tracker_blocking_in_onboarding_control_microsurvey.metric: 'memory_total'
+      tracker_blocking_in_onboarding_control_microsurvey.statistic: percentile
     row: 30
     col: 12
     width: 12
@@ -281,6 +280,7 @@
     show_grid: true
     listen:
       Date: tracker_blocking_in_onboarding_control_microsurvey.submission_date
+      Percentile: tracker_blocking_in_onboarding_control_microsurvey.parameter
       
     enabled: "#3FE1B0"
     disabled: "#0060E0"
