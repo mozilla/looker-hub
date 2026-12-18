@@ -35,6 +35,12 @@ view: metrics {
     suggest_persist_for: "24 hours"
   }
 
+  dimension: domains {
+    sql: ${TABLE}.domains ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
   dimension: group_count {
     sql: ${TABLE}.group_count ;;
     type: number
@@ -92,6 +98,12 @@ view: metrics {
   dimension: metric_configuration_dimension_id {
     sql: ${TABLE}.metric_configuration_dimension_id ;;
     type: number
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: metric_configuration_domains {
+    sql: ${TABLE}.metric_configuration_domains ;;
+    type: string
     suggest_persist_for: "24 hours"
   }
 

@@ -113,6 +113,12 @@ view: issues {
     suggest_persist_for: "24 hours"
   }
 
+  dimension: domains {
+    sql: ${TABLE}.domains ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
   dimension: earliest_alerting_point_time_seconds {
     sql: ${TABLE}.earliest_alerting_point_time_seconds ;;
     type: number
@@ -200,6 +206,12 @@ view: issues {
   dimension: metric_configuration_dimension_id {
     sql: ${TABLE}.metric_configuration_dimension_id ;;
     type: number
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: metric_configuration_domains {
+    sql: ${TABLE}.metric_configuration_domains ;;
+    type: string
     suggest_persist_for: "24 hours"
   }
 

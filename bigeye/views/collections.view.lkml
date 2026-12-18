@@ -16,6 +16,11 @@ view: collections {
     suggest_persist_for: "24 hours"
   }
 
+  dimension: collection_configuration_domains {
+    sql: ${TABLE}.collection_configuration_domains ;;
+    hidden: yes
+  }
+
   dimension: collection_configuration_entity_info_created_by {
     sql: ${TABLE}.collection_configuration_entity_info_created_by ;;
     type: number
