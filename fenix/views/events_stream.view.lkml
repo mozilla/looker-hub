@@ -1413,7 +1413,8 @@ view: events_stream {
     group_item_label: "Succeeded"
     description: "Depending on the type of event:
 * Whether unenrolling from all Firefox Labs completed without error. False when the user cancelled the dialog without restoring or an issue occurred.
-* Whether the Google Lens search produced a result that was shown to the user."
+* Whether the Google Lens search produced a result that was shown to the user.
+* Whether Google Lens returned a result to open: true only when the upload request got a 2xx response that redirected to a results page."
   }
 
   dimension: extras__boolean__success {
@@ -2048,7 +2049,9 @@ view: events_stream {
     suggest_persist_for: "24 hours"
     group_label: "Extras: Quantity"
     group_item_label: "HTTP Status Code"
-    description: "The HTTP status code of the Google Lens image upload request, when available. Null when no such request was made, or when the shown result came from the by-URL fallback rather than the client-side upload."
+    description: "Depending on the type of event:
+* The HTTP status code of the Google Lens image upload request, when available. Null when no such request was made, or when the shown result came from the by-URL fallback rather than the client-side upload.
+* The HTTP status code of the Google Lens image upload request. Null when that request got no response: the image could not be read, decoded or downloaded, or the upload hit a network error or timeout."
   }
 
   dimension: extras__quantity__identification_time {
@@ -2554,10 +2557,10 @@ view: events_stream {
     group_label: "Extras: Quantity"
     group_item_label: "Position"
     description: "Depending on the type of event:
-* The tile placement (1-based)
 * The 1-based position of the item after being hidden: in the top-level hidden items list (ignoring the items inside a hidden More), or among the items inside the hidden More that the app can show when moved into a hidden More.
 * The flat 1-based position of the item after the move: in the shown items list (where More counts as an entry followed by its shown sub-items) when `hidden` is false, in the top-level hidden items list when `hidden` is true and the item is directly in the section, or among the items inside the hidden More that the app can show when `hidden` is true and the item is inside a hidden More.
 * The flat 1-based position of the item among the shown items after being shown again (where More counts as an entry followed by its shown sub-items).
+* The tile placement (1-based)
 * The position of the clicked recent site suggestion.
 * The position of the clicked top site suggestion.
 * The position of the clicked trending search suggestion.
@@ -2734,12 +2737,13 @@ view: events_stream {
     group_label: "Extras: Quantity"
     group_item_label: "Tab Count"
     description: "Depending on the type of event:
+* The number of tabs added to the group.
 * The number of selected tabs bookmarked.
 * The number of selected tabs closed.
 * The number of selected tabs added to colelction.
 * The number of selected tabs shared.
 * The number of tabs in the shared tab group.
-* The number of tabs added to the group.
+* The number of tabs moved to the group.
 * Number of tabs the user chose for this action."
   }
 
@@ -3088,6 +3092,15 @@ view: events_stream {
     group_label: "Extras: String"
     group_item_label: "Acfieldname"
     description: "The \"field name\" token (last one) of the field's autocomplete attribute."
+  }
+
+  dimension: extras__string__access_point {
+    sql: ${TABLE}.extras.string.access_point ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: String"
+    group_item_label: "Access Point"
+    description: "Where the change was made from. One of: tabs_tray, browser_menu, contextual_menu, group_strip."
   }
 
   dimension: extras__string__account_state {
@@ -4584,7 +4597,8 @@ view: events_stream {
 * Sub-position on the bar. Populated only for `source = url_bar` on the home and browser surfaces, where it is one of: browser_start, page_start, page_end, browser_end. For the `search_engine_selected` item it instead holds the telemetry name of the chosen search engine: the engine name for regular engines (e.g. Google, Bing, DuckDuckGo), or one of the fixed values `custom`, `history`, `bookmarks`, `tabs`, or `application` for custom and application search engines.
 * Any extra information about the button that was tapped.
 * Any extra information about the card clicked.
-* Any extra information about the card displayed."
+* Any extra information about the card displayed.
+* Sub-position on the bar. Populated only for `source = url_bar` on the home and browser surfaces, where it is one of: browser_start, page_start, page_end, browser_end. Not populated for the buttons shown while the address bar is in edit mode: search_engine_selector, clear, microphone, qr_code, lens and lens_qr. For the `search_engine_selected` item it instead ..."
   }
 
   dimension: extras__string__failedLookups {
@@ -4852,7 +4866,10 @@ view: events_stream {
     description: "Depending on the type of event:
 * Where the item was before being hidden: the section id (`tools`) when directly in the section, or the id of the item it was inside of (`more`).
 * Where the item was before the move: the section id (`tools`) when directly in the section (shown or hidden), or the id of the item it was inside of (`more`).
-* Where the item was before being shown again: the section id (`tools`) when at the hidden top level, or the id of the hidden item it was inside of (`more`)."
+* Where the item was before being shown again: the section id (`tools`) when at the hidden top level, or the id of the hidden item it was inside of (`more`).
+* Where the item was before being hidden: the section id (`tools` or `tabs_controls`) when directly in the section, or the id of the item it was inside of (`more`).
+* Where the item was before being hidden: the section id (`tools`, `accounts_and_settings` or `tabs_controls`) when directly in the section, or the id of the item it was inside of (`more`).
+* Where the item was before the move: the section id (`tools` or `tabs_controls`) when directly in the section (shown or hidden), or the id of the item it was inside of (..."
   }
 
   dimension: extras__string__from_language {
@@ -5003,7 +5020,8 @@ view: events_stream {
     group_item_label: "Hidden Items"
     description: "Depending on the type of event:
 * Comma separated names of the items the user removed from the menu, from top to bottom, top level only: a hidden More is listed and its items are not (the screen shows it collapsed), and an item the user hid on its own is listed. Each name is one of: find_in_page, desktop_site, extensions, more, translate, summarize_page, move_to_normal_tabs, report_broken_site, shortcut, add_to_home_screen, tab_group, open_in_app, save_as_pdf, print.
-* Comma separated names of the items the user removed from the menu, from top to bottom, top level only: a hidden More is listed and its items are not (the screen shows it collapsed), and an item the user hid on its own is listed. Each name is one of: bookmark, find_in_page, desktop_site, extensions, more, translate, summarize_page, move_to_normal_tabs, report_broken_site, shortcut, add_to_home_screen, tab_group, open_in_app, save_as_pdf, print."
+* Comma separated names of the items the user removed from the menu, from top to bottom, top level only: a hidden More is listed and its items are not (the screen shows it collapsed), and an item the user hid on its own is listed. Each name is one of: bookmark, find_in_page, desktop_site, extensions, more, translate, summarize_page, move_to_normal_tabs, report_broken_site, shortcut, add_to_home_screen, tab_group, open_in_app, save_as_pdf, print.
+* Comma separated names of the items the user removed from the menu, from top to bottom, top level ..."
   }
 
   dimension: extras__string__hidden_sections {
@@ -5282,9 +5300,7 @@ view: events_stream {
     description: "Depending on the type of event:
 * A string containing the name of the shortcut the user selected. These items include: new_tab, share, bookmark, translate, homepage, back, summarize, none.
 * A string containing the name of the button the user tapped. These items include: navigate_back, navigate_back_long_press, navigate_forward, navigate_forward_long_press, add_new_tab, add_new_tab_long_press, add_new_private_tab, tab_counter, tab_counter_long_press, menu, share, clear, refresh, stop, add_bookmark, edit_bookmark, security_indicator, qr_code, home, reader_mode, microphone, open_in_fenix, close, site_custom, search_engine_selector, search_engine_selected, translate, summarize.
-* A string containing the name of the shortcut the user selected. These items include: new_tab, share, bookmark, translate, homepage, back
-* A string containing the name of the shortcut the user selected. These items include: new_tab, share, bookmark, translate, homepage, back, none.
-* The name of the item that could not be moved. One ..."
+* A string containing the name of the button the user tapped. These items include: navigate_back, navigate_back_long_press, navigate_forward, navigate_forward_long_press, add_new_tab, add_new_private_tab, tab_counter, tab_counter_long_press, menu, share, clear, refresh, stop, add_bookmark, edit_bookmark, security_indicator, qr_code, ho..."
   }
 
   dimension: extras__string__item_preference_key {
@@ -5788,7 +5804,8 @@ view: events_stream {
     group_item_label: "More Items"
     description: "Depending on the type of event:
 * Comma separated names of the shown items inside More, from top to bottom (empty if none). Only More has items inside it today. Tells which entries of `shown_items` are inside More and which are directly in the section. Each name is one of: find_in_page, desktop_site, extensions, more, translate, summarize_page, move_to_normal_tabs, report_broken_site, shortcut, add_to_home_screen, tab_group, open_in_app, save_as_pdf, print.
-* Comma separated names of the shown items inside More, from top to bottom (empty if none). Only More has items inside it today. Tells which entries of `shown_items` are inside More and which are directly in the section. Each name is one of: bookmark, find_in_page, desktop_site, extensions, more, translate, summarize_page, move_to_normal_tabs, report_broken_site, shortcut, add_to_home_screen, tab_group, open_in_app, save_as_pdf, print."
+* Comma separated names of the shown items inside More, from top to bottom (empty if none). Only More has items inside it today. Tells which entries of `shown_items` are inside More and which are directly in the section. Each name is one of: bookmark, find_in_page, desktop_site, extensions, more, translate, summarize_page, move_to_normal_tabs, report_broken_site, shortcut, add_to_home_screen, tab_group, open_in_app, save_as_pdf, print.
+* Comma separated names of the shown items inside More, from top to bottom (empty if none). Only More has items inside ..."
   }
 
   dimension: extras__string__name {
@@ -6515,9 +6532,9 @@ view: events_stream {
 * An error code describing the failure.
 * A code describing the reason the unenroll failed.
 * The reason why process has exited. See ApplicationExitInfo for the reason values.
+* Why the move was refused. One of: `inside_item`, when an item that has to stay directly in the section (today only Extensions) was dropped inside another item (today only More); or `last_shown_item`, when the last item shown in the menu was dragged over the hidden items, which is when the message appears (at most once per drag, also when the user then drags it back and drops it where it was), or was hidden with an accessibility action.
 * caught-exception, uncaught-exception, pausing, debugger-statement or breakpoint.
-* A string that identifies the reason for resetting the storage.local IndexedDB database. e.g. - \"ObjectStoreNotFound\": (The IndexedDB instance is missing the expected ObjectStorage name). - \"RejectedClear:ERROR_NAME\": (The storage.local.clear method has hit an unexpected error while iterating over the database keys, ERROR_NAME is either a DOMException error name or \"OtherError\" in case of non-DOMException errors).
-* A string that identifies ..."
+* A ..."
   }
 
   dimension: extras__string__record_type {
@@ -6778,6 +6795,8 @@ view: events_stream {
     group_item_label: "Section"
     description: "Depending on the type of event:
 * The id of the section whose items are edited. One of: tools.
+* The id of the section whose items are edited. One of: tools, tabs_controls.
+* The id of the section whose items are edited. One of: tools, accounts_and_settings, tabs_controls.
 * The name of the moved section. One of: page_controls, reader_view, vpn, tools, library, accounts_and_settings, tabs_controls, quit."
   }
 
@@ -6940,7 +6959,8 @@ view: events_stream {
     group_item_label: "Shown Items"
     description: "Depending on the type of event:
 * Comma separated names of the items the screen lists as shown, from top to bottom, as one flat list where the shown items inside More come right after More (1-based placement by position). More is listed even when none of its items is shown. Each name is one of: find_in_page, desktop_site, extensions, more, translate, summarize_page, move_to_normal_tabs, report_broken_site, shortcut, add_to_home_screen, tab_group, open_in_app, save_as_pdf, print.
-* Comma separated names of the items the screen lists as shown, from top to bottom, as one flat list where the shown items inside More come right after More (1-based placement by position). More is listed even when none of its items is shown. Each name is one of: bookmark, find_in_page, desktop_site, extensions, more, translate, summarize_page, move_to_normal_tabs, report_broken_site, shortcut, add_to_home_screen, tab_group, open_in_app, save_as_pdf, print."
+* Comma separated names of the items the screen lists as shown, from top to bottom, as one flat list where the shown items inside More come right after More (1-based placement by position). More is listed even when none of its items is shown. Each name is one of: bookmark, find_in_page, desktop_site, extensions, more, translate, summarize_page, move_to_normal_tabs, report_broken_site, shortcut, add_to_home_screen, tab_group, open_in_app, save_as_pdf, print.
+* Comma separated names of the items the screen lists as shown, from top to..."
   }
 
   dimension: extras__string__shown_sections {
@@ -7507,7 +7527,10 @@ view: events_stream {
     description: "Depending on the type of event:
 * Where the item is after being hidden: the section id (`tools`) when at the hidden top level, or the id of the hidden item it was moved into (`more`).
 * Where the item is after the move: the section id (`tools`) when directly in the section (shown or hidden), or the id of the item it is inside of (`more`).
-* Where the item is after being shown again: the section id (`tools`) when directly in the section, or the id of the item it was moved into (`more`)."
+* Where the item is after being shown again: the section id (`tools`) when directly in the section, or the id of the item it was moved into (`more`).
+* Where the item is after being hidden: the section id (`tools` or `tabs_controls`) when at the hidden top level, or the id of the hidden item it was moved into (`more`).
+* Where the item is after being hidden: the section id (`tools`, `accounts_and_settings` or `tabs_controls`) when at the hidden top level, or the id of the hidden item it was moved into (`more`).
+* Where the item is after the move: the section id (`tools` or `tabs_controls`) when directly in the section (shown or hidden), or the id of the item it is inside ..."
   }
 
   dimension: extras__string__to_language {
@@ -7777,6 +7800,7 @@ view: events_stream {
     group_item_label: "Widget Type"
     description: "Depending on the type of event:
 * The search widget variant the user tapped. Possible values are: `search_bar`, `search_bar_actions`, `bar_compact` or `legacy`.
+* The search widget variant the user tapped. Possible values are: `search_bar_actions`, `bar_compact` or `legacy`. The `search_bar` variant has no Google Lens button.
 * The search widget variant the user added. Possible values are: `search_bar`, `search_bar_actions`, `bar_compact` or `legacy`."
   }
 
