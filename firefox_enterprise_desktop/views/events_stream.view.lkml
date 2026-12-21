@@ -8485,8 +8485,7 @@ view: events_stream {
 * Name of the shadowed HTML property that was accessed.
 * The `name` of the system (chrome privileged) alert that Firefox was launched to complete.
 * Error name (e.g. TypeError, SyntaxError, or a custom Error name)
-* name result
-* Name of the shadowed property that was accessed."
+* name result"
   }
 
   dimension: extras__string__networkID {

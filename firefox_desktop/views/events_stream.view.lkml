@@ -777,9 +777,9 @@ view: events_stream {
     group_item_label: "Fxa"
     description: "Depending on the type of event:
 * Whether the user is signed in to their Firefox Account
-* Whether the user is signed in to their Firefox Account when the launch is requested. False means the launch sends the user through the sign-in flow first
 * Whether a verified Mozilla account is signed in when the launch is requested. Reflects the Mozilla account only, so it is false by default for guest users; see auth_provider
-* Whether a verified Mozilla account is signed in. Reflects the Mozilla account only, so it is false by default for guest users; see auth_provider"
+* Whether a verified Mozilla account is signed in. Reflects the Mozilla account only, so it is false by default for guest users; see auth_provider
+* Whether the user is signed in to their Firefox Account when the launch is requested. False means the launch sends the user through the sign-in flow first"
   }
 
   dimension: extras__boolean__generation_triggered {
@@ -9503,7 +9503,9 @@ view: events_stream {
     suggest_persist_for: "24 hours"
     group_label: "Extras: String"
     group_item_label: "Pane"
-    description: "Identifier for the page (paneGeneral, paneSearchResults, etc)."
+    description: "Depending on the type of event:
+* Identifier for the page (paneGeneral, paneSearchResults, etc).
+* Identifier for the page (paneSync, paneSearchResults, etc)."
   }
 
   dimension: extras__string__panel {
@@ -10718,8 +10720,8 @@ view: events_stream {
     group_label: "Extras: String"
     group_item_label: "Setting"
     description: "Depending on the type of event:
-* One of * `disabled` * `optional` * `required`
 * Identifier for the setting.
+* One of * `disabled` * `optional` * `required`
 * The newly selected HTTPS-Only Mode setting for the site: \"on\", \"off\" or \"off-temporarily\"."
   }
 

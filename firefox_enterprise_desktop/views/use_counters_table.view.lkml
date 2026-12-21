@@ -20675,6 +20675,8 @@ view: use_counters_table {
     suggest_persist_for: "24 hours"
     group_label: "Metrics: Counter"
     group_item_label: "Use Counter Doc Permissions Policy Header"
+    description: "Whether a document uses a Permissions-Policy header. Compare against `use.counter.content_documents_destroyed` to calculate the rate.
+"
   }
 
   dimension: metrics__counter__use_counter_doc_permissions_policy_non_empty_allow_attribute {
@@ -20683,6 +20685,8 @@ view: use_counters_table {
     suggest_persist_for: "24 hours"
     group_label: "Metrics: Counter"
     group_item_label: "Use Counter Doc Permissions Policy Non Empty Allow Attribute"
+    description: "Whether a document uses a non-empty iframe allow attribute. Compare against `use.counter.content_documents_destroyed` to calculate the rate.
+"
   }
 
   dimension: metrics__counter__use_counter_doc_private_browsing_caches_delete {
@@ -26441,6 +26445,8 @@ view: use_counters_table {
     suggest_persist_for: "24 hours"
     group_label: "Metrics: Counter"
     group_item_label: "Use Counter Page Permissions Policy Header"
+    description: "Whether a page uses a Permissions-Policy header. Compare against `use.counter.top_level_content_documents_destroyed` to calculate the rate.
+"
   }
 
   dimension: metrics__counter__use_counter_page_permissions_policy_non_empty_allow_attribute {
@@ -26449,6 +26455,8 @@ view: use_counters_table {
     suggest_persist_for: "24 hours"
     group_label: "Metrics: Counter"
     group_item_label: "Use Counter Page Permissions Policy Non Empty Allow Attribute"
+    description: "Whether a page uses a non-empty iframe allow attribute. Compare against `use.counter.top_level_content_documents_destroyed` to calculate the rate.
+"
   }
 
   dimension: metrics__counter__use_counter_page_private_browsing_caches_delete {
