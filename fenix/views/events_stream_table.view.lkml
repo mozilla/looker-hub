@@ -6181,6 +6181,15 @@ view: events_stream_table {
 * Comma delimited list of permissions to approve."
   }
 
+  dimension: extras__string__placement {
+    sql: ${TABLE}.extras.string.placement ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: String"
+    group_item_label: "Placement"
+    description: "Which homepage search bar was tapped. Possible values are: `toolbar` or `middle`. A tap on the middle search bar while it is pinned to the top of the homepage counts as `middle`. Not set when `source` is `BROWSER`."
+  }
+
   dimension: extras__string__platform {
     sql: ${TABLE}.extras.string.platform ;;
     type: string

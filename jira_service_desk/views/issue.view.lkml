@@ -35,6 +35,12 @@ view: issue {
     suggest_persist_for: "24 hours"
   }
 
+  dimension: archived {
+    sql: ${TABLE}.archived ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
   dimension: assignee {
     sql: ${TABLE}.assignee ;;
     type: string

@@ -724,10 +724,10 @@ view: events_stream_table {
     group_label: "Extras: Boolean"
     group_item_label: "Fxa"
     description: "Depending on the type of event:
-* Whether the user is signed in to their Firefox Account
-* Whether the user is signed in to their Firefox Account when the launch is requested. False means the launch sends the user through the sign-in flow first
 * Whether a verified Mozilla account is signed in when the launch is requested. Reflects the Mozilla account only, so it is false by default for guest users; see auth_provider
-* Whether a verified Mozilla account is signed in. Reflects the Mozilla account only, so it is false by default for guest users; see auth_provider"
+* Whether the user is signed in to their Firefox Account
+* Whether a verified Mozilla account is signed in. Reflects the Mozilla account only, so it is false by default for guest users; see auth_provider
+* Whether the user is signed in to their Firefox Account when the launch is requested. False means the launch sends the user through the sign-in flow first"
   }
 
   dimension: extras__boolean__generation_triggered {
@@ -7639,6 +7639,7 @@ view: events_stream_table {
 * How the generation was requested: tab_list, tab_group, chat, or chat_followup
 * How the generation was requested: tab_list, tab_group, fxms, chat, or chat_followup
 * How the generation was requested: tab_list, tab_group, fxms, toolbar, chat, or chat_followup
+* How the generation was requested: tab_list, tab_group, fxms, toolbar, chat, chat_followup, or digest
 * How the modification was requested: chat, refresh, or chat_followup"
   }
 
@@ -8911,7 +8912,9 @@ view: events_stream_table {
     suggest_persist_for: "24 hours"
     group_label: "Extras: String"
     group_item_label: "Pane"
-    description: "Identifier for the page (paneGeneral, paneSearchResults, etc)."
+    description: "Depending on the type of event:
+* Identifier for the page (paneGeneral, paneSearchResults, etc).
+* Identifier for the page (paneSync, paneSearchResults, etc)."
   }
 
   dimension: extras__string__panel {
