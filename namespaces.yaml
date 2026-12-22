@@ -1041,6 +1041,11 @@ braze:
   - lmcfall@mozilla.com
   pretty_name: Braze Interactions
   spoke: looker-spoke-default
+  views:
+    braze_sends_combined:
+      tables:
+      - table: moz-fx-data-shared-prod.braze_derived.braze_sends_combined_v1
+      type: table_view
 combined_browser_metrics:
   glean_app: false
   owners:
