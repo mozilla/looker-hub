@@ -542,6 +542,15 @@ view: events_stream {
     description: "Whether the retry without PRF succeeded: \"success\" or \"failure\"."
   }
 
+  dimension: extras__string__page {
+    sql: ${TABLE}.extras.string.page ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: String"
+    group_item_label: "Page"
+    description: "Which footer the user was on: 'auth' or 'settings'."
+  }
+
   dimension: extras__string__ppa {
     sql: ${TABLE}.extras.string.ppa ;;
     type: string
@@ -607,6 +616,15 @@ view: events_stream {
     description: "Depending on the type of event:
 * Whether the PRF output was present: \"present\" or \"absent\". The sign-in device's OS is available separately via Glean's built-in `client_info.os`, so it is not duplicated here.
 * Whether capability API was available and query succeeded"
+  }
+
+  dimension: extras__string__theme {
+    sql: ${TABLE}.extras.string.theme ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: String"
+    group_item_label: "Theme"
+    description: "The picked theme: 'system', 'light' or 'dark'."
   }
 
   dimension: extras__string__title {
