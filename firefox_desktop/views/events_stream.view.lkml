@@ -928,6 +928,15 @@ view: events_stream {
     description: "Whether the login includes a http realm"
   }
 
+  dimension: extras__boolean__has_label {
+    sql: ${TABLE}.extras.boolean.has_label ;;
+    type: yesno
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Boolean"
+    group_item_label: "Has Label"
+    description: "Whether the card that was filled has a label. Only recorded while credit card labels are available. Never the label itself or its length."
+  }
+
   dimension: extras__boolean__has_non_http_origin {
     sql: ${TABLE}.extras.boolean.has_non_http_origin ;;
     type: yesno
@@ -8281,6 +8290,15 @@ view: events_stream {
     description: "The inference method. Possible values are `autocomplete`, `fathom`, `regex-heuristic`, or `update-heuristic`."
   }
 
+  dimension: extras__string__inference_backend {
+    sql: ${TABLE}.extras.string.inference_backend ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: String"
+    group_item_label: "Inference Backend"
+    description: "Where the model requests of the run were sent. One of: mlpa (Mozilla's cloud model service), custom (a custom model endpoint the user configured), or on_device (a model running locally in Firefox). Absent when the run made no model request."
+  }
+
   dimension: extras__string__init_error {
     sql: ${TABLE}.extras.string.init_error ;;
     type: string
@@ -8460,7 +8478,8 @@ view: events_stream {
     group_item_label: "Item"
     description: "Depending on the type of event:
 * The menu item picked. One of share_feedback or about.
-* Which entry was clicked, e.g., settings."
+* Which entry was clicked, e.g., settings.
+* Which entry was clicked, e.g., settings, turn_off."
   }
 
   dimension: extras__string__judge_model {
@@ -9425,12 +9444,11 @@ view: events_stream {
     description: "Depending on the type of event:
 * success or error
 * success or prefetch or error
+* How the run ended. One of: success (journeys were saved), no_memories (no memory was left to process, either because none was eligible or because none still had a linked browsing history page, so no model request was made), no_candidates (generation returned no journeys), or error.
 * \"ready\", \"unavailable\", or \"error\".
 * Whether the user kept the value. One of: kept, edited, or cleared.
-* How the run ended. One of: success (journeys were saved), no_memories (no memory was left to process, either because none was eligible or because none still had a linked browsing history page, so no model request was made), no_candidates (generation returned no journeys), or error.
-* How the flow ended. One of: completed (the user signed in), abandoned (the user closed the sign-in tab or window without finishing), blocked (an account cannot be connected, so the sign-in page was never shown), or error (the flow threw)
-* How the run ended: success, error, aborted or limited. aborted: the caller aborted the run. limited: a service refused it with HTTP 429.
-* \"deleted\" if the user confirmed deleting, recorded when the deletion starts; \"cancelled\" if the user backed out with Cancel, the dialog's close button or Escape; \"dis..."
+* How the run ended: success (memories were saved), no_sessions (no session was left to process, either because there was no usable activity or because all of it was filtered, so no model request was made), no_candidates (generation returned no memories), all_filtered (the filter dropped every candidate), or error. A failure to read browsing history is recorded as error even though the run continues with chats.
+* How the flow ended. One of: completed (the user signed in), abandoned (the user closed the sign-in tab or window without finishing..."
   }
 
   dimension: extras__string__output_hash {
