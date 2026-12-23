@@ -783,6 +783,15 @@ view: events_stream {
     description: "Whether the login includes a http realm"
   }
 
+  dimension: extras__boolean__has_label {
+    sql: ${TABLE}.extras.boolean.has_label ;;
+    type: yesno
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Boolean"
+    group_item_label: "Has Label"
+    description: "Whether the card that was filled has a label. Only recorded while credit card labels are available. Never the label itself or its length."
+  }
+
   dimension: extras__boolean__has_non_http_origin {
     sql: ${TABLE}.extras.boolean.has_non_http_origin ;;
     type: yesno
