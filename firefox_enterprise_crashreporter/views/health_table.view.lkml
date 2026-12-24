@@ -658,6 +658,11 @@ the configured limits are sufficient to survive connectivity outages.
 "
   }
 
+  dimension: metrics__labeled_counter__glean_upload_pending_pings_deleted_by_type {
+    sql: ${TABLE}.metrics.labeled_counter.glean_upload_pending_pings_deleted_by_type ;;
+    hidden: yes
+  }
+
   dimension: metrics__labeled_counter__glean_upload_ping_upload_failure {
     sql: ${TABLE}.metrics.labeled_counter.glean_upload_ping_upload_failure ;;
     hidden: yes
