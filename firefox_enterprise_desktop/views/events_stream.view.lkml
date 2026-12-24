@@ -6996,8 +6996,8 @@ view: events_stream {
     description: "Depending on the type of event:
 * Why the process failed, empty when success is true: the error's name, such as \"TypeError\", or \"TimeoutError\" when the process ran out of time. Error messages are never recorded, only the name, so no path, URL or tab title can appear here.
 * Why the process failed, empty when success is true: the error's name, such as \"TypeError\". Error messages are never recorded, only the name, so no path, URL or tab title can appear here.
-* A string set to determine which kind of errors originated from IOUtils.writeJSON was hit by JSONFile.save. The expected values are: - \"TooMuchRecursion\" (if the error hit was an \"too much recursion\" InternalError - the value set on `name` property of the error object instance - \"Unknown\" as a fallback if the error object did not have a `name` property and it wasn't detected as a \"too much recursion\" error.
-* The kind of failure when outcome is error. One of: rate_limited (the model service returned HTTP 429), transient (a retryable failure such as a t..."
+* The kind of failure when outcome is error. One of: rate_limited (the model service returned HTTP 429), transient (a retryable failure such as a timeout, a network error, or an HTTP 5xx), server_rejected (the model service returned an HTTP status that retrying will not fix, such as 400 or 401), or firefox_internal (an exception in Firefox that did not come from the model service). Absent otherwise.
+* A string set to determine which kind of errors originated from IOUtils.writeJSON was hit by JSONFile.save. The expected values are: - \"TooMuchRecursion\" (..."
   }
 
   dimension: extras__string__etld {
@@ -7750,6 +7750,15 @@ view: events_stream {
     description: "Comma separated list of inactive filters."
   }
 
+  dimension: extras__string__inference_backend {
+    sql: ${TABLE}.extras.string.inference_backend ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: String"
+    group_item_label: "Inference Backend"
+    description: "Where the model requests of the run were sent. One of: mlpa (Mozilla's cloud model service), custom (a custom model endpoint the user configured), or on_device (a model running locally in Firefox). Absent when the run made no model request."
+  }
+
   dimension: extras__string__init_error {
     sql: ${TABLE}.extras.string.init_error ;;
     type: string
@@ -7927,7 +7936,8 @@ view: events_stream {
     group_item_label: "Item"
     description: "Depending on the type of event:
 * The menu item picked. One of share_feedback or about.
-* Which entry was clicked, e.g., settings."
+* Which entry was clicked, e.g., settings.
+* Which entry was clicked, e.g., settings, turn_off."
   }
 
   dimension: extras__string__judge_model {
@@ -8845,14 +8855,13 @@ view: events_stream {
     group_label: "Extras: String"
     group_item_label: "Outcome"
     description: "Depending on the type of event:
+* How the run ended. One of: success (journeys were saved), no_memories (no memory was left to process, either because none was eligible or because none still had a linked browsing history page, so no model request was made), no_candidates (generation returned no journeys), or error.
 * success or error
 * success or prefetch or error
 * \"ready\", \"unavailable\", or \"error\".
 * Whether the user kept the value. One of: kept, edited, or cleared.
-* How the run ended. One of: success (journeys were saved), no_memories (no memory was left to process, either because none was eligible or because none still had a linked browsing history page, so no model request was made), no_candidates (generation returned no journeys), or error.
-* How the flow ended. One of: completed (the user signed in), abandoned (the user closed the sign-in tab or window without finishing), blocked (an account cannot be connected, so the sign-in page was never shown), or error (the flow threw)
-* How the run ended: success, error, aborted or limited. aborted: the caller aborted the run. limited: a service refused it with HTTP 429.
-* \"deleted\" if the user confirmed deleting, recorded when the deletion starts; \"cancelled\" if the user backed out with Cancel, the dialog's close button or Escape; \"dis..."
+* How the run ended: success (memories were saved), no_sessions (no session was left to process, either because there was no usable activity or because all of it was filtered, so no model request was made), no_candidates (generation returned no memories), all_filtered (the filter dropped every candidate), or error. A failure to read browsing history is recorded as error even though the run continues with chats.
+* How the flow ended. One of: completed (the user signed in), abandoned (the user closed the sign-in tab or window without finishing..."
   }
 
   dimension: extras__string__output_hash {
