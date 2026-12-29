@@ -711,24 +711,6 @@ view: events_stream {
     description: "Indicates if the signature was saved."
   }
 
-  dimension: extras__boolean__has_click_rule {
-    sql: ${TABLE}.extras.boolean.has_click_rule ;;
-    type: yesno
-    suggest_persist_for: "24 hours"
-    group_label: "Extras: Boolean"
-    group_item_label: "Has Click Rule"
-    description: "There is a matching click rule for the reloading domain."
-  }
-
-  dimension: extras__boolean__has_cookie_rule {
-    sql: ${TABLE}.extras.boolean.has_cookie_rule ;;
-    type: yesno
-    suggest_persist_for: "24 hours"
-    group_label: "Extras: Boolean"
-    group_item_label: "Has Cookie Rule"
-    description: "There is a matching cookie rule for the reloading domain."
-  }
-
   dimension: extras__boolean__has_cvv {
     sql: ${TABLE}.extras.boolean.has_cvv ;;
     type: yesno
@@ -1210,15 +1192,6 @@ view: events_stream {
     group_label: "Extras: Boolean"
     group_item_label: "No Connectivity"
     description: "Whether Firefox considers the device offline (OS link bit is down). Only true for dnsNotFound when RPMHasConnectivity() returns false."
-  }
-
-  dimension: extras__boolean__no_rule {
-    sql: ${TABLE}.extras.boolean.no_rule ;;
-    type: yesno
-    suggest_persist_for: "24 hours"
-    group_label: "Extras: Boolean"
-    group_item_label: "No Rule"
-    description: "There is no cookie banner rule for the reloading domain."
   }
 
   dimension: extras__boolean__opt_in {
