@@ -47,8 +47,8 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: Active Hours
-    name: Active Hours_mean
+  - title: Ad Clicks
+    name: Ad Clicks_mean
     note_state: expanded
     note_display: above
     note_text: Mean
@@ -63,7 +63,7 @@
       relevant_sponsored_shortcut_small_rollout_v2.branch
     ]
     filters:
-      relevant_sponsored_shortcut_small_rollout_v2.metric: 'active_hours'
+      relevant_sponsored_shortcut_small_rollout_v2.metric: 'ad_clicks'
       relevant_sponsored_shortcut_small_rollout_v2.statistic: mean
     row: 0
     col: 12
@@ -115,6 +115,40 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
+  - title: Active Hours
+    name: Active Hours_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: relevant_sponsored_shortcut_small_rollout_v2
+    type: looker_line
+    fields: [
+      relevant_sponsored_shortcut_small_rollout_v2.submission_date,
+      relevant_sponsored_shortcut_small_rollout_v2.branch,
+      relevant_sponsored_shortcut_small_rollout_v2.point
+    ]
+    pivots: [
+      relevant_sponsored_shortcut_small_rollout_v2.branch
+    ]
+    filters:
+      relevant_sponsored_shortcut_small_rollout_v2.metric: 'active_hours'
+      relevant_sponsored_shortcut_small_rollout_v2.statistic: mean
+    row: 10
+    col: 12
+    width: 12
+    height: 8
+    field_x: relevant_sponsored_shortcut_small_rollout_v2.submission_date
+    field_y: relevant_sponsored_shortcut_small_rollout_v2.point
+    log_scale: false
+    ci_lower: relevant_sponsored_shortcut_small_rollout_v2.lower
+    ci_upper: relevant_sponsored_shortcut_small_rollout_v2.upper
+    show_grid: true
+    listen:
+      Date: relevant_sponsored_shortcut_small_rollout_v2.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
   - title: Qualified Cumulative Days Of Use
     name: Qualified Cumulative Days Of Use_mean
     note_state: expanded
@@ -133,7 +167,41 @@
     filters:
       relevant_sponsored_shortcut_small_rollout_v2.metric: 'qualified_cumulative_days_of_use'
       relevant_sponsored_shortcut_small_rollout_v2.statistic: mean
-    row: 10
+    row: 20
+    col: 0
+    width: 12
+    height: 8
+    field_x: relevant_sponsored_shortcut_small_rollout_v2.submission_date
+    field_y: relevant_sponsored_shortcut_small_rollout_v2.point
+    log_scale: false
+    ci_lower: relevant_sponsored_shortcut_small_rollout_v2.lower
+    ci_upper: relevant_sponsored_shortcut_small_rollout_v2.upper
+    show_grid: true
+    listen:
+      Date: relevant_sponsored_shortcut_small_rollout_v2.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Days Of Use
+    name: Days Of Use_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: relevant_sponsored_shortcut_small_rollout_v2
+    type: looker_line
+    fields: [
+      relevant_sponsored_shortcut_small_rollout_v2.submission_date,
+      relevant_sponsored_shortcut_small_rollout_v2.branch,
+      relevant_sponsored_shortcut_small_rollout_v2.point
+    ]
+    pivots: [
+      relevant_sponsored_shortcut_small_rollout_v2.branch
+    ]
+    filters:
+      relevant_sponsored_shortcut_small_rollout_v2.metric: 'days_of_use'
+      relevant_sponsored_shortcut_small_rollout_v2.statistic: mean
+    row: 20
     col: 12
     width: 12
     height: 8
@@ -167,7 +235,7 @@
     filters:
       relevant_sponsored_shortcut_small_rollout_v2.metric: 'retained'
       relevant_sponsored_shortcut_small_rollout_v2.statistic: mean
-    row: 20
+    row: 30
     col: 0
     width: 12
     height: 8
@@ -200,74 +268,6 @@
     ]
     filters:
       relevant_sponsored_shortcut_small_rollout_v2.metric: 'search_count'
-      relevant_sponsored_shortcut_small_rollout_v2.statistic: mean
-    row: 20
-    col: 12
-    width: 12
-    height: 8
-    field_x: relevant_sponsored_shortcut_small_rollout_v2.submission_date
-    field_y: relevant_sponsored_shortcut_small_rollout_v2.point
-    log_scale: false
-    ci_lower: relevant_sponsored_shortcut_small_rollout_v2.lower
-    ci_upper: relevant_sponsored_shortcut_small_rollout_v2.upper
-    show_grid: true
-    listen:
-      Date: relevant_sponsored_shortcut_small_rollout_v2.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Ad Clicks
-    name: Ad Clicks_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: relevant_sponsored_shortcut_small_rollout_v2
-    type: looker_line
-    fields: [
-      relevant_sponsored_shortcut_small_rollout_v2.submission_date,
-      relevant_sponsored_shortcut_small_rollout_v2.branch,
-      relevant_sponsored_shortcut_small_rollout_v2.point
-    ]
-    pivots: [
-      relevant_sponsored_shortcut_small_rollout_v2.branch
-    ]
-    filters:
-      relevant_sponsored_shortcut_small_rollout_v2.metric: 'ad_clicks'
-      relevant_sponsored_shortcut_small_rollout_v2.statistic: mean
-    row: 30
-    col: 0
-    width: 12
-    height: 8
-    field_x: relevant_sponsored_shortcut_small_rollout_v2.submission_date
-    field_y: relevant_sponsored_shortcut_small_rollout_v2.point
-    log_scale: false
-    ci_lower: relevant_sponsored_shortcut_small_rollout_v2.lower
-    ci_upper: relevant_sponsored_shortcut_small_rollout_v2.upper
-    show_grid: true
-    listen:
-      Date: relevant_sponsored_shortcut_small_rollout_v2.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Days Of Use
-    name: Days Of Use_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: relevant_sponsored_shortcut_small_rollout_v2
-    type: looker_line
-    fields: [
-      relevant_sponsored_shortcut_small_rollout_v2.submission_date,
-      relevant_sponsored_shortcut_small_rollout_v2.branch,
-      relevant_sponsored_shortcut_small_rollout_v2.point
-    ]
-    pivots: [
-      relevant_sponsored_shortcut_small_rollout_v2.branch
-    ]
-    filters:
-      relevant_sponsored_shortcut_small_rollout_v2.metric: 'days_of_use'
       relevant_sponsored_shortcut_small_rollout_v2.statistic: mean
     row: 30
     col: 12

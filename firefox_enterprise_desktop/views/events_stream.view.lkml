@@ -6946,8 +6946,8 @@ view: events_stream {
     group_label: "Extras: String"
     group_item_label: "Error Message"
     description: "Depending on the type of event:
-* The error message or exception string from the failure.
 * A normalized, PII-stripped message: the first reason a record was rejected, or the error text where the migration threw. One example to read rather than a set to aggregate -- rejected records in one batch nearly always share a cause. Absent when the counts say it all.
+* The error message or exception string from the failure.
 * What the failure is attributed to, from a closed set of reasons shared with the chat: connectionFailure, fxaTokenUnavailable, modelConfigUnavailable, offline, promptLoadFailure or remoteSettingsUnavailable. Anything else, including a bug of our own, is genericError. Never a free form message, and absent on success.
 * The fatal error that aborted the run, or empty if the run completed.
 * What the failure is attributed to, from a closed set of reasons shared with the chat: connectionFailure, fxaTokenUnavailable, modelConfigUnavailable, offline, promptLoadFailure or remoteSettingsUnavailable. Anything else, including a bug of our own, is genericError. N..."
@@ -7883,15 +7883,6 @@ view: events_stream {
     description: "Why about:sessionrestore was shown rather than restoring, set when action is \"interstitial\". One of \"old_session\", \"many_crashes\", \"many_crashes_old_session\" or \"safe_mode\"."
   }
 
-  dimension: extras__string__issue {
-    sql: ${TABLE}.extras.string.issue ;;
-    type: string
-    suggest_persist_for: "24 hours"
-    group_label: "Extras: String"
-    group_item_label: "Issue"
-    description: "Which kind of incompatible format (dotOrigin, nonAsciiOrigin, nonAsciiFormAction, usernameLineBreak)."
-  }
-
   dimension: extras__string__issue_date {
     sql: ${TABLE}.extras.string.issue_date ;;
     type: string
@@ -8741,7 +8732,6 @@ view: events_stream {
 * The type of operation that failed (e.g. \"add\", \"modify\", \"remove\", \"remove-all\", \"migration\", etc.).
 * \"search\", \"list\", \"count\" or \"record_password_use\".
 * \"add\": a new card was being saved. \"update\": a stored card was being changed. \"clear\": a stored card's security code was being removed. \"read\": one or all stored cards were being read.
-* The operation being performed when the incompatible format was found (e.g. addLogin, modifyLogin, removeLogin).
 * The store operation that failed: \"list\", \"search\", \"add\", \"modify\", \"record_password_use\", \"breach_dismissals\" or \"vulnerable_passwords\"."
   }
 
@@ -9779,8 +9769,8 @@ view: events_stream {
     group_label: "Extras: String"
     group_item_label: "Run ID"
     description: "Depending on the type of event:
-* Unique identifier for the login change event
 * A fresh id per run, so that the migrate_record_divergence events a run emitted join to it unambiguously.
+* Unique identifier for the login change event
 * Unique identifier for the migration run.
 * Unique identifier for the restore run.
 * The migrate_to_rust run this record was copied by.

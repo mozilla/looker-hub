@@ -47,8 +47,8 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
-  - title: Active Hours
-    name: Active Hours_mean
+  - title: Ad Clicks
+    name: Ad Clicks_mean
     note_state: expanded
     note_display: above
     note_text: Mean
@@ -63,7 +63,7 @@
       sections_in_canada_147_149_legacy.branch
     ]
     filters:
-      sections_in_canada_147_149_legacy.metric: 'active_hours'
+      sections_in_canada_147_149_legacy.metric: 'ad_clicks'
       sections_in_canada_147_149_legacy.statistic: mean
     row: 0
     col: 12
@@ -115,6 +115,40 @@
     enabled: "#3FE1B0"
     disabled: "#0060E0"
     defaults_version: 0
+  - title: Active Hours
+    name: Active Hours_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: sections_in_canada_147_149_legacy
+    type: looker_line
+    fields: [
+      sections_in_canada_147_149_legacy.submission_date,
+      sections_in_canada_147_149_legacy.branch,
+      sections_in_canada_147_149_legacy.point
+    ]
+    pivots: [
+      sections_in_canada_147_149_legacy.branch
+    ]
+    filters:
+      sections_in_canada_147_149_legacy.metric: 'active_hours'
+      sections_in_canada_147_149_legacy.statistic: mean
+    row: 10
+    col: 12
+    width: 12
+    height: 8
+    field_x: sections_in_canada_147_149_legacy.submission_date
+    field_y: sections_in_canada_147_149_legacy.point
+    log_scale: false
+    ci_lower: sections_in_canada_147_149_legacy.lower
+    ci_upper: sections_in_canada_147_149_legacy.upper
+    show_grid: true
+    listen:
+      Date: sections_in_canada_147_149_legacy.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
   - title: Qualified Cumulative Days Of Use
     name: Qualified Cumulative Days Of Use_mean
     note_state: expanded
@@ -133,7 +167,41 @@
     filters:
       sections_in_canada_147_149_legacy.metric: 'qualified_cumulative_days_of_use'
       sections_in_canada_147_149_legacy.statistic: mean
-    row: 10
+    row: 20
+    col: 0
+    width: 12
+    height: 8
+    field_x: sections_in_canada_147_149_legacy.submission_date
+    field_y: sections_in_canada_147_149_legacy.point
+    log_scale: false
+    ci_lower: sections_in_canada_147_149_legacy.lower
+    ci_upper: sections_in_canada_147_149_legacy.upper
+    show_grid: true
+    listen:
+      Date: sections_in_canada_147_149_legacy.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Days Of Use
+    name: Days Of Use_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: sections_in_canada_147_149_legacy
+    type: looker_line
+    fields: [
+      sections_in_canada_147_149_legacy.submission_date,
+      sections_in_canada_147_149_legacy.branch,
+      sections_in_canada_147_149_legacy.point
+    ]
+    pivots: [
+      sections_in_canada_147_149_legacy.branch
+    ]
+    filters:
+      sections_in_canada_147_149_legacy.metric: 'days_of_use'
+      sections_in_canada_147_149_legacy.statistic: mean
+    row: 20
     col: 12
     width: 12
     height: 8
@@ -167,7 +235,7 @@
     filters:
       sections_in_canada_147_149_legacy.metric: 'retained'
       sections_in_canada_147_149_legacy.statistic: mean
-    row: 20
+    row: 30
     col: 0
     width: 12
     height: 8
@@ -200,74 +268,6 @@
     ]
     filters:
       sections_in_canada_147_149_legacy.metric: 'search_count'
-      sections_in_canada_147_149_legacy.statistic: mean
-    row: 20
-    col: 12
-    width: 12
-    height: 8
-    field_x: sections_in_canada_147_149_legacy.submission_date
-    field_y: sections_in_canada_147_149_legacy.point
-    log_scale: false
-    ci_lower: sections_in_canada_147_149_legacy.lower
-    ci_upper: sections_in_canada_147_149_legacy.upper
-    show_grid: true
-    listen:
-      Date: sections_in_canada_147_149_legacy.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Ad Clicks
-    name: Ad Clicks_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: sections_in_canada_147_149_legacy
-    type: looker_line
-    fields: [
-      sections_in_canada_147_149_legacy.submission_date,
-      sections_in_canada_147_149_legacy.branch,
-      sections_in_canada_147_149_legacy.point
-    ]
-    pivots: [
-      sections_in_canada_147_149_legacy.branch
-    ]
-    filters:
-      sections_in_canada_147_149_legacy.metric: 'ad_clicks'
-      sections_in_canada_147_149_legacy.statistic: mean
-    row: 30
-    col: 0
-    width: 12
-    height: 8
-    field_x: sections_in_canada_147_149_legacy.submission_date
-    field_y: sections_in_canada_147_149_legacy.point
-    log_scale: false
-    ci_lower: sections_in_canada_147_149_legacy.lower
-    ci_upper: sections_in_canada_147_149_legacy.upper
-    show_grid: true
-    listen:
-      Date: sections_in_canada_147_149_legacy.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Days Of Use
-    name: Days Of Use_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: sections_in_canada_147_149_legacy
-    type: looker_line
-    fields: [
-      sections_in_canada_147_149_legacy.submission_date,
-      sections_in_canada_147_149_legacy.branch,
-      sections_in_canada_147_149_legacy.point
-    ]
-    pivots: [
-      sections_in_canada_147_149_legacy.branch
-    ]
-    filters:
-      sections_in_canada_147_149_legacy.metric: 'days_of_use'
       sections_in_canada_147_149_legacy.statistic: mean
     row: 30
     col: 12

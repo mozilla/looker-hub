@@ -10,142 +10,6 @@
   preferred_viewer: dashboards-next
 
   elements:
-  - title: Active Hours
-    name: Active Hours_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: fenix_nightly_pilot_event_flows
-    type: looker_line
-    fields: [
-      fenix_nightly_pilot_event_flows.submission_date,
-      fenix_nightly_pilot_event_flows.branch,
-      fenix_nightly_pilot_event_flows.point
-    ]
-    pivots: [
-      fenix_nightly_pilot_event_flows.branch
-    ]
-    filters:
-      fenix_nightly_pilot_event_flows.metric: 'active_hours'
-      fenix_nightly_pilot_event_flows.statistic: mean
-    row: 0
-    col: 0
-    width: 12
-    height: 8
-    field_x: fenix_nightly_pilot_event_flows.submission_date
-    field_y: fenix_nightly_pilot_event_flows.point
-    log_scale: false
-    ci_lower: fenix_nightly_pilot_event_flows.lower
-    ci_upper: fenix_nightly_pilot_event_flows.upper
-    show_grid: true
-    listen:
-      Date: fenix_nightly_pilot_event_flows.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: URI Count
-    name: URI Count_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: fenix_nightly_pilot_event_flows
-    type: looker_line
-    fields: [
-      fenix_nightly_pilot_event_flows.submission_date,
-      fenix_nightly_pilot_event_flows.branch,
-      fenix_nightly_pilot_event_flows.point
-    ]
-    pivots: [
-      fenix_nightly_pilot_event_flows.branch
-    ]
-    filters:
-      fenix_nightly_pilot_event_flows.metric: 'uri_count'
-      fenix_nightly_pilot_event_flows.statistic: mean
-    row: 0
-    col: 12
-    width: 12
-    height: 8
-    field_x: fenix_nightly_pilot_event_flows.submission_date
-    field_y: fenix_nightly_pilot_event_flows.point
-    log_scale: false
-    ci_lower: fenix_nightly_pilot_event_flows.lower
-    ci_upper: fenix_nightly_pilot_event_flows.upper
-    show_grid: true
-    listen:
-      Date: fenix_nightly_pilot_event_flows.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Retained
-    name: Retained_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: fenix_nightly_pilot_event_flows
-    type: looker_line
-    fields: [
-      fenix_nightly_pilot_event_flows.submission_date,
-      fenix_nightly_pilot_event_flows.branch,
-      fenix_nightly_pilot_event_flows.point
-    ]
-    pivots: [
-      fenix_nightly_pilot_event_flows.branch
-    ]
-    filters:
-      fenix_nightly_pilot_event_flows.metric: 'retained'
-      fenix_nightly_pilot_event_flows.statistic: mean
-    row: 10
-    col: 0
-    width: 12
-    height: 8
-    field_x: fenix_nightly_pilot_event_flows.submission_date
-    field_y: fenix_nightly_pilot_event_flows.point
-    log_scale: false
-    ci_lower: fenix_nightly_pilot_event_flows.lower
-    ci_upper: fenix_nightly_pilot_event_flows.upper
-    show_grid: true
-    listen:
-      Date: fenix_nightly_pilot_event_flows.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Search Count
-    name: Search Count_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: fenix_nightly_pilot_event_flows
-    type: looker_line
-    fields: [
-      fenix_nightly_pilot_event_flows.submission_date,
-      fenix_nightly_pilot_event_flows.branch,
-      fenix_nightly_pilot_event_flows.point
-    ]
-    pivots: [
-      fenix_nightly_pilot_event_flows.branch
-    ]
-    filters:
-      fenix_nightly_pilot_event_flows.metric: 'search_count'
-      fenix_nightly_pilot_event_flows.statistic: mean
-    row: 10
-    col: 12
-    width: 12
-    height: 8
-    field_x: fenix_nightly_pilot_event_flows.submission_date
-    field_y: fenix_nightly_pilot_event_flows.point
-    log_scale: false
-    ci_lower: fenix_nightly_pilot_event_flows.lower
-    ci_upper: fenix_nightly_pilot_event_flows.upper
-    show_grid: true
-    listen:
-      Date: fenix_nightly_pilot_event_flows.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
   - title: Tagged Sap Searches
     name: Tagged Sap Searches_mean
     note_state: expanded
@@ -164,7 +28,7 @@
     filters:
       fenix_nightly_pilot_event_flows.metric: 'tagged_sap_searches'
       fenix_nightly_pilot_event_flows.statistic: mean
-    row: 20
+    row: 0
     col: 0
     width: 12
     height: 8
@@ -198,7 +62,75 @@
     filters:
       fenix_nightly_pilot_event_flows.metric: 'ad_clicks'
       fenix_nightly_pilot_event_flows.statistic: mean
-    row: 20
+    row: 0
+    col: 12
+    width: 12
+    height: 8
+    field_x: fenix_nightly_pilot_event_flows.submission_date
+    field_y: fenix_nightly_pilot_event_flows.point
+    log_scale: false
+    ci_lower: fenix_nightly_pilot_event_flows.lower
+    ci_upper: fenix_nightly_pilot_event_flows.upper
+    show_grid: true
+    listen:
+      Date: fenix_nightly_pilot_event_flows.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Active Hours
+    name: Active Hours_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: fenix_nightly_pilot_event_flows
+    type: looker_line
+    fields: [
+      fenix_nightly_pilot_event_flows.submission_date,
+      fenix_nightly_pilot_event_flows.branch,
+      fenix_nightly_pilot_event_flows.point
+    ]
+    pivots: [
+      fenix_nightly_pilot_event_flows.branch
+    ]
+    filters:
+      fenix_nightly_pilot_event_flows.metric: 'active_hours'
+      fenix_nightly_pilot_event_flows.statistic: mean
+    row: 10
+    col: 0
+    width: 12
+    height: 8
+    field_x: fenix_nightly_pilot_event_flows.submission_date
+    field_y: fenix_nightly_pilot_event_flows.point
+    log_scale: false
+    ci_lower: fenix_nightly_pilot_event_flows.lower
+    ci_upper: fenix_nightly_pilot_event_flows.upper
+    show_grid: true
+    listen:
+      Date: fenix_nightly_pilot_event_flows.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: URI Count
+    name: URI Count_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: fenix_nightly_pilot_event_flows
+    type: looker_line
+    fields: [
+      fenix_nightly_pilot_event_flows.submission_date,
+      fenix_nightly_pilot_event_flows.branch,
+      fenix_nightly_pilot_event_flows.point
+    ]
+    pivots: [
+      fenix_nightly_pilot_event_flows.branch
+    ]
+    filters:
+      fenix_nightly_pilot_event_flows.metric: 'uri_count'
+      fenix_nightly_pilot_event_flows.statistic: mean
+    row: 10
     col: 12
     width: 12
     height: 8
@@ -231,6 +163,74 @@
     ]
     filters:
       fenix_nightly_pilot_event_flows.metric: 'days_of_use'
+      fenix_nightly_pilot_event_flows.statistic: mean
+    row: 20
+    col: 0
+    width: 12
+    height: 8
+    field_x: fenix_nightly_pilot_event_flows.submission_date
+    field_y: fenix_nightly_pilot_event_flows.point
+    log_scale: false
+    ci_lower: fenix_nightly_pilot_event_flows.lower
+    ci_upper: fenix_nightly_pilot_event_flows.upper
+    show_grid: true
+    listen:
+      Date: fenix_nightly_pilot_event_flows.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Retained
+    name: Retained_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: fenix_nightly_pilot_event_flows
+    type: looker_line
+    fields: [
+      fenix_nightly_pilot_event_flows.submission_date,
+      fenix_nightly_pilot_event_flows.branch,
+      fenix_nightly_pilot_event_flows.point
+    ]
+    pivots: [
+      fenix_nightly_pilot_event_flows.branch
+    ]
+    filters:
+      fenix_nightly_pilot_event_flows.metric: 'retained'
+      fenix_nightly_pilot_event_flows.statistic: mean
+    row: 20
+    col: 12
+    width: 12
+    height: 8
+    field_x: fenix_nightly_pilot_event_flows.submission_date
+    field_y: fenix_nightly_pilot_event_flows.point
+    log_scale: false
+    ci_lower: fenix_nightly_pilot_event_flows.lower
+    ci_upper: fenix_nightly_pilot_event_flows.upper
+    show_grid: true
+    listen:
+      Date: fenix_nightly_pilot_event_flows.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Search Count
+    name: Search Count_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: fenix_nightly_pilot_event_flows
+    type: looker_line
+    fields: [
+      fenix_nightly_pilot_event_flows.submission_date,
+      fenix_nightly_pilot_event_flows.branch,
+      fenix_nightly_pilot_event_flows.point
+    ]
+    pivots: [
+      fenix_nightly_pilot_event_flows.branch
+    ]
+    filters:
+      fenix_nightly_pilot_event_flows.metric: 'search_count'
       fenix_nightly_pilot_event_flows.statistic: mean
     row: 30
     col: 0
