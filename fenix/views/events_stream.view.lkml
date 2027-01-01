@@ -865,8 +865,8 @@ view: events_stream {
     group_item_label: "Hidden"
     description: "Depending on the type of event:
 * True when the move was among the hidden items, false when among the shown items.
-* Whether the section was moved to the sections marked as hidden in the menu, or marked as showing in it.
 * Whether the section was moved among the sections marked as hidden in the menu (true) or among the ones marked as showing in it (false).
+* Whether the section was moved to the sections marked as hidden in the menu, or marked as showing in it.
 * The document is hidden."
   }
 
@@ -2543,10 +2543,8 @@ view: events_stream {
 * The flat 1-based position of the item after the move: in the shown items list (where More counts as an entry followed by its shown sub-items) when `hidden` is false, in the top-level hidden items list when `hidden` is true and the item is directly in the section, or among the items inside the hidden More that the app can show when `hidden` is true and the item is inside a hidden More.
 * The flat 1-based position of the item among the shown items after being shown again (where More counts as an entry followed by its shown sub-items).
 * The tile placement (1-based)
-* The position of the clicked recent site suggestion.
-* The position of the clicked top site suggestion.
-* The position of the clicked trending search suggestion.
-* The position of the sect..."
+* The position of the section after it was moved, among the sections marked as hidden in the menu. Counted from top to bottom, starting at 1, inclusive.
+* The position of the section after ..."
   }
 
   dimension: extras__quantity__primary_password_deferrals {
@@ -4327,7 +4325,9 @@ view: events_stream {
     group_item_label: "Entry Point"
     description: "Depending on the type of event:
 * Where the add flow was started from. Options are: \"homepage\", \"shortcuts_library\", or \"page_menu\".
-* Where the add shortcut bottom sheet was opened from. Options are: \"homepage\" or \"shortcuts_library\"."
+* Where the add flow was started from. Options are: \"homepage\" or \"page_menu\".
+* Where the add shortcut bottom sheet was opened from. Options are: \"homepage\" or \"shortcuts_library\".
+* Where the add shortcut bottom sheet was opened from. Always \"homepage\"."
   }
 
   dimension: extras__string__entrypoint {
@@ -4846,12 +4846,12 @@ view: events_stream {
     group_label: "Extras: String"
     group_item_label: "From Container"
     description: "Depending on the type of event:
+* Where the item was before being hidden: the section id (`tools`, `accounts_and_settings`, `tabs_controls`, `page_controls` or `library`) when directly in the section, or the id of the item it was inside of (`more`).
+* Where the item was before the move: the section id (`tools`, `accounts_and_settings`, `tabs_controls`, `page_controls` or `library`) when directly in the section (shown or hidden), or the id of the item it was inside of (`more`).
+* Where the item was before being shown again: the section id (`tools`, `accounts_and_settings`, `tabs_controls`, `page_controls` or `library`) when at the hidden top level, or the id of the hidden item it was inside of (`more`).
 * Where the item was before being hidden: the section id (`tools`) when directly in the section, or the id of the item it was inside of (`more`).
 * Where the item was before the move: the section id (`tools`) when directly in the section (shown or hidden), or the id of the item it was inside of (`more`).
-* Where the item was before being shown again: the section id (`tools`) when at the hidden top level, or the id of the hidden item it was inside of (`more`).
-* Where the item was before being hidden: the section id (`tools` or `tabs_controls`) when directly in the section, or the id of the item it was inside of (`more`).
-* Where the item was before being hidden: the section id (`tools`, `accounts_and_settings` or `tabs_controls`) when directly in the section, or the id of the item it was inside of (`more`).
-* Where the item was before the move: the section id (`tools` or `tabs_controls`) when directly in the section (shown or hidden), or the id of the item it was inside of (..."
+* W..."
   }
 
   dimension: extras__string__from_language {
@@ -5281,8 +5281,9 @@ view: events_stream {
     group_item_label: "Item"
     description: "Depending on the type of event:
 * A string containing the name of the shortcut the user selected. These items include: new_tab, share, bookmark, translate, homepage, back, summarize, none.
-* A string containing the name of the button the user tapped. These items include: navigate_back, navigate_back_long_press, navigate_forward, navigate_forward_long_press, add_new_tab, add_new_tab_long_press, add_new_private_tab, tab_counter, tab_counter_long_press, menu, share, clear, refresh, stop, add_bookmark, edit_bookmark, security_indicator, qr_code, home, reader_mode, microphone, open_in_fenix, close, site_custom, search_engine_selector, search_engine_selected, translate, summarize.
-* A string containing the name of the button the user tapped. These items include: navigate_back, navigate_back_long_press, navigate_forward, navigate_forward_long_press, add_new_tab, add_new_private_tab, tab_counter, tab_counter_long_press, menu, share, clear, refresh, stop, add_bookmark, edit_bookmark, security_indicator, qr_code, ho..."
+* The name of the hidden item. One of: bookmark, find_in_page, desktop_site, extensions, more, translate, summarize_page, move_to_normal_tabs, report_broken_site, shortcut, add_to_home_screen, tab_group, open_in_app, save_as_pdf, print, new_tab, new_private_tab, mozilla_account, settings, back, forward, share, refresh, history, bookmarks, downloads, passwords, home.
+* The name of the moved item. One of: bookmark, find_in_page, desktop_site, extensions, more, translate, summarize_page, move_to_normal_tabs, report_broken_site, shortcut, add_to_home_screen, tab_group, open_in_app, save_as_pdf, print, new_tab, new_private_tab, mozilla_account, settings, back, forward, share, refresh, history, bookmarks, downloads, passwords, home.
+* The name of the unhidden item. One of: bookmark, find_in_page, desktop_site, extensions, more..."
   }
 
   dimension: extras__string__item_preference_key {
@@ -6524,8 +6525,7 @@ view: events_stream {
 * A code describing the reason the unenroll failed.
 * The reason why process has exited. See ApplicationExitInfo for the reason values.
 * Why the move was refused. One of: `inside_item`, when an item that has to stay directly in the section (today only Extensions) was dropped inside another item (today only More); or `last_shown_item`, when the last item shown in the menu was dragged over the hidden items, which is when the message appears (at most once per drag, also when the user then drags it back and drops it where it was), or was hidden with an accessibility action.
-* caught-exception, uncaught-exception, pausing, debugger-statement or breakpoint.
-* A ..."
+* Why the move was refused. One of: `inside_item`, when an item that has to stay direct..."
   }
 
   dimension: extras__string__record_type {
@@ -6785,10 +6785,12 @@ view: events_stream {
     group_label: "Extras: String"
     group_item_label: "Section"
     description: "Depending on the type of event:
+* The id of the section whose items are edited. One of: tools, accounts_and_settings, tabs_controls, page_controls, library.
 * The id of the section whose items are edited. One of: tools.
 * The id of the section whose items are edited. One of: tools, tabs_controls.
 * The id of the section whose items are edited. One of: tools, accounts_and_settings, tabs_controls.
-* The name of the moved section. One of: page_controls, reader_view, vpn, tools, library, accounts_and_settings, tabs_controls, quit."
+* The name of the moved section. One of: page_controls, reader_view, vpn, tools, library, accounts_and_settings, tabs_controls, quit.
+* The name of the section the bottom sheet was shown for. One of: page_controls, reader_view, vpn, tools, library, accounts_and_settings, tabs_controls, quit."
   }
 
   dimension: extras__string__selected_total {
@@ -7516,12 +7518,12 @@ view: events_stream {
     group_label: "Extras: String"
     group_item_label: "To Container"
     description: "Depending on the type of event:
+* Where the item is after being hidden: the section id (`tools`, `accounts_and_settings`, `tabs_controls`, `page_controls` or `library`) when at the hidden top level, or the id of the hidden item it was moved into (`more`).
+* Where the item is after the move: the section id (`tools`, `accounts_and_settings`, `tabs_controls`, `page_controls` or `library`) when directly in the section (shown or hidden), or the id of the item it is inside of (`more`).
+* Where the item is after being shown again: the section id (`tools`, `accounts_and_settings`, `tabs_controls`, `page_controls` or `library`) when directly in the section, or the id of the item it was moved into (`more`).
 * Where the item is after being hidden: the section id (`tools`) when at the hidden top level, or the id of the hidden item it was moved into (`more`).
 * Where the item is after the move: the section id (`tools`) when directly in the section (shown or hidden), or the id of the item it is inside of (`more`).
-* Where the item is after being shown again: the section id (`tools`) when directly in the section, or the id of the item it was moved into (`more`).
-* Where the item is after being hidden: the section id (`tools` or `tabs_controls`) when at the hidden top level, or the id of the hidden item it was moved into (`more`).
-* Where the item is after being hidden: the section id (`tools`, `accounts_and_settings` or `tabs_controls`) when at the hidden top level, or the id of the hidden item it was moved into (`more`).
-* Where the item is after the move: the section id (`tools` or `tabs_controls`) when directly in the section (shown or hidden), or the id of the item it is inside ..."
+* Whe..."
   }
 
   dimension: extras__string__to_language {
@@ -7608,9 +7610,9 @@ view: events_stream {
     group_item_label: "Type"
     description: "Depending on the type of event:
 * The type of top site. Options are: \"FRECENCY\", \"DEFAULT\", \"PINNED\", or \"PROVIDED\"
+* The type of top site. Options are: \"FRECENT\", \"DEFAULT\", \"DEFAULT_PINNED\", \"PINNED\", or \"PROVIDED\"
 * A string containing the name of the tab view the user tapped. These items include: list or grid.
 * The interaction used to close the tab: `tap` for the close button, `swipe` for the swipe-to-dismiss gesture, or `unknown` when the closure was confirmed through a dialog and the original interaction is no longer known.
-* The type of top site. Options are: \"FRECENT\", \"DEFAULT\", \"DEFAULT_PINNED\", \"PINNED\", or \"PROVIDED\"
 * type, draw, text."
   }
 
@@ -7771,6 +7773,7 @@ view: events_stream {
     group_item_label: "View"
     description: "Depending on the type of event:
 * Where the menu item was triggered from. Possible values: onboarding, matches
+* Where the menu item was triggered from. Possible values: offboarding, matches
 * State of the bottom sheet. Possible values are: `half` or `full`."
   }
 

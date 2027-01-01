@@ -342,6 +342,15 @@ view: events_stream {
     description: "True if this translation was triggered automatically due to configured always-translate-language settings. False if this translation was triggered manually."
   }
 
+  dimension: extras__boolean__automatic {
+    sql: ${TABLE}.extras.boolean.automatic ;;
+    type: yesno
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Boolean"
+    group_item_label: "Automatic"
+    description: "Whether it asked on its own rather than for a click"
+  }
+
   dimension: extras__boolean__baseline {
     sql: ${TABLE}.extras.boolean.baseline ;;
     type: yesno
@@ -388,7 +397,9 @@ view: events_stream {
     suggest_persist_for: "24 hours"
     group_label: "Extras: Boolean"
     group_item_label: "Cached"
-    description: "Reusing existing panel"
+    description: "Depending on the type of event:
+* Reusing existing panel
+* Whether the model's suggestions are ones asked for on an earlier view of the page, rather than a new request"
   }
 
   dimension: extras__boolean__callout {
@@ -438,6 +449,7 @@ view: events_stream {
 * Whether the Passwords box was checked.
 * Whether the checkbox was toggled on or off.
 * The checked state of the fingerprinting protection checkbox
+* Whether a checkbox or radio item is now checked, unset for other items
 * Whether locking private windows got enabled"
   }
 
@@ -671,6 +683,15 @@ view: events_stream {
     group_label: "Extras: Boolean"
     group_item_label: "Expand"
     description: "Link preview card is expanded"
+  }
+
+  dimension: extras__boolean__experimental {
+    sql: ${TABLE}.extras.boolean.experimental ;;
+    type: yesno
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Boolean"
+    group_item_label: "Experimental"
+    description: "Whether it includes the experimental items"
   }
 
   dimension: extras__boolean__experiments_empty {
@@ -1641,6 +1662,15 @@ view: events_stream {
     description: "True when this is the automatic reopen after a record removal prompt, false otherwise."
   }
 
+  dimension: extras__boolean__repeated {
+    sql: ${TABLE}.extras.boolean.repeated ;;
+    type: yesno
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Boolean"
+    group_item_label: "Repeated"
+    description: "For a chat, whether the sidebar's chat already had the question from this page, so it scrolled back to it instead of asking again"
+  }
+
   dimension: extras__boolean__reset_disabled {
     sql: ${TABLE}.extras.boolean.reset_disabled ;;
     type: yesno
@@ -1705,6 +1735,15 @@ view: events_stream {
     group_label: "Extras: Boolean"
     group_item_label: "Resuming After OS Restart"
     description: "Whether a session resume was armed for an OS-initiated restart, as it was found at startup"
+  }
+
+  dimension: extras__boolean__same_page {
+    sql: ${TABLE}.extras.boolean.same_page ;;
+    type: yesno
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Boolean"
+    group_item_label: "Same Page"
+    description: "Whether others were already recorded on this surface in the same view of the page, so buttons in both sets were seen once"
   }
 
   dimension: extras__boolean__sampled_in {
@@ -1921,11 +1960,11 @@ view: events_stream {
 * Whether the process finished without error.
 * Whether the monitor run completed successfully.
 * Whether or not the migration succeeded.
+* Whether the monitor was created.
 * Whether the API call for the chosen method returned without throwing. For user_choice this means the registry write completed; for open_with and settings it only means the launcher was invoked, not that the user picked Firefox.
 * Whether the API call for the chosen method returned without throwing. For user_choice this means the registry write completed; for open_with and settings it only means the launcher was invoked, not that the user picked Firefox. For launch_services this means macOS reported the default-application change succeeded (i.e. the user accepted any consent prompt).
 * Whether the API call for the chosen method returned without throwing. This only means the launcher was invoked, not that the user picked Firefox.
-* Whether or not the write suceeded.
-* Whether the monitor was created."
+* Whether or not the write suceeded."
   }
 
   dimension: extras__boolean__suggestion_shown {
@@ -2105,6 +2144,15 @@ view: events_stream {
     description: "Whether the user explicitly chose to save the tab group, or the group was automatically saved as a result of browser operations (e.g. the user closed a window that has open tab groups)."
   }
 
+  dimension: extras__boolean__visible {
+    sql: ${TABLE}.extras.boolean.visible ;;
+    type: yesno
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Boolean"
+    group_item_label: "Visible"
+    description: "Whether the bar now shows"
+  }
+
   dimension: extras__boolean__vulnerable {
     sql: ${TABLE}.extras.boolean.vulnerable ;;
     type: yesno
@@ -2219,6 +2267,15 @@ view: events_stream {
     group_label: "Extras: Quantity"
     group_item_label: "Age"
     description: "Age of the monitor in milliseconds since it was created."
+  }
+
+  dimension: extras__quantity__answered {
+    sql: ${TABLE}.extras.quantity.answered ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Quantity"
+    group_item_label: "Answered"
+    description: "How many suggestions the model's answer had, before leaving out ones the toolbar can't use. Absent when there was no answer it could read"
   }
 
   dimension: extras__quantity__attempt {
@@ -2351,7 +2408,9 @@ view: events_stream {
     suggest_persist_for: "24 hours"
     group_label: "Extras: Quantity"
     group_item_label: "Cached Input Tokens"
-    description: "How many of the input tokens a completions endpoint read from its prompt cache, when it reports it."
+    description: "Depending on the type of event:
+* How many of the input tokens a completions endpoint read from its prompt cache, when it reports it.
+* How many of the input tokens the service read from its prompt cache, when it says"
   }
 
   dimension: extras__quantity__cached_tokens {
@@ -2556,6 +2615,7 @@ view: events_stream {
     group_label: "Extras: Quantity"
     group_item_label: "Count"
     description: "Depending on the type of event:
+* How many buttons show, leaving out the one waiting for an answer
 * Number of groups affected by this action.
 * The number of visible security warning items in the card
 * Number of suggested groups offered.
@@ -2598,6 +2658,15 @@ view: events_stream {
     group_label: "Extras: Quantity"
     group_item_label: "Current"
     description: "Current width in pixels."
+  }
+
+  dimension: extras__quantity__cut_off {
+    sql: ${TABLE}.extras.quantity.cut_off ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Quantity"
+    group_item_label: "Cut Off"
+    description: "For the bar, how many buttons show only a part of their label because they don't all fit. Absent when they changed before it was measured"
   }
 
   dimension: extras__quantity__db_active_count {
@@ -2743,7 +2812,8 @@ view: events_stream {
 * Duration of the restore in milliseconds, measured with a monotonic clock.
 * How long the mini window was open, in milliseconds.
 * How long the panel was open, in milliseconds, measured from the moment it was shown.
-* Duration of the call as seen by the caller, measured in LoginManager around the delegation to the active backend."
+* Duration of the call as seen by the caller, measured in LoginManager around the delegation to the active backend.
+* How long reading the page and asking took, 0 when it didn't ask"
   }
 
   dimension: extras__quantity__edited {
@@ -2779,7 +2849,9 @@ view: events_stream {
     suggest_persist_for: "24 hours"
     group_label: "Extras: Quantity"
     group_item_label: "Error Code"
-    description: "Code of the XML Error (See `XML_Error` enum in expat.h for the list of errors where XML_ERROR_NONE is 0)."
+    description: "Depending on the type of event:
+* The model service's own number for the error, when it's one that the error extra has no name for
+* Code of the XML Error (See `XML_Error` enum in expat.h for the list of errors where XML_ERROR_NONE is 0)."
   }
 
   dimension: extras__quantity__error_stage {
@@ -3096,10 +3168,11 @@ view: events_stream {
     group_label: "Extras: Quantity"
     group_item_label: "HTTP Status"
     description: "Depending on the type of event:
-* HTTP status code from the failed request. Omitted when no response was received.
 * HTTP status from the inference back-end, or 0 if no response
+* HTTP status code from the failed request. Omitted when no response was received.
 * HTTP status from the search back-end, or 0 if no response arrived.
-* The HTTP status of the error response a service refused the run with, e.g. 401, 429, 500. Set only for a run that got one."
+* The HTTP status of the error response a service refused the run with, e.g. 401, 429, 500. Set only for a run that got one.
+* The HTTP status the service refused with, for an error result, like 400 or 500"
   }
 
   dimension: extras__quantity__identification_time {
@@ -3182,7 +3255,8 @@ view: events_stream {
     group_item_label: "Input Tokens"
     description: "Depending on the type of event:
 * Number of tokens in the input prompt
-* The number of tokens in the input, when the backend reports it."
+* The number of tokens in the input, when the backend reports it.
+* How many tokens the model was sent, when the service says"
   }
 
   dimension: extras__quantity__interest_top_1_hits {
@@ -3374,6 +3448,8 @@ view: events_stream {
 * Length of the article
 * Number of characters in the mention
 * Page content length.
+* For a model's suggestion, the number of characters in its label, which a chat, search, Smart Page or watch enters for the user
+* Number of characters read from the page, or 0 when it was not read
 * Number of characters for the search terms
 * number of characters of generated text."
   }
@@ -3393,7 +3469,9 @@ view: events_stream {
     suggest_persist_for: "24 hours"
     group_label: "Extras: Quantity"
     group_item_label: "Lineno"
-    description: "Line number in the source file the error originated from, or 0 if unknown"
+    description: "Depending on the type of event:
+* The line in that file, when there is one
+* Line number in the source file the error originated from, or 0 if unknown"
   }
 
   dimension: extras__quantity__linenumber {
@@ -4137,7 +4215,17 @@ view: events_stream {
     description: "Depending on the type of event:
 * The sum of backend completion tokens across chat model responses in the turn, including tool follow-up responses but excluding direct tool answer streams. Omitted if any chat model response lacks completion-token usage.
 * Number of tokens generated
-* The number of tokens generated, for text generation tasks."
+* The number of tokens generated, for text generation tasks.
+* How many tokens the model answered with, when the service says"
+  }
+
+  dimension: extras__quantity__pages_back {
+    sql: ${TABLE}.extras.quantity.pages_back ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Quantity"
+    group_item_label: "Pages Back"
+    description: "For back_to_results, how many pages back the search results were"
   }
 
   dimension: extras__quantity__pc_negotiation_count {
@@ -4471,6 +4559,24 @@ view: events_stream {
     description: "The screen Y coordinate that the window was created at"
   }
 
+  dimension: extras__quantity__scroll_percent {
+    sql: ${TABLE}.extras.quantity.scroll_percent ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Quantity"
+    group_item_label: "Scroll Percent"
+    description: "For a jump, where the page ended up, as a percentage of how far it can scroll. Absent like scroll_px"
+  }
+
+  dimension: extras__quantity__scroll_px {
+    sql: ${TABLE}.extras.quantity.scroll_px ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Quantity"
+    group_item_label: "Scroll Px"
+    description: "For a jump, how far the page scrolled in CSS pixels, either way. 0 when it didn't scroll within a second, like when the section or text wasn't found. Absent when it couldn't be measured, like when the user left the page before it scrolled or the page scrolls inside an element"
+  }
+
   dimension: extras__quantity__seconds_elapsed {
     sql: ${TABLE}.extras.quantity.seconds_elapsed ;;
     type: number
@@ -4597,6 +4703,15 @@ view: events_stream {
     group_label: "Extras: Quantity"
     group_item_label: "Sessions Skipped"
     description: "Number of those sessions dropped as too trivial to generate memories from. Absent when the run failed before grouping."
+  }
+
+  dimension: extras__quantity__shown_ms {
+    sql: ${TABLE}.extras.quantity.shown_ms ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Quantity"
+    group_item_label: "Shown Ms"
+    description: "How long since the buttons on this surface were last recorded as shown"
   }
 
   dimension: extras__quantity__single_tabs_restored {
@@ -4736,6 +4851,15 @@ view: events_stream {
     description: "Number of groups listed under \"Suggested groups\"."
   }
 
+  dimension: extras__quantity__suggestions {
+    sql: ${TABLE}.extras.quantity.suggestions ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Quantity"
+    group_item_label: "Suggestions"
+    description: "How many usable suggestions the answer had"
+  }
+
   dimension: extras__quantity__system_memory_mb {
     sql: ${TABLE}.extras.quantity.system_memory_mb ;;
     type: number
@@ -4752,6 +4876,7 @@ view: events_stream {
     group_label: "Extras: Quantity"
     group_item_label: "Tab Count"
     description: "Depending on the type of event:
+* For group, compare and resume, how many tabs it groups, compares or brings back. Absent for the sidebar's own journey starter
 * The number of tabs involved in the action.
 * Number of tabs the user chose for this action."
   }
@@ -4785,8 +4910,8 @@ view: events_stream {
 * Number of tabs open in the window.
 * Number of tabs in the open windows of the session that was loaded, as read from the file. Unset if no session could be loaded.
 * Number of tabs restored
-* The number of tabs in the group when it was created
 * Number of open tabs included as context.
+* The number of tabs in the group when it was created
 * The number of tabs added to the tab group"
   }
 
@@ -5075,6 +5200,7 @@ view: events_stream {
 * How long the process took.
 * Milliseconds to generate full result
 * How long the user waited between asking for the panel and seeing it populated.
+* Time to read this page. Pages in one tool call are read in parallel
 * time in ms to generate result."
   }
 
@@ -5663,7 +5789,9 @@ view: events_stream {
     suggest_persist_for: "24 hours"
     group_label: "Extras: String"
     group_item_label: "Action ID"
-    description: "Random UUID of the monitor the event belongs to, generated on the client when the monitor is created. Lets create, run, notification and click events be joined per monitor."
+    description: "Depending on the type of event:
+* Random UUID of the monitor the event belongs to, generated on the client when the monitor is created. Lets create, run, notification and click events be joined per monitor.
+* For a watch, its id, as in the agentic_action events"
   }
 
   dimension: extras__string__action_source {
@@ -6165,6 +6293,7 @@ view: events_stream {
     group_item_label: "Button"
     description: "Depending on the type of event:
 * ID of the modal button that was clicked. One of \"copy-button\", \"sign-in\", \"view-page\".
+* The source of the button a right-click opened it on, local, model or suggest, or none
 * Which button was clicked, either \"set_default\" or \"not_now\"."
   }
 
@@ -6251,6 +6380,7 @@ view: events_stream {
     group_label: "Extras: String"
     group_item_label: "Card State"
     description: "Depending on the type of event:
+* \"choose\" when offering where to open the page, \"complete\" after opening it, or \"deleted\" when the page is gone.
 * The card the open came from: \"choose\" for the first open, \"complete\" for a later open from the finished card.
 * The card the open came from: \"choose\" for the first open, \"complete\" for a later open from the finished card, or \"notification\" for the infobar, which has no chat_id."
   }
@@ -6602,8 +6732,8 @@ view: events_stream {
     group_label: "Extras: String"
     group_item_label: "Component Type"
     description: "Depending on the type of event:
-* The component name recorded for creation, for example \"Header\" or \"List_column\". \"unknown\" when the click is outside those blocks.
-* The component name that recorded the click."
+* The component name that recorded the click.
+* The component name recorded for creation, for example \"Header\" or \"List_column\". \"unknown\" when the click is outside those blocks."
   }
 
   dimension: extras__string__components_converted {
@@ -7327,11 +7457,8 @@ view: events_stream {
 * error class
 * Canonical error code, or absent on success: no_content, canceled, page_load_failed, page_not_found, page_not_editable, conversation_unavailable, pages_unreadable, nothing_to_change, history_limit, empty_response, invalid_json, content_related, invalid_format, or generation_failed
 * Canonical error code, or absent on success: no_content, canceled, page_load_failed, page_not_found, page_not_editable, conversation_unavailable, pages_unreadable, pages_access_denied, nothing_to_change, history_limit, empty_response, invalid_json, content_related, invalid_format, or generation_failed
-* Error code if Undo was not successful
-* Error code if the action was unsuccessful. auto_cancel when a pending confirmation was followed by a new user prompt.
-* Error code if it's not a successful response
-* Canonical chat error name, or empty on success
-* Canonical reason the flow ended. One of: \"\" on success; \"invalid..."
+* Canonical error code, or absent on success: no_content, canceled, page_load_failed, page_not_found, page_not_editable, conversation_unavailable, pages_unreadable, pages_access_denied, nothing_to_change, history_limit, empty_response, invalid_json, content_related, invalid_format, generation_failed, or save_failed
+* Err..."
   }
 
   dimension: extras__string__errorName {
@@ -7363,10 +7490,8 @@ view: events_stream {
     description: "Depending on the type of event:
 * The error code after users click the fill username autocomplete entry. Only present if the object is \"fill_username\". When the event is successful, the error_code is 0.
 * The UniFFI error variant when the migration threw, for grouping, or \"SourceChanged\" when the JSON store was written to while it was copied into the Rust store, which fails the run. Absent otherwise, including when records were rejected or came up short: the counts already describe that.
-* One of the monitor run error codes: network_error, timeout, rate_limit, auth_error, content_extraction_error, canceled, interrupted, model_error, prompt_load_error or unknown_error. Only present when success is false. Never a free-form message.
-* Human-readable error message if the monitor run failed. Only present when success is false.
-* The UniFFI error variant when the migration threw, for grouping. Absent otherwise, including when records were rejected or came up short: the counts already describe that.
-* The error c..."
+* Why creation failed: limit_reached (the active monitor cap), invalid_input (no prompt, no valid URL, too many URLs or a bad schedule), storage_error (the IndexedDB write failed), interrupted (the browser is shutting down) or unknown_error. Only present when success is false. Never a free-form message.
+* One of the monitor run error codes: network_error, timeout, rate_limit, auth_error, content_extraction_error, canceled, interrupted, model_error, prompt_load_error or unknown_error. Only present when success is false. Nev..."
   }
 
   dimension: extras__string__error_kind {
@@ -7590,7 +7715,9 @@ view: events_stream {
     suggest_persist_for: "24 hours"
     group_label: "Extras: String"
     group_item_label: "Failed Step"
-    description: "The step a failed attempt was at: model-download, model-cache (storing or reading back a model file), runtime-load or model-load. For a model file, the last request to settle decides. Set when outcome is error and the attempt reached one of these steps."
+    description: "Depending on the type of event:
+* The step it failed at, for an error result: page_info (reading what the page declares), prompt (loading it and filling it in with the page's data), engine (creating it), token (getting the account's) or model (asking it)
+* The step a failed attempt was at: model-download, model-cache (storing or reading back a model file), runtime-load or model-load. For a model file, the last request to settle decides. Set when outcome is error and the attempt reached one of these steps."
   }
 
   dimension: extras__string__family_name {
@@ -7742,8 +7869,11 @@ view: events_stream {
     group_item_label: "Filename"
     description: "Depending on the type of event:
 * Filename
+* For generation_failed, the file in Firefox the error came from. Absent when it isn't one of Firefox's own
+* Source file the error originated from, or empty if unknown
 * The URI of the file the thrown error was created in, from a JS error's `fileName` or an XPCOM exception or DOMException's `filename`, e.g. \"chrome://browser/content/sidebar/browser-sidebar.js\". This can differ from `module` when the consumer calls into other code. \"other\" for anything outside moz-src://, resource:// and chrome://, such as a local path or a moz-extension:// URI, and for a file name containing whitespace, such as the \"a -> b\" name of a script loaded by another or the \"a line 7 > eval\" name of evaluated code. Absent if the thrown value carries no file, e.g. a bare nsresult.
-* Source file the error originated from, or empty if unknown"
+* For an error, the file in Firefox it came from. Absent when it isn't one of Firefox's own
+* The file in Firefox the error came from, for an error result. One from the model's service names the file that passes ..."
   }
 
   dimension: extras__string__filter {
@@ -7802,15 +7932,15 @@ view: events_stream {
     group_item_label: "Flow ID"
     description: "Depending on the type of event:
 * A uuid to relate events associated with the current panel session.
-* Unique identifier for this ML workflow session. Used to correlate all events within this session across components.
 * Unique id for this fill invocation; correlates all of its events.
+* Unique identifier for this ML workflow session. Used to correlate all events within this session across components.
 * Flow id of an interaction session with a credit card form
+* For a model's suggestion, the flow_id of the actions_toolbar_request that got it
 * Identifies the events of one user-level operation across components. On engine_run, it is the flowId passed to the run, defaulting to the flow the engine was created with.
 * An id generated when the dropdown opened, shared with the matching dropdown_shown event so the two can be correlated. It is reused when the dropdown reopens after a record removal prompt.
 * Flow id of the interaction session with the credit card form, shared with the credit card form events.
 * Joins to sibling firefox.ai.runtime.engine_run and run_inference_success_flow events for the same inference.
-* Joins to the sibling firefox.ai.runtime.engine_run event for the same inference.
-* An id gen..."
+* Joins to ..."
   }
 
   dimension: extras__string__flow_name {
@@ -7829,8 +7959,8 @@ view: events_stream {
     group_label: "Extras: String"
     group_item_label: "Font"
     description: "Depending on the type of event:
-* Heading font install, recorded beside outcome: \"ready\" when the face was added, \"unavailable\" when no font bytes were sent, \"error\" when installing the face failed.
-* Heading font status at render: \"ready\" when the face was added, \"unavailable\" when it has not been added yet, \"error\" when installing the face already failed."
+* Heading font status at render: \"ready\" when the face was added, \"unavailable\" when it has not been added yet, \"error\" when installing the face already failed.
+* Heading font install, recorded beside outcome: \"ready\" when the face was added, \"unavailable\" when no font bytes were sent, \"error\" when installing the face failed."
   }
 
   dimension: extras__string__form_action_origin_error {
@@ -8003,6 +8133,15 @@ view: events_stream {
     description: "The Fakespot grade: \"A\", \"B\", etc."
   }
 
+  dimension: extras__string__group_id {
+    sql: ${TABLE}.extras.string.group_id ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: String"
+    group_item_label: "Group ID"
+    description: "For group, the id of the tab group it made, as in tabgroup.save and tabgroup.delete. It's the time it was made and a random number. Absent when it made none"
+  }
+
   dimension: extras__string__group_type {
     sql: ${TABLE}.extras.string.group_type ;;
     type: string
@@ -8134,6 +8273,7 @@ view: events_stream {
     group_label: "Extras: String"
     group_item_label: "How Initiated"
     description: "Depending on the type of event:
+* How it was requested, as in the event recorded when it started
 * How the generation was requested: tab_list, tab_group, chat, or chat_followup
 * How the generation was requested: tab_list, tab_group, fxms, chat, or chat_followup
 * How the generation was requested: tab_list, tab_group, fxms, toolbar, chat, or chat_followup
@@ -8186,6 +8326,7 @@ view: events_stream {
     description: "Depending on the type of event:
 * The ID of the created tab group
 * A unique identifier for the crash.
+* The item's Fluent id, or placeholder: and the name of a prompt placeholder in the experimental prompt menu
 * Tab group ID of the tab group being deleted. Tab group IDs are derived from their creation timestamps and have no other relationship to any tab group metadata.
 * The ID of the tab group. Tab group IDs are derived from their creation timestamps and have no other relationship to any tab group metadata.
 * The ID of the saved tab group"
@@ -8233,7 +8374,9 @@ view: events_stream {
     suggest_persist_for: "24 hours"
     group_label: "Extras: String"
     group_item_label: "Impression ID"
-    description: "A uuid to link SERP events to user's engagement events."
+    description: "Depending on the type of event:
+* A uuid to link SERP events to user's engagement events.
+* For a search, the results page's id, as in the serp events. Absent when it opened in the background or in another window, didn't start loading within five seconds, or search telemetry doesn't know the search engine"
   }
 
   dimension: extras__string__inactive {
@@ -8287,7 +8430,9 @@ view: events_stream {
     suggest_persist_for: "24 hours"
     group_label: "Extras: String"
     group_item_label: "Input"
-    description: "Indicates from which input the command was evaluated (\"inline\" for regular input, \"multiline\" for editor mode)."
+    description: "Depending on the type of event:
+* Indicates from which input the command was evaluated (\"inline\" for regular input, \"multiline\" for editor mode).
+* keyboard or pointer, from the click's detail. A screen reader's activation can count as pointer"
   }
 
   dimension: extras__string__inputType {
@@ -8561,6 +8706,15 @@ view: events_stream {
 * The tabs layout (horizontal or vertical)"
   }
 
+  dimension: extras__string__lengths {
+    sql: ${TABLE}.extras.string.lengths ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: String"
+    group_item_label: "Lengths"
+    description: "When any is a model's suggestion, the comma-separated number of characters in each button's label in order, empty for other buttons"
+  }
+
   dimension: extras__string__lib_stacks {
     sql: ${TABLE}.extras.string.lib_stacks ;;
     type: string
@@ -8705,6 +8859,15 @@ view: events_stream {
     group_label: "Extras: String"
     group_item_label: "Mention Type"
     description: "What the mention refers to: \"tab\" or \"tab_group\""
+  }
+
+  dimension: extras__string__menu {
+    sql: ${TABLE}.extras.string.menu ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: String"
+    group_item_label: "Menu"
+    description: "Which menu: options_button (the bar's … button), context (a right-click on the bar) or toolbar_menu (Suggestions Toolbar in the menu listing the toolbars)"
   }
 
   dimension: extras__string__menu_action {
@@ -8948,13 +9111,13 @@ view: events_stream {
 * Model selected by the user. Only set when sap is `smartbar`.
 * The id of the model
 * Model the check ran with: the model id from the monitor feature config, or from the chat config when the monitor config says generic, or the custom model name the user entered when a custom model is configured. A value of generic means neither config named a model and the service picked the default. Absent when the run failed before its conversation was built.
-* Identifier for the selected model during onboarding when user clicks done, for example: '1', '2', '3'
 * Model used for the generation request.
 * Model used for the relevant tabs request.
-* Identifier for the model tile clicked by the user during onboarding, for example: '1', '2', '3'
-* The name of the model selected during firstrun (e.g., \"gemini-2.5-flash-lite\"). \"custom-model\" if a custom model override is set. Empty string if firstrun was not completed.
+* Identifier for the selected model during onboarding when user clicks done, for example: '1', '2', '3'
+* For a model's suggestion, the model that gave it
 * Model used for the classification request.
-* ..."
+* Identifier for the model tile clicked by the user during onboarding, for example: '1', '2', '3'
+* The name of the model selected during firstrun (e.g., \"gemini-2.5-flash-lite\"). \"custom-model\" if a custom model override is ..."
   }
 
   dimension: extras__string__modelDownloadId {
@@ -9062,8 +9225,8 @@ view: events_stream {
 * passport full name field result
 * Name of the error that ended the request, such as WidgetGeneratorError, AbortError, or TypeError.
 * Name of the shadowed HTML property that was accessed.
-* The `name` of the system (chrome privileged) alert that Firefox was launched to complete.
 * Error name (e.g. TypeError, SyntaxError, or a custom Error name)
+* The `name` of the system (chrome privileged) alert that Firefox was launched to complete.
 * name result
 * Name of the shadowed property that was accessed."
   }
@@ -9131,6 +9294,15 @@ view: events_stream {
     group_label: "Extras: String"
     group_item_label: "New Region"
     description: "The new DoH region."
+  }
+
+  dimension: extras__string__new_state {
+    sql: ${TABLE}.extras.string.new_state ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: String"
+    group_item_label: "New State"
+    description: "The state after (always, when_open, never, removed)"
   }
 
   dimension: extras__string__new_submission_url {
@@ -9372,6 +9544,17 @@ view: events_stream {
     description: "a string providing more information about an invalid origin, can be \"EmptyString\", \"SurroundingWhitespace\", \"MissingScheme\", \"InvalidScheme\", \"IllegalCharacters\", \"InvalidPercentEncoding\", \"InvalidPort\" or \"UrlParseError\""
   }
 
+  dimension: extras__string__origin_id {
+    sql: ${TABLE}.extras.string.origin_id ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: String"
+    group_item_label: "Origin ID"
+    description: "Depending on the type of event:
+* The chat_id of the chat that made the page, or a random id for one made without a chat, like from the suggestions toolbar. Revisions keep it
+* For a Smart Page, the origin_id its aitab_view events have"
+  }
+
   dimension: extras__string__originalReason {
     sql: ${TABLE}.extras.string.originalReason ;;
     type: string
@@ -9416,12 +9599,13 @@ view: events_stream {
     group_item_label: "Outcome"
     description: "Depending on the type of event:
 * success or error
-* success or prefetch or error
 * How the run ended. One of: success (journeys were saved), no_memories (no memory was left to process, either because none was eligible or because none still had a linked browsing history page, so no model request was made), no_candidates (generation returned no journeys), or error.
+* success or prefetch or error
 * \"ready\", \"unavailable\", or \"error\".
 * Whether the user kept the value. One of: kept, edited, or cleared.
 * How the run ended: success (memories were saved), no_sessions (no session was left to process, either because there was no usable activity or because all of it was filtered, so no model request was made), no_candidates (generation returned no memories), all_filtered (the filter dropped every candidate), or error. A failure to read browsing history is recorded as error even though the run continues with chats.
-* How the flow ended. One of: completed (the user signed in), abandoned (the user closed the sign-in tab or window without finishing..."
+* What the user did with the generated value before submitting it. One of: kept, edited, or cleared.
+* How the flow ended. One of: c..."
   }
 
   dimension: extras__string__output_hash {
@@ -9837,6 +10021,15 @@ view: events_stream {
 * How the previous session ended, according to the Crash Monitor checkpoints. One of \"clean\" (the final session write completed), \"final_state_write_incomplete\" (checkpoints were found but the final session write never completed, as after a crash) or \"no_checkpoints\" (there was no readable checkpoints file, as for a new profile). Ignores runs that kept the previous checkpoints, such as --receive-push-messages runs that opened no window."
   }
 
+  dimension: extras__string__previous_state {
+    sql: ${TABLE}.extras.string.previous_state ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: String"
+    group_item_label: "Previous State"
+    description: "The state before (always, when_open, never)"
+  }
+
   dimension: extras__string__previous_version {
     sql: ${TABLE}.extras.string.previous_version ;;
     type: string
@@ -9954,6 +10147,7 @@ view: events_stream {
 * Version of the generation prompt config.
 * Version of the relevant tabs prompt config.
 * Version of the classification prompt config.
+* The version of the Remote Settings params record naming the prompt's modules. Empty for a custom prompt or when the request ended before loading one.
 * Version of the Remote Settings record that supplied the prompt. Empty for the prompt bundled with Firefox."
   }
 
@@ -10308,9 +10502,9 @@ view: events_stream {
 * \"ok\" when the store copied into ended up holding exactly what the source holds -- every record arrived and nothing the source lacks survived, compared by guid rather than by count -- so the profile could be handed to it; otherwise \"error\".
 * \"ok\" when the store copied into ended up holding exactly what the source holds -- every record arrived and nothing the source lacks survived, compared by guid rather than by count -- so the profile could be handed to it; otherwise \"error\". A \"to_json\" copy hands the profile back to the JSON store either way, so an \"error\" there means some records did not make it back.
 * The result of the OS Authentication.
+* \"switch\" when an existing tab was focused, \"new\" when a tab was opened, \"error\" when that attempt failed.
 * Outcome of the action: success, partial_success, no_match, unclear_target, blocked, cancelled, or error.
 * Optionally, the name of the error that occurred.
-* \"switch\" when an existing tab was focused, \"new\" when a tab was opened, \"error\" when that attempt failed.
 * Outcome of the ac..."
   }
 
@@ -10837,7 +11031,8 @@ view: events_stream {
     description: "Depending on the type of event:
 * Category of the site that triggered the notification
 * Category of the site requesting notification permissions
-* Category of the site whose notification permission was revoked"
+* Category of the site whose notification permission was revoked
+* Category of the site whose permission changed"
   }
 
   dimension: extras__string__site_permission {
@@ -10864,7 +11059,9 @@ view: events_stream {
     suggest_persist_for: "24 hours"
     group_label: "Extras: String"
     group_item_label: "Skip Reason"
-    description: "The reason why DoH request is failed"
+    description: "Depending on the type of event:
+* The reason why DoH request is failed
+* Why it didn't ask, when skipped: error_page (the page loaded with an HTTP error, like a site's check for bots), rate_limited (MLPA asked to wait) or sensitive (the page's title or URL looks sensitive, which is often wrong)"
   }
 
   dimension: extras__string__slug {
@@ -10938,6 +11135,15 @@ view: events_stream {
     group_label: "Extras: String"
     group_item_label: "Sourcedetails"
     description: "A sanitized version of SecurityPolicyViolationEvent's sourceFile, e.g. the whole chrome:// URL in some cases. This follows eval_usage_system_context sanitization procedure."
+  }
+
+  dimension: extras__string__sources {
+    sql: ${TABLE}.extras.string.sources ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: String"
+    group_item_label: "Sources"
+    description: "Comma-separated source of each button in order: local (found on the device), model, or suggest (the button asking for suggestions)"
   }
 
   dimension: extras__string__sourcetype {
@@ -11093,6 +11299,7 @@ view: events_stream {
     group_label: "Extras: String"
     group_item_label: "Surface"
     description: "Depending on the type of event:
+* bar, or sidebar for the toolbar's actions shown as the sidebar's starters and the sidebar's own journey starter while page suggestions show there
 * Which UI surface.
 * Which surface the notification was shown on. Value is settingsPage or cwtsDialog.
 * Where the terminal action was taken: \"panel\" for the confirmation panel's own buttons, \"dialog\" for the clear-data dialog reached either through the panel's \"Choose...\" link or directly. The \"direct\" flow has no panel and so only ever reports \"dialog\"."
@@ -11425,8 +11632,8 @@ view: events_stream {
     group_label: "Extras: String"
     group_item_label: "Tool Name"
     description: "Depending on the type of event:
-* Name of the invoked tool, e.g. \"run_search\", \"get_open_tabs\", \"search_browsing_history\", \"get_user_memories\"
-* Name of the requested tool, e.g. \"run_search\", \"get_open_tabs\", \"search_browsing_history\", \"get_user_memories\""
+* Name of the requested tool, e.g. \"run_search\", \"get_open_tabs\", \"search_browsing_history\", \"get_user_memories\"
+* Name of the invoked tool, e.g. \"run_search\", \"get_open_tabs\", \"search_browsing_history\", \"get_user_memories\""
   }
 
   dimension: extras__string__top_preferred_language {
@@ -11503,6 +11710,7 @@ view: events_stream {
     description: "Depending on the type of event:
 * Content scope.
 * The type of onboarding trigger, e.g. \"longPress\" or \"shiftKey\".
+* The button's type, as in actions_toolbar_shown's types
 * \"full_tab\" for a whole popped-out tab, or \"fragment\" for one framing a region of the page.
 * \"full_tab\" for a whole popped-out tab, \"fragment\" for one framing a region of the page, or \"url\" for one opened from a link.
 * chat or browsing
@@ -11519,6 +11727,15 @@ view: events_stream {
     group_label: "Extras: String"
     group_item_label: "Typewaspassword"
     description: "Whether the input `type` was ever \"password\"."
+  }
+
+  dimension: extras__string__types {
+    sql: ${TABLE}.extras.string.types ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: String"
+    group_item_label: "Types"
+    description: "Comma-separated type of each button in order, like chat, search, smart_page, watch or jump, or suggest"
   }
 
   dimension: extras__string__update_type {
@@ -11683,6 +11900,15 @@ view: events_stream {
     description: "The identifier of the webextension, if known."
   }
 
+  dimension: extras__string__where {
+    sql: ${TABLE}.extras.string.where ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: String"
+    group_item_label: "Where"
+    description: "For a search, where the results opened: current, tab, tabshifted or window, from the click's modifiers and the toolbar's setting"
+  }
+
   dimension: extras__string__why {
     sql: ${TABLE}.extras.string.why ;;
     type: string
@@ -11716,7 +11942,9 @@ view: events_stream {
     suggest_persist_for: "24 hours"
     group_label: "Extras: String"
     group_item_label: "Window Mode"
-    description: "The window mode: classic, private, or smartwindow."
+    description: "Depending on the type of event:
+* The window mode: classic, private, or smartwindow.
+* Kind of window the form was in: smart (Smart Window) or classic (Classic Window). Response events report the mode their request was sent in, and field events the mode their values were generated in."
   }
 
   dimension: is_bot_generated {
