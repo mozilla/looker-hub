@@ -14320,6 +14320,11 @@ while reporting fog.data_diretory_info.
 "
   }
 
+  dimension: metrics__labeled_boolean__smart_window_actions_toolbar_settings {
+    sql: ${TABLE}.metrics.labeled_boolean.smart_window_actions_toolbar_settings ;;
+    hidden: yes
+  }
+
   dimension: metrics__labeled_boolean__smart_window_memories_optin {
     sql: ${TABLE}.metrics.labeled_boolean.smart_window_memories_optin ;;
     hidden: yes
@@ -20591,6 +20596,11 @@ Previously carried in Legacy \"main\" ping `simpleMeasurements`.
 "
   }
 
+  dimension: metrics__labeled_quantity__smart_window_actions_toolbar_click_share {
+    sql: ${TABLE}.metrics.labeled_quantity.smart_window_actions_toolbar_click_share ;;
+    hidden: yes
+  }
+
   dimension: metrics__labeled_quantity__smart_window_agent_active_actions {
     sql: ${TABLE}.metrics.labeled_quantity.smart_window_agent_active_actions ;;
     hidden: yes
@@ -26826,6 +26836,26 @@ This metric is only attached to a ping if it already contains other data.
     hidden: yes
     description: "A list of PKCS#11 module filenames (leaf names only) that are in the profile at launch time.
 "
+  }
+
+  dimension: metrics__string_list__smart_window_actions_toolbar_blocked_actions {
+    sql: ${TABLE}.metrics.string_list.smart_window_actions_toolbar_blocked_actions ;;
+    hidden: yes
+  }
+
+  dimension: metrics__string_list__smart_window_actions_toolbar_blocked_kinds {
+    sql: ${TABLE}.metrics.string_list.smart_window_actions_toolbar_blocked_kinds ;;
+    hidden: yes
+  }
+
+  dimension: metrics__string_list__smart_window_actions_toolbar_disabled_actions {
+    sql: ${TABLE}.metrics.string_list.smart_window_actions_toolbar_disabled_actions ;;
+    hidden: yes
+  }
+
+  dimension: metrics__string_list__smart_window_actions_toolbar_model_types {
+    sql: ${TABLE}.metrics.string_list.smart_window_actions_toolbar_model_types ;;
+    hidden: yes
   }
 
   dimension: metrics__string_list__system_cpu_extensions {
@@ -65517,6 +65547,20 @@ view: metrics_table__metrics__labeled_boolean__pdfjs_image_alt_text_edit {
   }
 }
 
+view: metrics_table__metrics__labeled_boolean__smart_window_actions_toolbar_settings {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    type: yesno
+    suggest_persist_for: "24 hours"
+  }
+}
+
 view: metrics_table__metrics__labeled_boolean__smart_window_memories_optin {
   dimension: key {
     sql: ${TABLE}.key ;;
@@ -69262,6 +69306,20 @@ view: metrics_table__metrics__labeled_quantity__search_counts_totals {
 }
 
 view: metrics_table__metrics__labeled_quantity__session_restore_startup_timeline {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    type: number
+    suggest_persist_for: "24 hours"
+  }
+}
+
+view: metrics_table__metrics__labeled_quantity__smart_window_actions_toolbar_click_share {
   dimension: key {
     sql: ${TABLE}.key ;;
     type: string

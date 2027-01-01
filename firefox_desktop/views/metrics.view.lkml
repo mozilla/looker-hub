@@ -9408,6 +9408,50 @@ panel the click originated from:
 "
   }
 
+  dimension: metrics__labeled_quantity__smart_window_actions_toolbar_click_share {
+    label: "Smart Window: Actions Toolbar Click Share"
+    hidden: no
+    sql: ${TABLE}.metrics.labeled_quantity.smart_window_actions_toolbar_click_share ;;
+    type: string
+    group_label: "Smart Window"
+    group_item_label: "Actions Toolbar Click Share"
+
+    link: {
+      label: "Glean Dictionary reference for Smart Window: Actions Toolbar Click Share"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_desktop/metrics/smart_window_actions_toolbar_click_share"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "About how many of the last pages with each type of suggestion in the
+toolbar had one of them clicked, however long ago they were. Each page
+counts 10% less than the one after it, starting from 10%. The device
+keeps it from one session to the next, until the user clears all their
+history or blocks Smart Window, which puts it back to 10%. Absent for
+types it hasn't shown, and until the toolbar shows suggestions in the
+session.
+"
+  }
+
+  dimension: metrics__labeled_boolean__smart_window_actions_toolbar_settings {
+    label: "Smart Window: Actions Toolbar Settings"
+    hidden: no
+    sql: ${TABLE}.metrics.labeled_boolean.smart_window_actions_toolbar_settings ;;
+    type: string
+    group_label: "Smart Window"
+    group_item_label: "Actions Toolbar Settings"
+
+    link: {
+      label: "Glean Dictionary reference for Smart Window: Actions Toolbar Settings"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_desktop/metrics/smart_window_actions_toolbar_settings"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "Whether each setting that changes what people see in the suggestions
+toolbar is on, whoever set it. Each label is the
+`browser.smartwindow.actionsToolbar.*` pref of the same name.
+"
+  }
+
   dimension: metrics__labeled_quantity__smart_window_agent_active_actions {
     label: "Smart Window: Agent Active Actions"
     hidden: no
@@ -88998,6 +89042,20 @@ view: metrics__metrics__labeled_boolean__pdfjs_image_alt_text_edit {
   }
 }
 
+view: metrics__metrics__labeled_boolean__smart_window_actions_toolbar_settings {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    type: yesno
+    suggest_persist_for: "24 hours"
+  }
+}
+
 view: metrics__metrics__labeled_boolean__smart_window_memories_optin {
   dimension: key {
     sql: ${TABLE}.key ;;
@@ -92743,6 +92801,20 @@ view: metrics__metrics__labeled_quantity__search_counts_totals {
 }
 
 view: metrics__metrics__labeled_quantity__session_restore_startup_timeline {
+  dimension: key {
+    sql: ${TABLE}.key ;;
+    type: string
+    suggest_persist_for: "24 hours"
+  }
+
+  dimension: value {
+    sql: ${TABLE}.value ;;
+    type: number
+    suggest_persist_for: "24 hours"
+  }
+}
+
+view: metrics__metrics__labeled_quantity__smart_window_actions_toolbar_click_share {
   dimension: key {
     sql: ${TABLE}.key ;;
     type: string
