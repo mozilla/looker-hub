@@ -2621,7 +2621,8 @@ view: events_stream {
 * The amount of time in Ms since the user opened the SmartWindow
 * How long the panel was open, in milliseconds, measured from the moment it was shown.
 * Duration of the call as seen by the caller, measured in LoginManager around the delegation to the active backend.
-* How long reading the page and asking took, 0 when it didn't ask"
+* How long reading the page and asking took, 0 when it didn't ask
+* Elapsed cleanup time in milliseconds, including asynchronous waits."
   }
 
   dimension: extras__quantity__edited {
@@ -4134,6 +4135,24 @@ view: events_stream {
     group_label: "Extras: Quantity"
     group_item_label: "Prompts"
     description: "Number of prompts displayed"
+  }
+
+  dimension: extras__quantity__pruned_bytes {
+    sql: ${TABLE}.extras.quantity.pruned_bytes ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Quantity"
+    group_item_label: "Pruned Bytes"
+    description: "Sum of known deleted attachment sizes in bytes, rounded down to a power of two. Excludes orphaned attachments. Zero stays zero. Omitted when no sizes are known."
+  }
+
+  dimension: extras__quantity__pruned_count {
+    sql: ${TABLE}.extras.quantity.pruned_count ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Quantity"
+    group_item_label: "Pruned Count"
+    description: "Number of deleted attachments, including orphaned attachments."
   }
 
   dimension: extras__quantity__rank {
@@ -7857,6 +7876,15 @@ view: events_stream {
     group_label: "Extras: String"
     group_item_label: "Identified Language"
     description: "The language tag that was identified via detection."
+  }
+
+  dimension: extras__string__identifier {
+    sql: ${TABLE}.extras.string.identifier ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: String"
+    group_item_label: "Identifier"
+    description: "The Remote Settings client identifier whose attachments were pruned."
   }
 
   dimension: extras__string__iframe {

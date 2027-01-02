@@ -26,7 +26,7 @@
       print_background_task_times_by_build.branch, print_background_task_times_by_build.metric
     ]
     filters:
-      print_background_task_times_by_build.metric: '"startdoc", "no_printer", "gfx_printer_doc_is_busy", "oom", "not_available", "abort", "cannot_open_file", "notimplemented", "unexpected", "start_page", "print_failure", "name_not_found", "enddoc"'
+      print_background_task_times_by_build.metric: '"enddoc", "not_available", "startdoc", "notimplemented", "gfx_printer_doc_is_busy", "print_failure", "name_not_found", "abort", "start_page", "unexpected", "oom", "no_printer", "cannot_open_file"'
       print_background_task_times_by_build.statistic: sum
     row: 0
     col: 0
