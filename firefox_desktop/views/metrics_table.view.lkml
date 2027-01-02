@@ -2024,6 +2024,14 @@ Corresponds to the value of the `browser.urlbar.suggest.topsites` pref.
 "
   }
 
+  dimension: metrics__boolean__web_notification_permission_closed_delivery_enabled {
+    sql: ${TABLE}.metrics.boolean.web_notification_permission_closed_delivery_enabled ;;
+    type: yesno
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Boolean"
+    group_item_label: "Web Notification Permission Closed Delivery Enabled"
+  }
+
   dimension: metrics__boolean__widget_dark_mode {
     sql: ${TABLE}.metrics.boolean.widget_dark_mode ;;
     type: yesno
@@ -24931,6 +24939,30 @@ Corresponds to the value of the `browser.urlbar.maxRichResults` pref.
     group_item_label: "Web App Installed Web App Count"
     description: "Count of currently installed web apps. Note that Firefox does not detect unpinning or deleting the shortcut outside of Firefox, so this could include web apps that the user has no way to access; see bug 1990342.
 "
+  }
+
+  dimension: metrics__quantity__web_notification_permission_sites_always {
+    sql: ${TABLE}.metrics.quantity.web_notification_permission_sites_always ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Quantity"
+    group_item_label: "Web Notification Permission Sites Always"
+  }
+
+  dimension: metrics__quantity__web_notification_permission_sites_blocked {
+    sql: ${TABLE}.metrics.quantity.web_notification_permission_sites_blocked ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Quantity"
+    group_item_label: "Web Notification Permission Sites Blocked"
+  }
+
+  dimension: metrics__quantity__web_notification_permission_sites_when_open {
+    sql: ${TABLE}.metrics.quantity.web_notification_permission_sites_when_open ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Metrics: Quantity"
+    group_item_label: "Web Notification Permission Sites When Open"
   }
 
   dimension: metrics__rate__cert_signature_cache_hits__denominator {

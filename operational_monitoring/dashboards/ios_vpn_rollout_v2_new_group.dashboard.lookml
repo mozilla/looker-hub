@@ -10,74 +10,6 @@
   preferred_viewer: dashboards-next
 
   elements:
-  - title: Search Count
-    name: Search Count_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: ios_vpn_rollout_v2_new_group
-    type: looker_line
-    fields: [
-      ios_vpn_rollout_v2_new_group.submission_date,
-      ios_vpn_rollout_v2_new_group.branch,
-      ios_vpn_rollout_v2_new_group.point
-    ]
-    pivots: [
-      ios_vpn_rollout_v2_new_group.branch
-    ]
-    filters:
-      ios_vpn_rollout_v2_new_group.metric: 'search_count'
-      ios_vpn_rollout_v2_new_group.statistic: mean
-    row: 0
-    col: 0
-    width: 12
-    height: 8
-    field_x: ios_vpn_rollout_v2_new_group.submission_date
-    field_y: ios_vpn_rollout_v2_new_group.point
-    log_scale: false
-    ci_lower: ios_vpn_rollout_v2_new_group.lower
-    ci_upper: ios_vpn_rollout_v2_new_group.upper
-    show_grid: true
-    listen:
-      Date: ios_vpn_rollout_v2_new_group.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Retained
-    name: Retained_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: ios_vpn_rollout_v2_new_group
-    type: looker_line
-    fields: [
-      ios_vpn_rollout_v2_new_group.submission_date,
-      ios_vpn_rollout_v2_new_group.branch,
-      ios_vpn_rollout_v2_new_group.point
-    ]
-    pivots: [
-      ios_vpn_rollout_v2_new_group.branch
-    ]
-    filters:
-      ios_vpn_rollout_v2_new_group.metric: 'retained'
-      ios_vpn_rollout_v2_new_group.statistic: mean
-    row: 0
-    col: 12
-    width: 12
-    height: 8
-    field_x: ios_vpn_rollout_v2_new_group.submission_date
-    field_y: ios_vpn_rollout_v2_new_group.point
-    log_scale: false
-    ci_lower: ios_vpn_rollout_v2_new_group.lower
-    ci_upper: ios_vpn_rollout_v2_new_group.upper
-    show_grid: true
-    listen:
-      Date: ios_vpn_rollout_v2_new_group.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
   - title: Days Of Use
     name: Days Of Use_mean
     note_state: expanded
@@ -96,7 +28,7 @@
     filters:
       ios_vpn_rollout_v2_new_group.metric: 'days_of_use'
       ios_vpn_rollout_v2_new_group.statistic: mean
-    row: 10
+    row: 0
     col: 0
     width: 12
     height: 8
@@ -129,6 +61,74 @@
     ]
     filters:
       ios_vpn_rollout_v2_new_group.metric: 'active_hours'
+      ios_vpn_rollout_v2_new_group.statistic: mean
+    row: 0
+    col: 12
+    width: 12
+    height: 8
+    field_x: ios_vpn_rollout_v2_new_group.submission_date
+    field_y: ios_vpn_rollout_v2_new_group.point
+    log_scale: false
+    ci_lower: ios_vpn_rollout_v2_new_group.lower
+    ci_upper: ios_vpn_rollout_v2_new_group.upper
+    show_grid: true
+    listen:
+      Date: ios_vpn_rollout_v2_new_group.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Search Count
+    name: Search Count_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: ios_vpn_rollout_v2_new_group
+    type: looker_line
+    fields: [
+      ios_vpn_rollout_v2_new_group.submission_date,
+      ios_vpn_rollout_v2_new_group.branch,
+      ios_vpn_rollout_v2_new_group.point
+    ]
+    pivots: [
+      ios_vpn_rollout_v2_new_group.branch
+    ]
+    filters:
+      ios_vpn_rollout_v2_new_group.metric: 'search_count'
+      ios_vpn_rollout_v2_new_group.statistic: mean
+    row: 10
+    col: 0
+    width: 12
+    height: 8
+    field_x: ios_vpn_rollout_v2_new_group.submission_date
+    field_y: ios_vpn_rollout_v2_new_group.point
+    log_scale: false
+    ci_lower: ios_vpn_rollout_v2_new_group.lower
+    ci_upper: ios_vpn_rollout_v2_new_group.upper
+    show_grid: true
+    listen:
+      Date: ios_vpn_rollout_v2_new_group.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Retained
+    name: Retained_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: ios_vpn_rollout_v2_new_group
+    type: looker_line
+    fields: [
+      ios_vpn_rollout_v2_new_group.submission_date,
+      ios_vpn_rollout_v2_new_group.branch,
+      ios_vpn_rollout_v2_new_group.point
+    ]
+    pivots: [
+      ios_vpn_rollout_v2_new_group.branch
+    ]
+    filters:
+      ios_vpn_rollout_v2_new_group.metric: 'retained'
       ios_vpn_rollout_v2_new_group.statistic: mean
     row: 10
     col: 12

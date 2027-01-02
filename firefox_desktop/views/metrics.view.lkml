@@ -13076,6 +13076,78 @@ user, labeled by the search access point it was shown for.
 "
   }
 
+  dimension: metrics__boolean__web_notification_permission_closed_delivery_enabled {
+    label: "Web Notification Permission: Closed Delivery Enabled"
+    hidden: no
+    sql: ${TABLE}.metrics.boolean.web_notification_permission_closed_delivery_enabled ;;
+    type: yesno
+    group_label: "Web Notification Permission"
+    group_item_label: "Closed Delivery Enabled"
+
+    link: {
+      label: "Glean Dictionary reference for Web Notification Permission: Closed Delivery Enabled"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_desktop/metrics/web_notification_permission_closed_delivery_enabled"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "Whether the user has notifications while Firefox is closed turned on. Unset where closed-browser delivery is unavailable. If it becomes unavailable during a session, the last value is kept until restart.
+"
+  }
+
+  dimension: metrics__quantity__web_notification_permission_sites_always {
+    label: "Web Notification Permission: Sites Always"
+    hidden: no
+    sql: ${TABLE}.metrics.quantity.web_notification_permission_sites_always ;;
+    type: number
+    group_label: "Web Notification Permission"
+    group_item_label: "Sites Always"
+
+    link: {
+      label: "Glean Dictionary reference for Web Notification Permission: Sites Always"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_desktop/metrics/web_notification_permission_sites_always"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "Number of sites allowed to send notifications, excluding private browsing. Where \"When Firefox is open\" is not offered, this includes every allowed site. Includes sites set by enterprise policy.
+"
+  }
+
+  dimension: metrics__quantity__web_notification_permission_sites_blocked {
+    label: "Web Notification Permission: Sites Blocked"
+    hidden: no
+    sql: ${TABLE}.metrics.quantity.web_notification_permission_sites_blocked ;;
+    type: number
+    group_label: "Web Notification Permission"
+    group_item_label: "Sites Blocked"
+
+    link: {
+      label: "Glean Dictionary reference for Web Notification Permission: Sites Blocked"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_desktop/metrics/web_notification_permission_sites_blocked"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "Number of sites blocked from sending notifications, excluding private browsing. Includes sites set by enterprise policy.
+"
+  }
+
+  dimension: metrics__quantity__web_notification_permission_sites_when_open {
+    label: "Web Notification Permission: Sites When Open"
+    hidden: no
+    sql: ${TABLE}.metrics.quantity.web_notification_permission_sites_when_open ;;
+    type: number
+    group_label: "Web Notification Permission"
+    group_item_label: "Sites When Open"
+
+    link: {
+      label: "Glean Dictionary reference for Web Notification Permission: Sites When Open"
+      url: "https://dictionary.telemetry.mozilla.org/apps/firefox_desktop/metrics/web_notification_permission_sites_when_open"
+      icon_url: "https://dictionary.telemetry.mozilla.org/favicon.png"
+    }
+
+    description: "Number of sites allowed to send notifications only while Firefox is open, excluding private browsing. 0 where that option is not offered. Includes sites set by enterprise policy.
+"
+  }
+
   dimension: metrics__boolean__widget_dark_mode {
     label: "Widget: Dark Mode"
     hidden: yes

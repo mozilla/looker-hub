@@ -10,74 +10,6 @@
   preferred_viewer: dashboards-next
 
   elements:
-  - title: Search Count
-    name: Search Count_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: ios_experience_survey
-    type: looker_line
-    fields: [
-      ios_experience_survey.submission_date,
-      ios_experience_survey.branch,
-      ios_experience_survey.point
-    ]
-    pivots: [
-      ios_experience_survey.branch
-    ]
-    filters:
-      ios_experience_survey.metric: 'search_count'
-      ios_experience_survey.statistic: mean
-    row: 0
-    col: 0
-    width: 12
-    height: 8
-    field_x: ios_experience_survey.submission_date
-    field_y: ios_experience_survey.point
-    log_scale: false
-    ci_lower: ios_experience_survey.lower
-    ci_upper: ios_experience_survey.upper
-    show_grid: true
-    listen:
-      Date: ios_experience_survey.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
-  - title: Retained
-    name: Retained_mean
-    note_state: expanded
-    note_display: above
-    note_text: Mean
-    explore: ios_experience_survey
-    type: looker_line
-    fields: [
-      ios_experience_survey.submission_date,
-      ios_experience_survey.branch,
-      ios_experience_survey.point
-    ]
-    pivots: [
-      ios_experience_survey.branch
-    ]
-    filters:
-      ios_experience_survey.metric: 'retained'
-      ios_experience_survey.statistic: mean
-    row: 0
-    col: 12
-    width: 12
-    height: 8
-    field_x: ios_experience_survey.submission_date
-    field_y: ios_experience_survey.point
-    log_scale: false
-    ci_lower: ios_experience_survey.lower
-    ci_upper: ios_experience_survey.upper
-    show_grid: true
-    listen:
-      Date: ios_experience_survey.submission_date
-      
-    enabled: "#3FE1B0"
-    disabled: "#0060E0"
-    defaults_version: 0
   - title: Days Of Use
     name: Days Of Use_mean
     note_state: expanded
@@ -96,7 +28,7 @@
     filters:
       ios_experience_survey.metric: 'days_of_use'
       ios_experience_survey.statistic: mean
-    row: 10
+    row: 0
     col: 0
     width: 12
     height: 8
@@ -129,6 +61,74 @@
     ]
     filters:
       ios_experience_survey.metric: 'active_hours'
+      ios_experience_survey.statistic: mean
+    row: 0
+    col: 12
+    width: 12
+    height: 8
+    field_x: ios_experience_survey.submission_date
+    field_y: ios_experience_survey.point
+    log_scale: false
+    ci_lower: ios_experience_survey.lower
+    ci_upper: ios_experience_survey.upper
+    show_grid: true
+    listen:
+      Date: ios_experience_survey.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Search Count
+    name: Search Count_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: ios_experience_survey
+    type: looker_line
+    fields: [
+      ios_experience_survey.submission_date,
+      ios_experience_survey.branch,
+      ios_experience_survey.point
+    ]
+    pivots: [
+      ios_experience_survey.branch
+    ]
+    filters:
+      ios_experience_survey.metric: 'search_count'
+      ios_experience_survey.statistic: mean
+    row: 10
+    col: 0
+    width: 12
+    height: 8
+    field_x: ios_experience_survey.submission_date
+    field_y: ios_experience_survey.point
+    log_scale: false
+    ci_lower: ios_experience_survey.lower
+    ci_upper: ios_experience_survey.upper
+    show_grid: true
+    listen:
+      Date: ios_experience_survey.submission_date
+      
+    enabled: "#3FE1B0"
+    disabled: "#0060E0"
+    defaults_version: 0
+  - title: Retained
+    name: Retained_mean
+    note_state: expanded
+    note_display: above
+    note_text: Mean
+    explore: ios_experience_survey
+    type: looker_line
+    fields: [
+      ios_experience_survey.submission_date,
+      ios_experience_survey.branch,
+      ios_experience_survey.point
+    ]
+    pivots: [
+      ios_experience_survey.branch
+    ]
+    filters:
+      ios_experience_survey.metric: 'retained'
       ios_experience_survey.statistic: mean
     row: 10
     col: 12

@@ -1831,7 +1831,8 @@ view: events_stream {
 * Time to read the session file, in milliseconds, including creating the engine state of each tab in the file, even tabs then discarded (for example by closing inactive tabs automatically).
 * The duration of time from when the resource began sharing until the share sheet was ready to appear.
 * Duration of the Firefox Account flow in milliseconds.
-* Duration of the Firefox Authorization flow in milliseconds."
+* Duration of the Firefox Authorization flow in milliseconds.
+* Elapsed cleanup time in milliseconds, including asynchronous waits."
   }
 
   dimension: extras__quantity__duration_since_last_visible_seconds {
@@ -2563,6 +2564,24 @@ view: events_stream {
     group_label: "Extras: Quantity"
     group_item_label: "Profile Count"
     description: "Number of profiles the user has when the event is recorded. This is 0 for a user who has not created a profile group yet, which is distinct from a user who has a single profile."
+  }
+
+  dimension: extras__quantity__pruned_bytes {
+    sql: ${TABLE}.extras.quantity.pruned_bytes ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Quantity"
+    group_item_label: "Pruned Bytes"
+    description: "Sum of known deleted attachment sizes in bytes, rounded down to a power of two. Excludes orphaned attachments. Zero stays zero. Omitted when no sizes are known."
+  }
+
+  dimension: extras__quantity__pruned_count {
+    sql: ${TABLE}.extras.quantity.pruned_count ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Quantity"
+    group_item_label: "Pruned Count"
+    description: "Number of deleted attachments, including orphaned attachments."
   }
 
   dimension: extras__quantity__pss {
@@ -5091,6 +5110,15 @@ view: events_stream {
     description: "The language tag that was identified via detection."
   }
 
+  dimension: extras__string__identifier {
+    sql: ${TABLE}.extras.string.identifier ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: String"
+    group_item_label: "Identifier"
+    description: "The Remote Settings client identifier whose attachments were pruned."
+  }
+
   dimension: extras__string__iframe {
     sql: ${TABLE}.extras.string.iframe ;;
     type: string
@@ -6339,15 +6367,6 @@ view: events_stream {
     suggest_persist_for: "24 hours"
     group_label: "Extras: String"
     group_item_label: "Principaltype"
-    description: "The type of principal that was received. Expected values for this field are NullPtr SystemPrincipal ExpandedPrincipal ContentPrincipal Unknown"
-  }
-
-  dimension: extras__string__principal_type {
-    sql: ${TABLE}.extras.string.principal_type ;;
-    type: string
-    suggest_persist_for: "24 hours"
-    group_label: "Extras: String"
-    group_item_label: "Principal Type"
     description: "The type of principal that was received. Expected values for this field are NullPtr SystemPrincipal ExpandedPrincipal ContentPrincipal Unknown"
   }
 

@@ -2813,7 +2813,8 @@ view: events_stream {
 * How long the mini window was open, in milliseconds.
 * How long the panel was open, in milliseconds, measured from the moment it was shown.
 * Duration of the call as seen by the caller, measured in LoginManager around the delegation to the active backend.
-* How long reading the page and asking took, 0 when it didn't ask"
+* How long reading the page and asking took, 0 when it didn't ask
+* Elapsed cleanup time in milliseconds, including asynchronous waits."
   }
 
   dimension: extras__quantity__edited {
@@ -4411,6 +4412,24 @@ view: events_stream {
     group_label: "Extras: Quantity"
     group_item_label: "Prompts"
     description: "Number of prompts displayed"
+  }
+
+  dimension: extras__quantity__pruned_bytes {
+    sql: ${TABLE}.extras.quantity.pruned_bytes ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Quantity"
+    group_item_label: "Pruned Bytes"
+    description: "Sum of known deleted attachment sizes in bytes, rounded down to a power of two. Excludes orphaned attachments. Zero stays zero. Omitted when no sizes are known."
+  }
+
+  dimension: extras__quantity__pruned_count {
+    sql: ${TABLE}.extras.quantity.pruned_count ;;
+    type: number
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: Quantity"
+    group_item_label: "Pruned Count"
+    description: "Number of deleted attachments, including orphaned attachments."
   }
 
   dimension: extras__quantity__rank {
@@ -8329,7 +8348,8 @@ view: events_stream {
 * The item's Fluent id, or placeholder: and the name of a prompt placeholder in the experimental prompt menu
 * Tab group ID of the tab group being deleted. Tab group IDs are derived from their creation timestamps and have no other relationship to any tab group metadata.
 * The ID of the tab group. Tab group IDs are derived from their creation timestamps and have no other relationship to any tab group metadata.
-* The ID of the saved tab group"
+* The ID of the saved tab group
+* Tab group ID of the tab group being ungrouped. Tab group IDs are derived from their creation timestamps and have no other relationship to any tab group metadata."
   }
 
   dimension: extras__string__identified_language {
@@ -8339,6 +8359,15 @@ view: events_stream {
     group_label: "Extras: String"
     group_item_label: "Identified Language"
     description: "The language tag that was identified via detection."
+  }
+
+  dimension: extras__string__identifier {
+    sql: ${TABLE}.extras.string.identifier ;;
+    type: string
+    suggest_persist_for: "24 hours"
+    group_label: "Extras: String"
+    group_item_label: "Identifier"
+    description: "The Remote Settings client identifier whose attachments were pruned."
   }
 
   dimension: extras__string__iframe {
@@ -10054,15 +10083,6 @@ view: events_stream {
     suggest_persist_for: "24 hours"
     group_label: "Extras: String"
     group_item_label: "Principaltype"
-    description: "The type of principal that was received. Expected values for this field are NullPtr SystemPrincipal ExpandedPrincipal ContentPrincipal Unknown"
-  }
-
-  dimension: extras__string__principal_type {
-    sql: ${TABLE}.extras.string.principal_type ;;
-    type: string
-    suggest_persist_for: "24 hours"
-    group_label: "Extras: String"
-    group_item_label: "Principal Type"
     description: "The type of principal that was received. Expected values for this field are NullPtr SystemPrincipal ExpandedPrincipal ContentPrincipal Unknown"
   }
 
